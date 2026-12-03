@@ -1,0 +1,58 @@
+"""Forma dei dati che entrano ed escono dalle API (con le regole di validazione)."""
+from urllib.parse import urlparse
+
+from pydantic import BaseModel, field_validator, model_validator
+
+URL_MAX = 2048
+TESTO_MAX = 5000
+TESTO_MIN = 10
+
+
+class RichiestaAnalisi(BaseModel):
+    url: str | None = None
+    testo: str | None = None
+
+    @field_validator("url")
+    @classmethod
+    def controlla_url(cls, valore):
+        if valore is None or valore.strip() == "":
+            return None
+        valore = valore.strip()
+        if len(valore) > URL_MAX:
+            raise ValueError(f"L'indirizzo è troppo lungo (massimo {URL_MAX} caratteri).")
+        if " " in valore:
+            raise ValueError("L'indirizzo non può contenere spazi.")
+        if "://" not in valore:
+            valore = "http://" + valore
+        parti = urlparse(valore)
+        if parti.scheme not in ("http", "https"):
+            raise ValueError("L'indirizzo deve iniziare con http:// oppure https://.")
+        if not parti.hostname or "." not in parti.hostname:
+            raise ValueError("Questo non sembra un indirizzo web valido (es. https://www.esempio.it).")
+        return valore
+
+    @field_validator("testo")
+    @classmethod
+    def controlla_testo(cls, valore):
+        if valore is None or valore.strip() == "":
+            return None
+        valore = valore.strip()
+        if len(valore) < TESTO_MIN:
+            raise ValueError(f"Il testo è troppo corto (almeno {TESTO_MIN} caratteri).")
+        if len(valore) > TESTO_MAX:
+            raise ValueError(f"Il testo è troppo lungo (massimo {TESTO_MAX} caratteri).")
+        return valore
+
+    @model_validator(mode="after")
+    def almeno_un_campo(self):
+        if self.url is None and self.testo is None:
+            raise ValueError("Inserisci un indirizzo web, un testo, oppure entrambi.")
+        return self
+
+
+class RisultatoAnalisi(BaseModel):
+    verdetto: str          # "Sicuro", "Sospetto" o "Pericoloso"
+    punteggio: int         # da 0 a 100
+    url: str | None
+    testo: str | None
+    avviso: str

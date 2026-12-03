@@ -1,0 +1,93 @@
+/* Colori in un unico posto: se vuoi cambiarli, cambi solo qui */
+:root {
+  --sfondo: #f6f7f9;
+  --testo: #1d2430;
+  --primario: #0b5c8a;
+  --errore: #a4161a;
+  --bordo: #8a94a6;
+  --bianco: #ffffff;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 1.125rem;
+  line-height: 1.5;
+  background: var(--sfondo);
+  color: var(--testo);
+}
+
+.intestazione {
+  background: var(--primario);
+  color: var(--bianco);
+  padding: 1.5rem 1rem;
+  text-align: center;
+}
+.intestazione h1 { margin: 0 0 0.25rem; }
+.intestazione p { margin: 0; }
+
+.contenitore {
+  max-width: 40rem;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  background: var(--bianco);
+  padding: 1.5rem;
+  border-radius: 0.5rem;
+}
+
+label { font-weight: 600; margin-top: 0.75rem; }
+.facoltativo { font-weight: 400; }
+
+input, textarea {
+  font: inherit;
+  padding: 0.75rem;
+  border: 2px solid var(--bordo);
+  border-radius: 0.375rem;
+  width: 100%;
+}
+
+button {
+  margin-top: 1rem;
+  font: inherit;
+  font-weight: 700;
+  padding: 0.875rem;
+  border: none;
+  border-radius: 0.375rem;
+  background: var(--primario);
+  color: var(--bianco);
+  cursor: pointer;
+}
+button:disabled { opacity: 0.6; cursor: wait; }
+
+/* Bordo ben visibile quando si naviga con la tastiera (accessibilità) */
+input:focus-visible, textarea:focus-visible, button:focus-visible {
+  outline: 3px solid #f2a900;
+  outline-offset: 2px;
+}
+
+.errore {
+  color: var(--errore);
+  font-weight: 600;
+  background: #fde8e8;
+  padding: 0.75rem;
+  border-radius: 0.375rem;
+}
+
+.risultato {
+  margin-top: 1.5rem;
+  background: var(--bianco);
+  padding: 1.5rem;
+  border-radius: 0.5rem;
+  border-left: 6px solid var(--primario);
+}
+.risultato h2 { margin-top: 0; }
+.avviso { font-style: italic; }
+.nota { font-size: 0.95rem; }
