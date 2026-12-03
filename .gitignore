@@ -4,3 +4,4 @@ __pycache__/
 .env
 ml/datasets/
 ml/models/*.joblib
+data/

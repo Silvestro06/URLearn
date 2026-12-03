@@ -1,19 +1,34 @@
+import os
+from contextlib import asynccontextmanager
 from pathlib import Path
 
-from fastapi import FastAPI, Request
+from fastapi import Depends, FastAPI, Request, Response
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 
-from backend.schemas import RichiestaAnalisi, RisultatoAnalisi
+from backend import database as db
+from backend.schemas import RichiestaAnalisi, RisultatoAnalisi, VoceCronologia
+
+CARTELLA_FRONTEND = Path(__file__).parent.parent / "frontend"
+
+NOME_COOKIE = "urlearn_sessione"
+DURATA_COOKIE = 90 * 24 * 60 * 60  # 90 giorni, in secondi
+COOKIE_SICURO = os.getenv("URLEARN_COOKIE_SECURE", "false").lower() == "true"
+
+
+@asynccontextmanager
+async def ciclo_di_vita(app: FastAPI):
+    db.inizializza()  # all'avvio: crea il database se non esiste
+    yield             # qui il server resta acceso e risponde alle richieste
+
 
 app = FastAPI(
     title="URLearn API",
     description="API per l'analisi di URL e testi sospetti di phishing",
-    version="0.2.0",
+    version="0.3.0",
+    lifespan=ciclo_di_vita,
 )
-
-CARTELLA_FRONTEND = Path(__file__).parent.parent / "frontend"
 
 
 @app.exception_handler(RequestValidationError)
@@ -27,6 +42,22 @@ async def errori_in_italiano(request: Request, exc: RequestValidationError):
     return JSONResponse(status_code=422, content={"errore": messaggio})
 
 
+def sessione_corrente(request: Request, response: Response) -> str:
+    """Riconosce il visitatore dal cookie; se è nuovo, gli crea una sessione (RF-18)."""
+    id_sessione = request.cookies.get(NOME_COOKIE)
+    if id_sessione is None or not db.sessione_esiste(id_sessione):
+        id_sessione = db.crea_sessione()
+        response.set_cookie(
+            key=NOME_COOKIE,
+            value=id_sessione,
+            max_age=DURATA_COOKIE,
+            httponly=True,
+            samesite="strict",
+            secure=COOKIE_SICURO,
+        )
+    return id_sessione
+
+
 @app.get("/api/health")
 def health():
     """Controlla che il server sia acceso."""
@@ -34,15 +65,27 @@ def health():
 
 
 @app.post("/api/analyses", response_model=RisultatoAnalisi)
-def analizza(richiesta: RichiestaAnalisi):
-    """Analizza un URL e/o un testo. PER ORA restituisce una risposta di prova."""
+def analizza(richiesta: RichiestaAnalisi, id_sessione: str = Depends(sessione_corrente)):
+    """Analizza un URL e/o un testo e salva il risultato. PER ORA il verdetto è di prova."""
+    verdetto, punteggio = "Sospetto", 50  # alla Tappa 4 qui arriverà il modello di IA
+
+    salvata = db.salva_analisi(id_sessione, richiesta.url, richiesta.testo, verdetto, punteggio)
+
     return RisultatoAnalisi(
-        verdetto="Sospetto",
-        punteggio=50,
+        id=salvata["id"],
+        creata_il=salvata["creata_il"],
+        verdetto=verdetto,
+        punteggio=punteggio,
         url=richiesta.url,
         testo=richiesta.testo,
         avviso="Risposta di prova: il modello di intelligenza artificiale non è ancora collegato.",
     )
+
+
+@app.get("/api/history", response_model=list[VoceCronologia])
+def cronologia(id_sessione: str = Depends(sessione_corrente)):
+    """Le ultime 20 analisi del visitatore (solo le sue)."""
+    return db.ultime_analisi(id_sessione)
 
 
 # Deve stare IN FONDO: serve i file del sito (HTML, CSS, JS) per tutti gli altri indirizzi.

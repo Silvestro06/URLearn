@@ -21,6 +21,51 @@ function mostraRisultato(dati) {
   boxRisultato.hidden = false;
 }
 
+// 2b. Cronologia: chiede al server le ultime analisi e le mostra in un elenco
+const listaCronologia = document.getElementById("lista-cronologia");
+const cronologiaVuota = document.getElementById("cronologia-vuota");
+
+function formattaData(testoData) {
+  return new Date(testoData).toLocaleString("it-IT", {
+    day: "2-digit", month: "2-digit", year: "numeric",
+    hour: "2-digit", minute: "2-digit",
+  });
+}
+
+async function caricaCronologia() {
+  try {
+    const risposta = await fetch("/api/history");
+    if (!risposta.ok) return;
+    const voci = await risposta.json();
+
+    listaCronologia.replaceChildren(); // svuota l'elenco prima di riempirlo
+    cronologiaVuota.hidden = voci.length > 0;
+
+    for (const voce of voci) {
+      const riga = document.createElement("li");
+
+      const data = document.createElement("span");
+      data.className = "voce-data";
+      data.textContent = formattaData(voce.creata_il);
+
+      const verdetto = document.createElement("span");
+      verdetto.className = "voce-verdetto";
+      verdetto.textContent = `${voce.verdetto} (${voce.punteggio}/100)`;
+
+      const contenuto = document.createElement("span");
+      contenuto.className = "voce-contenuto";
+      contenuto.textContent = voce.url ?? voce.testo.slice(0, 80) + "…";
+
+      riga.append(data, verdetto, contenuto);
+      listaCronologia.append(riga);
+    }
+  } catch (errore) {
+    // Se la cronologia non si carica, la pagina continua a funzionare lo stesso
+  }
+}
+
+caricaCronologia(); // la carichiamo subito, all'apertura della pagina
+
 // 3. Cosa succede quando l'utente preme "Analizza"
 modulo.addEventListener("submit", async (evento) => {
   evento.preventDefault(); // impedisce al browser di ricaricare la pagina
@@ -47,6 +92,7 @@ modulo.addEventListener("submit", async (evento) => {
 
     if (risposta.ok) {
       mostraRisultato(dati);
+      caricaCronologia(); // aggiorna l'elenco con la nuova analisi
     } else {
       mostraErrore(dati.errore || "Si è verificato un errore. Riprova.");
     }

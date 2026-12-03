@@ -51,8 +51,19 @@ class RichiestaAnalisi(BaseModel):
 
 
 class RisultatoAnalisi(BaseModel):
+    id: int                # numero dell'analisi nel database
+    creata_il: str         # data e ora del salvataggio
     verdetto: str          # "Sicuro", "Sospetto" o "Pericoloso"
     punteggio: int         # da 0 a 100
     url: str | None
     testo: str | None
     avviso: str
+
+
+class VoceCronologia(BaseModel):
+    id: int
+    creata_il: str
+    verdetto: str
+    punteggio: int
+    url: str | None
+    testo: str | None
