@@ -1,0 +1,93 @@
+{
+  "creato_il": "2026-12-04T10:52:40+00:00",
+  "dataset": "PhiUSIIL Phishing URL Dataset (UCI id 967)",
+  "dati": {
+    "righe_file": 235795,
+    "siti_ambigui_rimossi": 58,
+    "siti_unici": 219036
+  },
+  "divisione": "70/15/15 per gruppi di dominio registrato (GroupShuffleSplit)",
+  "seed": 42,
+  "caratteristiche": [
+    "lunghezza_dominio",
+    "lunghezza_nome_sito",
+    "lunghezza_tld",
+    "num_sottodomini",
+    "num_trattini_dominio",
+    "num_cifre_dominio",
+    "dominio_e_ip",
+    "entropia_dominio",
+    "max_consonanti_consecutive",
+    "tld_sospetto",
+    "ha_punycode",
+    "num_parole_sospette",
+    "marchio_fuori_posto",
+    "e_accorciatore",
+    "hosting_gratuito"
+  ],
+  "parametri_modello": {
+    "boosting_type": "gbdt",
+    "class_weight": null,
+    "colsample_bytree": 0.8,
+    "importance_type": "split",
+    "learning_rate": 0.05,
+    "max_depth": -1,
+    "min_child_samples": 20,
+    "min_child_weight": 0.001,
+    "min_split_gain": 0.0,
+    "n_estimators": 1000,
+    "n_jobs": null,
+    "num_leaves": 31,
+    "objective": null,
+    "random_state": 42,
+    "reg_alpha": 0.0,
+    "reg_lambda": 0.0,
+    "subsample": 0.8,
+    "subsample_for_bin": 200000,
+    "subsample_freq": 1,
+    "deterministic": true,
+    "verbose": -1
+  },
+  "alberi_usati": 285,
+  "soglie": {
+    "sospetto": 0.3778405912108901,
+    "pericoloso": 0.751465063628186
+  },
+  "risultati_test": {
+    "auc": 0.8272994176611224,
+    "soglia_sospetto": {
+      "recall": 0.6021940568750666,
+      "fpr": 0.04517579721995094,
+      "precisione": 0.8647904557968797,
+      "veri_positivi": 5654,
+      "falsi_negativi": 3735,
+      "falsi_positivi": 884,
+      "veri_negativi": 18684
+    },
+    "soglia_pericoloso": {
+      "recall": 0.512727660027692,
+      "fpr": 0.007154538021259199,
+      "precisione": 0.9717400080742834,
+      "veri_positivi": 4814,
+      "falsi_negativi": 4575,
+      "falsi_positivi": 140,
+      "veri_negativi": 19428
+    },
+    "confronto_regressione_logistica": {
+      "recall": 0.5656619448290553,
+      "fpr": 0.038736713000817664,
+      "precisione": 0.8751029823694183,
+      "veri_positivi": 5311,
+      "falsi_negativi": 4078,
+      "falsi_positivi": 758,
+      "veri_negativi": 18810
+    }
+  },
+  "versioni": {
+    "python": "3.12.10",
+    "lightgbm": "4.7.0",
+    "scikit-learn": "1.9.1",
+    "pandas": "3.1.2",
+    "numpy": "2.5.5"
+  }
+}

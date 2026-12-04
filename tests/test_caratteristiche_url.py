@@ -63,3 +63,26 @@ def test_siti_ufficiali_di_altri_paesi_non_sono_fuori_posto():
     assert estrai_caratteristiche("https://www.amazon.co.uk/")["marchio_fuori_posto"] == 0
     assert estrai_caratteristiche("https://www.agenziaentrate.gov.it/portale")["marchio_fuori_posto"] == 0
     assert estrai_caratteristiche("https://amazon-rimborso.com/")["marchio_fuori_posto"] == 1
+
+
+def test_hosting_gratuito_e_consonanti():
+    c = estrai_caratteristiche("https://jumptruegallery.000webhostapp.com/download")
+    assert c["hosting_gratuito"] == 1
+    assert estrai_caratteristiche("https://kwan078lj.web.app")["hosting_gratuito"] == 1
+    assert estrai_caratteristiche("https://www.unibo.it")["hosting_gratuito"] == 0
+    assert estrai_caratteristiche("https://xkqztw.com")["max_consonanti_consecutive"] == 6
+
+
+def test_caratteristiche_dominio_ignorano_percorso_e_www():
+    from backend.ml.caratteristiche_url import CARATTERISTICHE_DOMINIO, caratteristiche_dominio
+    a = caratteristiche_dominio("https://www.unibo.it")
+    b = caratteristiche_dominio("http://unibo.it/it/didattica/login?id=5")
+    assert a == b  # stesso sito -> stesse caratteristiche
+    assert list(a) == CARATTERISTICHE_DOMINIO
+
+
+def test_host_normalizzato():
+    from backend.ml.caratteristiche_url import host_normalizzato
+    assert host_normalizzato("https://WWW.Sito.IT/pagina") == "sito.it"
+    assert host_normalizzato("sito.it") == "sito.it"
+    assert host_normalizzato("http://[::1]/x") == "::1"
