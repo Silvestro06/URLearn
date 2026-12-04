@@ -1,0 +1,45 @@
+# Percorsi tipici di siti LEGITTIMI. Vengono aggiunti a domini reali della classifica Tranco
+# per creare URL legittimi "con percorso" (dati semi-sintetici, documentati nella relazione).
+# Alcuni contengono di proposito parole come "login" o "account": sono i casi difficili.
+/
+/it/
+/en/
+/chi-siamo
+/contatti
+/about
+/about-us
+/contact
+/privacy-policy
+/privacy
+/cookie-policy
+/news
+/blog
+/blog/2026/11/novita-del-mese
+/prodotti
+/products/new-arrivals
+/shop/categoria/scarpe?page=2
+/search?q=offerte
+/help
+/faq
+/support/article/12345
+/careers
+/lavora-con-noi
+/servizi/assistenza
+/eventi/calendario
+/login
+/account/login
+/signin
+/user/profile
+/my-account/orders
+/cart
+/checkout
+/download
+/docs/getting-started
+/it/didattica/corsi
+/notizie/articolo-del-giorno
+/watch?v=abc123
+/p/12345
+/category/tecnologia/smartphone
+/en-us/support/contact
+/index.html
+/images/logo.png

@@ -16,7 +16,17 @@ function mostraErrore(testo) {
 function mostraRisultato(dati) {
   document.getElementById("risultato-verdetto").textContent = dati.verdetto;
   document.getElementById("risultato-punteggio").textContent = dati.punteggio;
-  document.getElementById("risultato-avviso").textContent = dati.avviso;
+  document.getElementById("risultato-avviso").textContent = dati.avviso ?? "";
+
+  // Elenco dei segnali di allarme (es. "Il link è accorciato...")
+  const listaSegnali = document.getElementById("risultato-segnali");
+  listaSegnali.replaceChildren();
+  for (const segnale of dati.segnali ?? []) {
+    const voce = document.createElement("li");
+    voce.textContent = segnale.descrizione;
+    listaSegnali.append(voce);
+  }
+  document.getElementById("titolo-segnali").hidden = listaSegnali.children.length === 0;
   boxErrore.hidden = true;
   boxRisultato.hidden = false;
 }

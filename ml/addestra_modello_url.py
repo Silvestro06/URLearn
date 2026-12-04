@@ -141,7 +141,7 @@ def main():
     )
     modello.fit(
         X["addestramento"], y["addestramento"],
-        eval_set=[(X["validazione"], y["validazione"])],
+        eval_X=X["validazione"], eval_y=y["validazione"],
         callbacks=[lightgbm.early_stopping(50, verbose=False)],
     )
     print(f"  Alberi usati (fermata anticipata): {modello.best_iteration_}")

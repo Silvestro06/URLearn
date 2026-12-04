@@ -50,6 +50,12 @@ class RichiestaAnalisi(BaseModel):
         return self
 
 
+class Segnale(BaseModel):
+    id: str
+    punti: int
+    descrizione: str
+
+
 class RisultatoAnalisi(BaseModel):
     id: int                # numero dell'analisi nel database
     creata_il: str         # data e ora del salvataggio
@@ -57,7 +63,8 @@ class RisultatoAnalisi(BaseModel):
     punteggio: int         # da 0 a 100
     url: str | None
     testo: str | None
-    avviso: str
+    segnali: list[Segnale] = []
+    avviso: str | None = None
 
 
 class VoceCronologia(BaseModel):
