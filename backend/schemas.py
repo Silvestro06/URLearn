@@ -23,7 +23,7 @@ class RichiestaAnalisi(BaseModel):
         if " " in valore:
             raise ValueError("L'indirizzo non può contenere spazi.")
         if "://" not in valore:
-            valore = "http://" + valore
+            valore = "https://" + valore
         parti = urlparse(valore)
         if parti.scheme not in ("http", "https"):
             raise ValueError("L'indirizzo deve iniziare con http:// oppure https://.")
