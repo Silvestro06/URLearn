@@ -40,3 +40,11 @@ def test_verdetti():
     assert verdetto_da_punteggio(40) == "Sospetto"
     assert verdetto_da_punteggio(69) == "Sospetto"
     assert verdetto_da_punteggio(70) == "Pericoloso"
+
+
+def test_nuove_regole():
+    assert "marchio_storpiato" in codici("https://robiox.com.gr/users/1/profile")
+    assert "hosting_gratuito" in codici("https://banca-sicura.000webhostapp.com/")
+    assert "molti_sottodomini" in codici("https://login.secure.paypal.com.verifica.sito.xyz/")
+    assert "molti_sottodomini" not in codici("https://www.didattica.unibo.it/")
+    assert "punycode" not in codici("https://xn--80ahmohdapg.xn--80asehdb/")

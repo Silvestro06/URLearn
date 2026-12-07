@@ -86,3 +86,39 @@ def test_host_normalizzato():
     assert host_normalizzato("https://WWW.Sito.IT/pagina") == "sito.it"
     assert host_normalizzato("sito.it") == "sito.it"
     assert host_normalizzato("http://[::1]/x") == "::1"
+
+
+# ---------- Correzioni dopo il test indipendente del 4 dicembre ----------
+
+def test_estensioni_in_due_parti():
+    from backend.ml.caratteristiche_url import dominio_registrato
+    assert dominio_registrato("roblox.com.ss") == "roblox.com.ss"
+    assert dominio_registrato("www.bbc.co.uk") == "bbc.co.uk"
+    assert dominio_registrato("mail.google.com") == "google.com"
+
+
+def test_marchio_su_estensione_insolita():
+    assert estrai_caratteristiche("https://roblox.com.ss/users/1/profile")["marchio_fuori_posto"] == 1
+    assert estrai_caratteristiche("https://www.roblox.et/users/1/profile")["marchio_fuori_posto"] == 1
+    assert estrai_caratteristiche("https://www.roblox.com/users/1/profile")["marchio_fuori_posto"] == 0
+    assert estrai_caratteristiche("https://firebase.googleapis.com/")["marchio_fuori_posto"] == 0
+
+
+def test_marchio_storpiato():
+    assert estrai_caratteristiche("https://robiox.com.gr/users/1")["marchio_storpiato"] == 1
+    assert estrai_caratteristiche("https://paypa1-sicurezza.com/")["marchio_storpiato"] == 1
+    assert estrai_caratteristiche("https://www.netfiix.com/")["marchio_storpiato"] == 1
+    # parole italiane normali NON devono essere scambiate per marchi storpiati
+    assert estrai_caratteristiche("https://posta.libero.it/")["marchio_storpiato"] == 0
+    assert estrai_caratteristiche("https://www.paypal.com/")["marchio_storpiato"] == 0
+
+
+def test_punycode_misto_e_alfabeti_stranieri():
+    assert estrai_caratteristiche("https://xn--pypal-4ve.com/")["punycode_misto"] == 1   # pаypal con 'а' cirillica
+    assert estrai_caratteristiche("https://xn--80ahmohdapg.xn--80asehdb/")["punycode_misto"] == 0  # tutto cirillico
+    assert estrai_caratteristiche("https://xn--83cavk5j.com/")["punycode_misto"] == 0  # tutto thailandese
+
+
+def test_il_modello_vede_solo_il_dominio_registrato():
+    from backend.ml.caratteristiche_url import caratteristiche_dominio
+    assert caratteristiche_dominio("https://servizi.inps.it/a/b") == caratteristiche_dominio("https://www.inps.it")

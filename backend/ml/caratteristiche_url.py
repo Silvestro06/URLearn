@@ -33,23 +33,25 @@ PAROLE_SOSPETTE = [
     "suspend", "sospeso", "webscr", "credential",
 ]
 
-# Marchi spesso imitati -> nomi dei loro siti ufficiali (vale per qualsiasi estensione:
-# "amazon" copre amazon.it, amazon.com, amazon.de...)
+# Marchi spesso imitati -> nomi dei loro siti ufficiali.
+# Un sito è considerato ufficiale solo se il NOME è tra questi E l'ESTENSIONE è tra le
+# ESTENSIONI_UFFICIALI (così amazon.it e amazon.co.uk vanno bene, roblox.com.ss no).
 MARCHI = {
-    "paypal": {"paypal"},
+    "paypal": {"paypal", "paypalobjects"},
     "poste": {"poste", "posteitaliane"},
     "bancoposta": {"poste", "posteitaliane"},
+    "posteitaliane": {"poste", "posteitaliane"},
     "intesa": {"intesasanpaolo"},
     "unicredit": {"unicredit"},
-    "amazon": {"amazon"},
+    "amazon": {"amazon", "amazonaws"},
     "apple": {"apple"},
     "icloud": {"icloud", "apple"},
-    "microsoft": {"microsoft", "microsoftonline", "live", "office"},
+    "microsoft": {"microsoft", "microsoftonline", "live", "office", "windows"},
     "outlook": {"outlook", "live", "microsoft", "office"},
     "office365": {"office", "microsoft"},
-    "google": {"google", "youtube", "gmail"},
+    "google": {"google", "googleapis", "gstatic", "googleusercontent", "youtube", "gmail"},
     "netflix": {"netflix"},
-    "facebook": {"facebook", "fb"},
+    "facebook": {"facebook", "fb", "fbcdn"},
     "instagram": {"instagram"},
     "whatsapp": {"whatsapp"},
     "inps": {"inps"},
@@ -57,10 +59,37 @@ MARCHI = {
     "nexi": {"nexi"},
     "dhl": {"dhl"},
     "brt": {"brt"},
+    "roblox": {"roblox", "rbxcdn"},
+    "steamcommunity": {"steamcommunity"},
+    "steampowered": {"steampowered"},
+    "discord": {"discord", "discordapp"},
+    "binance": {"binance"},
+    "coinbase": {"coinbase"},
+    "metamask": {"metamask"},
+    "linkedin": {"linkedin"},
+    "telegram": {"telegram"},
+    "spotify": {"spotify"},
+    "ebay": {"ebay"},
+    "dropbox": {"dropbox"},
+    "docusign": {"docusign"},
+    "wetransfer": {"wetransfer"},
+    "fedex": {"fedex"},
 }
+
+ESTENSIONI_UFFICIALI = {
+    "com", "it", "net", "org", "eu", "de", "fr", "es", "nl", "be", "ch", "at", "pt", "ie",
+    "se", "pl", "ca", "co.uk", "com.br", "com.au", "co.jp", "gov.it", "io", "app", "tv", "me",
+}
+
+# Per scoprire i nomi "storpiati" (es. paypa1, robiox) usiamo solo i marchi lunghi almeno
+# 6 lettere: con quelli più corti ci sarebbero troppi falsi allarmi (poste -> posta, apple -> apply).
+MARCHI_DA_CONFRONTARE = [m for m in MARCHI if len(m) >= 6]
 
 # Suffissi composti da due parti (es. "co.uk"): servono per trovare il dominio registrato
 SUFFISSI_DOPPI = {"co.uk", "com.br", "com.au", "co.jp", "co.in", "gov.it", "edu.it", "com.cn", "org.uk"}
+
+# Secondi livelli "generici": in roblox.com.ss il nome registrato è "roblox", non "com"
+SECONDI_LIVELLI_GENERICI = {"com", "co", "net", "org", "gov", "edu", "ac", "or", "ne", "go"}
 
 # Servizi di hosting gratuito: chiunque può aprire un sito in pochi minuti, senza verifiche
 HOSTING_GRATUITI = {
@@ -82,7 +111,9 @@ DESCRIZIONI = {
     "lunghezza_percorso": "Lunghezza della parte dopo il nome del sito",
     "num_sottodomini": "Numero di sottodomini (parti separate da punti prima del nome del sito)",
     "num_trattini_dominio": "Numero di trattini nel nome del sito",
+    "num_trattini_nome": "Numero di trattini nel nome registrato del sito",
     "num_cifre_dominio": "Numero di cifre nel nome del sito",
+    "num_cifre_nome": "Numero di cifre nel nome registrato del sito",
     "dominio_e_ip": "Il sito è indicato con un indirizzo numerico (IP) invece che con un nome",
     "usa_https": "L'indirizzo usa la connessione cifrata HTTPS",
     "ha_porta": "L'indirizzo specifica una porta di rete insolita",
@@ -94,9 +125,11 @@ DESCRIZIONI = {
     "entropia_dominio": "Casualità delle lettere nel nome del sito",
     "max_consonanti_consecutive": "Numero massimo di consonanti di fila nel nome (es. 'xkqzt')",
     "tld_sospetto": "Il sito usa un'estensione (es. .xyz, .top) spesso sfruttata dai truffatori",
-    "ha_punycode": "Il nome del sito usa caratteri speciali che imitano lettere normali",
+    "ha_punycode": "Il nome del sito contiene caratteri non latini (codifica punycode)",
+    "punycode_misto": "Il nome del sito mescola lettere latine e caratteri di altri alfabeti che le imitano",
     "num_parole_sospette": "Numero di parole tipiche delle truffe (login, verifica, conto...)",
     "marchio_fuori_posto": "Il nome di un marchio noto compare, ma il sito non è quello ufficiale",
+    "marchio_storpiato": "Il nome del sito assomiglia molto a un marchio noto, con una lettera cambiata",
     "e_accorciatore": "L'indirizzo usa un servizio che accorcia i link e nasconde la destinazione",
     "hosting_gratuito": "Il sito è ospitato da un servizio gratuito dove chiunque può aprire pagine",
     "num_livelli_percorso": "Numero di cartelle nel percorso",
@@ -104,13 +137,13 @@ DESCRIZIONI = {
 }
 NOMI_CARATTERISTICHE = list(DESCRIZIONI)
 
-# Le caratteristiche che riguardano SOLO il nome del sito: sono quelle usate dal modello
-# di Machine Learning (vedi la Tappa 4, parte 2, per il motivo).
+# Le caratteristiche usate dal modello di Machine Learning. Riguardano SOLO il dominio
+# registrato (es. "unibo.it"): niente sottodomini, percorso, www o http/https, perché nel
+# dataset di addestramento quelle parti contengono "scorciatoie" (vedi Tappa 4, parti 2 e 4).
 CARATTERISTICHE_DOMINIO = [
-    "lunghezza_dominio", "lunghezza_nome_sito", "lunghezza_tld", "num_sottodomini",
-    "num_trattini_dominio", "num_cifre_dominio", "dominio_e_ip", "entropia_dominio",
-    "max_consonanti_consecutive", "tld_sospetto", "ha_punycode", "num_parole_sospette",
-    "marchio_fuori_posto", "e_accorciatore", "hosting_gratuito",
+    "lunghezza_nome_sito", "lunghezza_tld", "num_trattini_nome", "num_cifre_nome",
+    "dominio_e_ip", "entropia_dominio", "max_consonanti_consecutive", "tld_sospetto",
+    "ha_punycode", "num_parole_sospette", "marchio_fuori_posto",
 ]
 
 
@@ -128,6 +161,56 @@ def _max_consonanti_consecutive(testo: str) -> int:
     return max((len(g) for g in gruppi), default=0)
 
 
+def _distanza(a: str, b: str) -> int:
+    """Distanza di Levenshtein: quante lettere bisogna cambiare, aggiungere o togliere per passare da a a b."""
+    precedente = list(range(len(b) + 1))
+    for i, lettera_a in enumerate(a, 1):
+        attuale = [i]
+        for j, lettera_b in enumerate(b, 1):
+            attuale.append(min(precedente[j] + 1, attuale[j - 1] + 1, precedente[j - 1] + (lettera_a != lettera_b)))
+        precedente = attuale
+    return precedente[-1]
+
+
+def _sostituisci_sosia(testo: str) -> str:
+    """Rimette a posto i trucchi più comuni: 0 -> o, 1 -> l, rn -> m, vv -> w."""
+    return testo.replace("0", "o").replace("1", "l").replace("rn", "m").replace("vv", "w")
+
+
+def marchio_storpiato(host: str) -> bool:
+    """True se una parte del nome è QUASI uguale a un marchio noto (ma non uguale)."""
+    pezzi = [p for etichetta in host.split(".") for p in etichetta.split("-") if len(p) >= 5]
+    for pezzo in pezzi:
+        for marchio in MARCHI_DA_CONFRONTARE:
+            if pezzo == marchio:
+                continue
+            if _sostituisci_sosia(pezzo) == marchio or (
+                abs(len(pezzo) - len(marchio)) <= 1 and _distanza(pezzo, marchio) == 1
+            ):
+                return True
+    return False
+
+
+def punycode_misto(host: str) -> bool:
+    """True se un'etichetta punycode, decodificata, mescola lettere latine e caratteri di altri alfabeti.
+
+    'xn--pypal-4ve' -> 'pаypal' (con una 'а' cirillica): misto, quindi sospetto.
+    Un nome scritto TUTTO in cirillico o in thailandese invece è normale per gli utenti di quei paesi.
+    """
+    for etichetta in host.split("."):
+        if not etichetta.startswith("xn--"):
+            continue
+        try:
+            decodificata = etichetta.encode("ascii").decode("idna")
+        except (UnicodeError, ValueError):
+            return True  # codifica non valida: sospetta
+        ha_latine = any("a" <= c <= "z" for c in decodificata)
+        ha_altre = any(ord(c) > 127 and c.isalpha() for c in decodificata)
+        if ha_latine and ha_altre:
+            return True
+    return False
+
+
 def _e_ip(host: str) -> bool:
     try:
         ipaddress.ip_address(host)
@@ -137,9 +220,15 @@ def _e_ip(host: str) -> bool:
 
 
 def dominio_registrato(host: str) -> str:
-    """Da 'login.paypal.com.sito-falso.xyz' ricava 'sito-falso.xyz' (la parte che conta davvero)."""
+    """Da 'login.paypal.com.sito-falso.xyz' ricava 'sito-falso.xyz' (la parte che conta davvero).
+
+    Gestisce anche le estensioni in due parti: 'roblox.com.ss' -> 'roblox.com.ss', 'bbc.co.uk' -> 'bbc.co.uk'.
+    """
     parti = host.split(".")
-    if len(parti) >= 3 and ".".join(parti[-2:]) in SUFFISSI_DOPPI:
+    if len(parti) >= 3 and (
+        ".".join(parti[-2:]) in SUFFISSI_DOPPI
+        or (len(parti[-1]) == 2 and parti[-2] in SECONDI_LIVELLI_GENERICI)
+    ):
         return ".".join(parti[-3:])
     return ".".join(parti[-2:])
 
@@ -165,9 +254,11 @@ def estrai_caratteristiche(url: str) -> dict:
     tld = host.rsplit(".", 1)[-1] if "." in host else ""
 
     nome_sito = dominio.split(".")[0] if dominio else ""  # "sito-falso.xyz" -> "sito-falso"
+    estensione = dominio.split(".", 1)[1] if "." in dominio else ""  # "bbc.co.uk" -> "co.uk"
     marchio_fuori_posto = 0
     for marchio, nomi_ufficiali in MARCHI.items():
-        if marchio in url_minuscolo and nome_sito not in nomi_ufficiali:
+        ufficiale = nome_sito in nomi_ufficiali and estensione in ESTENSIONI_UFFICIALI
+        if marchio in url_minuscolo and not ufficiale:
             marchio_fuori_posto = 1
             break
 
@@ -179,7 +270,9 @@ def estrai_caratteristiche(url: str) -> dict:
         "lunghezza_percorso": len(percorso),
         "num_sottodomini": num_sottodomini,
         "num_trattini_dominio": host.count("-"),
+        "num_trattini_nome": nome_sito.count("-"),
         "num_cifre_dominio": sum(c.isdigit() for c in host),
+        "num_cifre_nome": sum(c.isdigit() for c in nome_sito),
         "dominio_e_ip": int(e_ip),
         "usa_https": int(parti.scheme == "https"),
         "ha_porta": int(porta is not None and porta not in (80, 443)),
@@ -192,8 +285,10 @@ def estrai_caratteristiche(url: str) -> dict:
         "max_consonanti_consecutive": _max_consonanti_consecutive(nome_sito),
         "tld_sospetto": int(tld in TLD_SOSPETTI),
         "ha_punycode": int("xn--" in host),
+        "punycode_misto": int(punycode_misto(host)),
         "num_parole_sospette": sum(p in url_minuscolo for p in PAROLE_SOSPETTE),
         "marchio_fuori_posto": marchio_fuori_posto,
+        "marchio_storpiato": int(not e_ip and marchio_storpiato(host)),
         "e_accorciatore": int(host.removeprefix("www.") in ACCORCIATORI),
         "hosting_gratuito": int(dominio in HOSTING_GRATUITI),
         "num_livelli_percorso": percorso.count("/"),
@@ -214,9 +309,15 @@ def host_normalizzato(url: str) -> str:
     return host.removeprefix("www.")
 
 
-def caratteristiche_dominio(url: str) -> dict:
-    """Le caratteristiche del SOLO nome del sito (percorso, parametri e 'www.' vengono ignorati)."""
+def dominio_registrato_di(url: str) -> str:
+    """Il dominio registrato di un URL: 'https://mail.google.com/x' -> 'google.com'. Gli IP restano IP."""
     host = host_normalizzato(url)
+    return host if (not host or _e_ip(host)) else dominio_registrato(host)
+
+
+def caratteristiche_dominio(url: str) -> dict:
+    """Le caratteristiche del SOLO dominio registrato (sottodomini, percorso, www e http/https ignorati)."""
+    host = dominio_registrato_di(url)
     if ":" in host:  # indirizzo IPv6, va scritto tra parentesi quadre
         host = f"[{host}]"
     tutte = estrai_caratteristiche("https://" + host)

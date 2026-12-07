@@ -28,8 +28,7 @@ from sklearn.preprocessing import StandardScaler
 from backend.ml.caratteristiche_url import (
     CARATTERISTICHE_DOMINIO,
     caratteristiche_dominio,
-    dominio_registrato,
-    host_normalizzato,
+    dominio_registrato_di,
 )
 
 SEED = 42                    # "seme" dei numeri casuali: stesso seme = stessi risultati (RNF-23)
@@ -49,21 +48,21 @@ def carica_dati():
     dati = pd.read_csv(FILE_DATASET, usecols=["URL", "label"])
     righe_iniziali = len(dati)
     dati["phishing"] = 1 - dati["label"]          # nel dataset 1 = legittimo: invertiamo
-    dati["host"] = dati["URL"].map(host_normalizzato)
+    dati["host"] = dati["URL"].map(dominio_registrato_di)   # es. "mail.google.com" -> "google.com"
     dati = dati[dati["host"] != ""]
 
-    # Lo stesso sito con etichette diverse è un dato contraddittorio: lo togliamo
+    # Lo stesso dominio con etichette diverse è un dato contraddittorio: lo togliamo
     etichette_per_host = dati.groupby("host")["phishing"].nunique()
     ambigui = set(etichette_per_host[etichette_per_host > 1].index)
     dati = dati[~dati["host"].isin(ambigui)]
 
-    # Il modello guarda solo il nome del sito: teniamo UNA riga per ogni sito
+    # Il modello guarda solo il dominio registrato: teniamo UNA riga per ogni dominio
     dati = dati.drop_duplicates(subset="host").reset_index(drop=True)
-    dati["gruppo"] = dati["host"].map(dominio_registrato)
+    dati["gruppo"] = dati["host"]
 
-    print(f"Righe nel file:                 {righe_iniziali:,}")
-    print(f"Siti con etichette in conflitto: {len(ambigui):,} (rimossi)")
-    print(f"Siti unici usati:               {len(dati):,}")
+    print(f"Righe nel file:                    {righe_iniziali:,}")
+    print(f"Domini con etichette in conflitto: {len(ambigui):,} (rimossi)")
+    print(f"Domini registrati unici usati:     {len(dati):,}")
     print(dati["phishing"].value_counts().rename({0: "  legittimi", 1: "  phishing"}).to_string())
     return dati, {"righe_file": righe_iniziali, "siti_ambigui_rimossi": len(ambigui), "siti_unici": len(dati)}
 
@@ -184,6 +183,7 @@ def main():
     info = {
         "creato_il": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "dataset": "PhiUSIIL Phishing URL Dataset (UCI id 967)",
+        "versione": "2 - solo dominio registrato (7 dicembre 2026)",
         "dati": info_dati,
         "divisione": "70/15/15 per gruppi di dominio registrato (GroupShuffleSplit)",
         "seed": SEED,

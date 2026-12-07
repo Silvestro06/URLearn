@@ -2,11 +2,16 @@
 
 Il dataset di addestramento non permette di imparare in modo affidabile questi segnali
 (vedi Tappa 4, parte 2), quindi li valutiamo con regole esplicite e punti dichiarati.
-I punti sono stati fissati PRIMA della valutazione sul test indipendente.
+Versione 1 (4 dicembre 2026): punti fissati PRIMA del primo test indipendente.
+Versione 2 (7 dicembre 2026): dopo il primo test, aggiunte le regole marchio_storpiato,
+hosting_gratuito e molti_sottodomini; marchio_imitato portato da 25 a 35 punti; la regola
+punycode scatta solo se il nome mescola alfabeti diversi. Va verificata su dati NUOVI.
 """
 from urllib.parse import urlparse
 
 from backend.ml.caratteristiche_url import PAROLE_SOSPETTE, estrai_caratteristiche
+
+SOTTODOMINI_MASSIMI = 3  # oltre questo numero (www escluso) l'indirizzo è insolitamente complicato
 
 PUNTI_PAROLA_SOSPETTA = 8
 MASSIMO_PUNTI_PAROLE = 24
@@ -19,16 +24,24 @@ def segnali_resto_url(url: str) -> list[dict]:
         url = "https://" + url
     parti = urlparse(url)
     percorso_e_parametri = (parti.path + "?" + parti.query).lower()
+    host = (parti.hostname or "").lower()
+    sottodomini = c["num_sottodomini"] - int(host.startswith("www."))
 
     regole = [
         ("chiocciola", c["ha_chiocciola"], 30,
          "L'indirizzo contiene il simbolo @: tutto ciò che sta prima viene ignorato dal browser"),
         ("indirizzo_ip", c["dominio_e_ip"], 35,
          "Il sito è indicato con un numero (indirizzo IP) invece che con un nome"),
-        ("punycode", c["ha_punycode"], 25,
-         "Il nome del sito usa caratteri speciali che possono imitare lettere normali"),
-        ("marchio_imitato", c["marchio_fuori_posto"], 25,
+        ("punycode", c["punycode_misto"], 25,
+         "Il nome del sito mescola lettere normali e caratteri di altri alfabeti che le imitano"),
+        ("marchio_imitato", c["marchio_fuori_posto"], 35,
          "Compare il nome di un marchio noto, ma il sito non è quello ufficiale"),
+        ("marchio_storpiato", c["marchio_storpiato"], 35,
+         "Il nome del sito assomiglia a quello di un marchio noto, ma con una lettera diversa"),
+        ("hosting_gratuito", c["hosting_gratuito"], 15,
+         "Il sito è ospitato su un servizio gratuito dove chiunque può creare pagine in pochi minuti"),
+        ("molti_sottodomini", int(sottodomini > SOTTODOMINI_MASSIMI), 10,
+         "L'indirizzo ha molti sottodomini, un trucco per far sembrare vero un sito falso"),
         ("accorciatore", c["e_accorciatore"], 20,
          "Il link è accorciato e nasconde la vera destinazione"),
         ("file_pericoloso", c["file_pericoloso"], 30,

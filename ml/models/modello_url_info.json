@@ -1,29 +1,26 @@
 {
-  "creato_il": "2026-12-04T10:52:40+00:00",
+  "creato_il": "2026-12-07T15:39:53+00:00",
   "dataset": "PhiUSIIL Phishing URL Dataset (UCI id 967)",
+  "versione": "2 - solo dominio registrato (7 dicembre 2026)",
   "dati": {
     "righe_file": 235795,
-    "siti_ambigui_rimossi": 58,
-    "siti_unici": 219036
+    "siti_ambigui_rimossi": 154,
+    "siti_unici": 173809
   },
   "divisione": "70/15/15 per gruppi di dominio registrato (GroupShuffleSplit)",
   "seed": 42,
   "caratteristiche": [
-    "lunghezza_dominio",
     "lunghezza_nome_sito",
     "lunghezza_tld",
-    "num_sottodomini",
-    "num_trattini_dominio",
-    "num_cifre_dominio",
+    "num_trattini_nome",
+    "num_cifre_nome",
     "dominio_e_ip",
     "entropia_dominio",
     "max_consonanti_consecutive",
     "tld_sospetto",
     "ha_punycode",
     "num_parole_sospette",
-    "marchio_fuori_posto",
-    "e_accorciatore",
-    "hosting_gratuito"
+    "marchio_fuori_posto"
   ],
   "parametri_modello": {
     "boosting_type": "gbdt",
@@ -48,39 +45,39 @@
     "deterministic": true,
     "verbose": -1
   },
-  "alberi_usati": 285,
+  "alberi_usati": 184,
   "soglie": {
-    "sospetto": 0.3778405912108901,
-    "pericoloso": 0.751465063628186
+    "sospetto": 0.35459092464410624,
+    "pericoloso": 0.6036944261434763
   },
   "risultati_test": {
-    "auc": 0.8272994176611224,
+    "auc": 0.7095820068902021,
     "soglia_sospetto": {
-      "recall": 0.6021940568750666,
-      "fpr": 0.04517579721995094,
-      "precisione": 0.8647904557968797,
-      "veri_positivi": 5654,
-      "falsi_negativi": 3735,
-      "falsi_positivi": 884,
-      "veri_negativi": 18684
+      "recall": 0.3675805965652305,
+      "fpr": 0.05109601728928682,
+      "precisione": 0.7107486163705214,
+      "veri_positivi": 2440,
+      "falsi_negativi": 4198,
+      "falsi_positivi": 993,
+      "veri_negativi": 18441
     },
     "soglia_pericoloso": {
-      "recall": 0.512727660027692,
-      "fpr": 0.007154538021259199,
-      "precisione": 0.9717400080742834,
-      "veri_positivi": 4814,
-      "falsi_negativi": 4575,
-      "falsi_positivi": 140,
-      "veri_negativi": 19428
+      "recall": 0.2749322084965351,
+      "fpr": 0.010805804260574252,
+      "precisione": 0.8968058968058968,
+      "veri_positivi": 1825,
+      "falsi_negativi": 4813,
+      "falsi_positivi": 210,
+      "veri_negativi": 19224
     },
     "confronto_regressione_logistica": {
-      "recall": 0.5656619448290553,
-      "fpr": 0.038736713000817664,
-      "precisione": 0.8751029823694183,
-      "veri_positivi": 5311,
-      "falsi_negativi": 4078,
-      "falsi_positivi": 758,
-      "veri_negativi": 18810
+      "recall": 0.34498342874359744,
+      "fpr": 0.04975815580940619,
+      "precisione": 0.7031010132023334,
+      "veri_positivi": 2290,
+      "falsi_negativi": 4348,
+      "falsi_positivi": 967,
+      "veri_negativi": 18467
     }
   },
   "versioni": {

@@ -6,8 +6,13 @@ Usa dati che il modello non ha MAI visto e che vengono da fonti diverse dal data
                + URL scritti a mano (ml/dati_test/legittimi_curati.txt)
 
 Esecuzione:
-    python -m ml.valuta_indipendente
+    python -m ml.valuta_indipendente                                  (tutti i feed, seme 42)
+    python -m ml.valuta_indipendente --feed openphish_2026-12-07.txt --seed 7 --tranco-id 8PN5V
+
+Con --feed si usa UN solo feed, togliendo i siti già presenti nei feed precedenti:
+serve per verificare le modifiche su dati davvero NUOVI.
 """
+import argparse
 import json
 import random
 from datetime import datetime, timezone
@@ -20,13 +25,24 @@ from backend.ml.analizzatore_url import analizza_url
 from backend.ml.caratteristiche_url import host_normalizzato
 from backend.ml.punteggio import SOGLIA_PERICOLOSO, SOGLIA_SOSPETTO
 
-SEED = 42
+SEED_PREDEFINITO = 42
 QUANTI_PER_GRUPPO = 3000          # quanti siti legittimi prendere da ciascun gruppo Tranco
 POSIZIONE_MASSIMA_TRANCO = 100_000  # solo i siti più visitati: quasi certamente legittimi
 
 CARTELLA_DATI = Path("ml/datasets")
 CARTELLA_TEST = Path("ml/dati_test")
 FILE_ADDESTRAMENTO = CARTELLA_DATI / "PhiUSIIL_Phishing_URL_Dataset.csv"
+
+# Sottodomini che una persona può davvero incollare (mail.google.com, servizi.inps.it...).
+# Escludiamo quelli tecnici (server DNS, reti di distribuzione, indirizzi interni), che nessuno
+# riceve in un messaggio. Elenco deciso PRIMA di eseguire la versione 2 del test.
+SOTTODOMINI_PER_UTENTI = {
+    "mail", "webmail", "account", "accounts", "login", "my", "shop", "store", "support", "help",
+    "docs", "blog", "news", "app", "web", "portal", "portale", "servizi", "areaclienti", "clienti",
+    "online", "m", "en", "it", "de", "fr", "es", "secure", "community", "forum", "learn", "elearning",
+    "drive", "music", "maps", "translate", "photos", "calendar", "id", "signin", "auth", "pay",
+    "checkout", "booking", "careers", "jobs", "developer", "developers", "status", "events", "edu",
+}
 
 
 def titolo(testo):
@@ -44,13 +60,25 @@ def leggi_tranco(nome_file: str) -> list[str]:
     return tabella["dominio"].astype(str).tolist()
 
 
-def prepara_dati(generatore: random.Random) -> pd.DataFrame:
+def leggi_phishing(feed: str | None) -> list[str]:
+    tutti = sorted(CARTELLA_DATI.glob("openphish_*.txt"))
+    if feed is None:
+        return [url for file in tutti for url in leggi_righe(file)]
+    scelto = CARTELLA_DATI / feed
+    if not scelto.exists():
+        raise SystemExit(f"File {scelto} non trovato.")
+    gia_visti = {host_normalizzato(u) for file in tutti if file != scelto for u in leggi_righe(file)}
+    nuovi = [u for u in leggi_righe(scelto) if host_normalizzato(u) not in gia_visti]
+    print(f"Feed {feed}: {len(nuovi)} URL con siti mai visti nei feed precedenti")
+    return nuovi
+
+
+def prepara_dati(generatore: random.Random, feed: str | None) -> pd.DataFrame:
     righe = []
 
-    # --- Phishing recenti: tutti i file openphish_*.txt (puoi scaricarne più di uno, in giorni diversi)
-    for file in sorted(CARTELLA_DATI.glob("openphish_*.txt")):
-        for url in leggi_righe(file):
-            righe.append({"url": url, "phishing": 1, "gruppo": "phishing OpenPhish"})
+    # --- Phishing recenti (OpenPhish)
+    for url in leggi_phishing(feed):
+        righe.append({"url": url, "phishing": 1, "gruppo": "phishing OpenPhish"})
 
     # --- Legittimi 1: home page dei siti più visitati
     domini = leggi_tranco("tranco_domini.csv")
@@ -58,7 +86,10 @@ def prepara_dati(generatore: random.Random) -> pd.DataFrame:
         righe.append({"url": f"https://{dominio}/", "phishing": 0, "gruppo": "legittimi: home page"})
 
     # --- Legittimi 2: siti con sottodomini (es. mail.google.com)
-    con_sottodomini = [d for d in leggi_tranco("tranco_sottodomini.csv") if d.count(".") >= 2]
+    con_sottodomini = [
+        d for d in leggi_tranco("tranco_sottodomini.csv")
+        if d.count(".") >= 2 and d.split(".")[0] in SOTTODOMINI_PER_UTENTI
+    ]
     for host in generatore.sample(con_sottodomini, min(QUANTI_PER_GRUPPO, len(con_sottodomini))):
         righe.append({"url": f"https://{host}/", "phishing": 0, "gruppo": "legittimi: con sottodominio"})
 
@@ -89,10 +120,16 @@ def percentuale(valore) -> str:
 
 
 def main():
-    generatore = random.Random(SEED)
+    argomenti = argparse.ArgumentParser(description="Test indipendente del sistema per gli URL")
+    argomenti.add_argument("--feed", help="usa solo questo file OpenPhish (es. openphish_2026-12-07.txt)")
+    argomenti.add_argument("--seed", type=int, default=SEED_PREDEFINITO, help="seme per scegliere i siti legittimi")
+    argomenti.add_argument("--tranco-id", default="", help="identificativo della lista Tranco usata")
+    scelte = argomenti.parse_args()
+    np.random.seed(scelte.seed)
+    generatore = random.Random(scelte.seed)
 
     titolo("1. DATI DEL TEST INDIPENDENTE")
-    dati = prepara_dati(generatore)
+    dati = prepara_dati(generatore, scelte.feed)
     dati, gia_visti = rimuovi_siti_gia_visti(dati)
     print(f"Siti rimossi perché presenti nel dataset di addestramento: {gia_visti}")
     print(dati["gruppo"].value_counts().to_string())
@@ -141,14 +178,16 @@ def main():
     titolo("6. SALVATAGGIO")
     rapporto = {
         "creato_il": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-        "seed": SEED,
-        "file_phishing": [f.name for f in sorted(CARTELLA_DATI.glob("openphish_*.txt"))],
+        "seed": scelte.seed,
+        "tranco_id": scelte.tranco_id,
+        "file_phishing": [scelte.feed] if scelte.feed else [f.name for f in sorted(CARTELLA_DATI.glob("openphish_*.txt"))],
         "siti_rimossi_perche_gia_visti": gia_visti,
         "gruppi": risultati_gruppi,
         "recall_complessiva": recall,
         "falsi_allarmi_complessivi": fpr,
     }
-    destinazione = Path("ml/models/valutazione_indipendente_url.json")
+    data = datetime.now().strftime("%Y-%m-%d")
+    destinazione = Path(f"ml/models/valutazione_indipendente_url_{data}_seed{scelte.seed}.json")
     destinazione.write_text(json.dumps(rapporto, indent=2, ensure_ascii=False, default=float), encoding="utf-8")
     dati.to_csv("ml/datasets/valutazione_indipendente_dettaglio.csv", index=False)
     print(f"  Rapporto: {destinazione}")
@@ -156,5 +195,4 @@ def main():
 
 
 if __name__ == "__main__":
-    np.random.seed(SEED)
     main()
