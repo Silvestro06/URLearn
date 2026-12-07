@@ -1,9 +1,12 @@
 {
-  "creato_il": "2026-12-07T16:23:58+00:00",
+  "creato_il": "2026-12-07T17:05:28+00:00",
   "dataset": {
     "email": "Zenodo 8339691 (Champa et al., 2024), file Nazario_5.csv e Nigerian_5.csv, CC BY 4.0",
     "sms": "UCI SMS Spam Collection (id 228)",
-    "test_italiano": "ml\\dati_test\\testi_italiani.csv"
+    "sintetici": "ml/datasets/testi_sintetici.csv, generati con qwen2.5:7b (ml/genera_testi_sintetici.py)",
+    "test_italiano": [
+      "ml\\dati_test\\testi_italiani.csv"
+    ]
   },
   "testi_per_fonte": {
     "SMS (spam/non spam) | legittimi": 4487,
@@ -11,91 +14,105 @@
     "email Nazario (phishing) + email legittime | legittimi": 1498,
     "email Nazario (phishing) + email legittime | phishing/spam": 1546,
     "email truffa 'nigeriana' + email legittime | legittimi": 1649,
-    "email truffa 'nigeriana' + email legittime | phishing/spam": 3215
+    "email truffa 'nigeriana' + email legittime | phishing/spam": 3215,
+    "notifiche sintetiche (Qwen, 5 lingue) | legittimi": 120,
+    "notifiche sintetiche (Qwen, 5 lingue) | phishing/spam": 120
   },
   "seed": 42,
   "modello_embedding": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
   "classificatore": "LogisticRegression(C=1.0), pesi bilanciati per fonte e classe",
   "soglie": {
-    "sospetto": 0.47776591877801516,
-    "pericoloso": 0.862683893250061
+    "sospetto": 0.5378466258512268,
+    "pericoloso": 0.8131554732785949
   },
   "risultati_test_inglese": {
     "embedding": {
-      "recall": 0.966707768187423,
-      "fpr": 0.0462882096069869,
-      "precisione": 0.9366786140979689,
-      "veri_positivi": 784,
-      "falsi_negativi": 27,
-      "falsi_positivi": 53,
-      "veri_negativi": 1092
+      "recall": 0.9408926417370326,
+      "fpr": 0.055030094582975066,
+      "precisione": 0.9241706161137441,
+      "veri_positivi": 780,
+      "falsi_negativi": 49,
+      "falsi_positivi": 64,
+      "veri_negativi": 1099
     },
     "per_fonte": {
       "SMS (spam/non spam)": {
-        "recall": 0.9375,
-        "fpr": 0.05052005943536404,
-        "precisione": 0.7258064516129032,
-        "veri_positivi": 90,
-        "falsi_negativi": 6,
-        "falsi_positivi": 34,
-        "veri_negativi": 639
+        "recall": 0.8762886597938144,
+        "fpr": 0.05794947994056464,
+        "precisione": 0.6854838709677419,
+        "veri_positivi": 85,
+        "falsi_negativi": 12,
+        "falsi_positivi": 39,
+        "veri_negativi": 634
       },
       "email Nazario (phishing) + email legittime": {
-        "recall": 0.9525862068965517,
+        "recall": 0.9137931034482759,
         "fpr": 0.05357142857142857,
-        "precisione": 0.9484978540772532,
-        "veri_positivi": 221,
-        "falsi_negativi": 11,
+        "precisione": 0.9464285714285714,
+        "veri_positivi": 212,
+        "falsi_negativi": 20,
         "falsi_positivi": 12,
         "veri_negativi": 212
       },
       "email truffa 'nigeriana' + email legittime": {
-        "recall": 0.979296066252588,
-        "fpr": 0.028225806451612902,
-        "precisione": 0.9854166666666667,
-        "veri_positivi": 473,
-        "falsi_negativi": 10,
+        "recall": 0.9688796680497925,
+        "fpr": 0.024193548387096774,
+        "precisione": 0.9873150105708245,
+        "veri_positivi": 467,
+        "falsi_negativi": 15,
+        "falsi_positivi": 6,
+        "veri_negativi": 242
+      },
+      "notifiche sintetiche (Qwen, 5 lingue)": {
+        "recall": 0.8888888888888888,
+        "fpr": 0.3888888888888889,
+        "precisione": 0.6956521739130435,
+        "veri_positivi": 16,
+        "falsi_negativi": 2,
         "falsi_positivi": 7,
-        "veri_negativi": 241
+        "veri_negativi": 11
       }
     },
     "tfidf": {
-      "recall": 0.9889025893958077,
-      "fpr": 0.032314410480349345,
-      "precisione": 0.9558998808104887,
-      "veri_positivi": 802,
-      "falsi_negativi": 9,
-      "falsi_positivi": 37,
-      "veri_negativi": 1108
+      "recall": 0.9867310012062727,
+      "fpr": 0.05073086844368014,
+      "precisione": 0.9327251995438997,
+      "veri_positivi": 818,
+      "falsi_negativi": 11,
+      "falsi_positivi": 59,
+      "veri_negativi": 1104
     }
   },
   "risultati_test_italiano": {
-    "tfidf": {
-      "recall": 0.6,
-      "fpr": 0.2727272727272727,
-      "precisione": 0.6666666666666666,
-      "veri_positivi": 12,
-      "falsi_negativi": 8,
-      "falsi_positivi": 6,
-      "veri_negativi": 16
-    },
-    "embedding": {
-      "recall": 0.9,
-      "fpr": 0.4090909090909091,
-      "precisione": 0.6666666666666666,
-      "veri_positivi": 18,
-      "falsi_negativi": 2,
-      "falsi_positivi": 9,
-      "veri_negativi": 13
-    },
-    "embedding_piu_regole": {
-      "recall": 1.0,
-      "fpr": 0.4090909090909091,
-      "precisione": 0.6896551724137931,
-      "veri_positivi": 20,
-      "falsi_negativi": 0,
-      "falsi_positivi": 9,
-      "veri_negativi": 13
+    "testi_italiani.csv": {
+      "tfidf": {
+        "recall": 0.7,
+        "fpr": 0.45454545454545453,
+        "precisione": 0.5833333333333334,
+        "veri_positivi": 14,
+        "falsi_negativi": 6,
+        "falsi_positivi": 10,
+        "veri_negativi": 12
+      },
+      "embedding": {
+        "recall": 0.8,
+        "fpr": 0.13636363636363635,
+        "precisione": 0.8421052631578947,
+        "veri_positivi": 16,
+        "falsi_negativi": 4,
+        "falsi_positivi": 3,
+        "veri_negativi": 19
+      },
+      "embedding_piu_regole": {
+        "recall": 0.9,
+        "fpr": 0.13636363636363635,
+        "precisione": 0.8571428571428571,
+        "veri_positivi": 18,
+        "falsi_negativi": 2,
+        "falsi_positivi": 3,
+        "veri_negativi": 19
+      },
+      "contaminazione_sospetta": 0
     }
   },
   "versioni": {

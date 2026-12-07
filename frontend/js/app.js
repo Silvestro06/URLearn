@@ -23,10 +23,7 @@ function mostraRisultato(dati) {
   listaSegnali.replaceChildren();
   for (const segnale of dati.segnali ?? []) {
     const voce = document.createElement("li");
-    let testoVoce = segnale.descrizione;
-    if (segnale.parole && segnale.parole.length > 0) {
-      testoVoce += ` (parole: ${segnale.parole.join(", ")})`;
-    }
+    let testoVoce = segnale.descrizione; // per il testo, cita già le parole trovate
     if (segnale.origine && segnale.origine.startsWith("link nel testo")) {
       testoVoce += ` [${segnale.origine}]`;
     }

@@ -1,0 +1,2029 @@
+testo,phishing,argomento,lingua,canale,seme
+"Hai ricevuto un codice di verifica per [NomeAzienda] [NomeProdotto]. Per proseguire, inserisci il seguente codice: 123456. Grazie per il tuo supporto. [NomeAzienda]",0,codice di verifica monouso (OTP) per un accesso o un pagamento,italiano,SMS,1
+"Codice OTP per l'accesso alla tua conto [banca generica]. Per garantire la sicurezza, effettua il login cliccando sul link [link] e inserisci il codice 123456. Ignora questo messaggio se non l'hai richiesto. Non rivela mai i tuoi dettagli personali a nessuno.",1,codice di verifica monouso (OTP) per un accesso o un pagamento,italiano,SMS,2
+"Oggetto: Codice di verifica per il tuo accesso
+
+Gentile Cliente,
+
+in seguito alla tua richiesta di accedere al tuo account, ti inviamo questo messaggio con un codice di verifica monouso (OTP) per la sicurezza del tuo accesso.
+
+Codice di verifica: 123456
+
+Per motivi di sicurezza, non inviare mai codici, password o dati della tua carta di credito. Per accedere al tuo account, inserisci il codice sopra indicato nel campo di accesso specificato dal nostro sistema. 
+
+Qualsiasi domanda o bisogno di ulteriori informazioni non esitare a contattarci al 1234567890 oppure inviando un'email a supporto@compagnia.it.
+
+Grazie per la tua comprensione e collaborazione.
+
+Cordiali saluti,
+La tua Compagnia",0,codice di verifica monouso (OTP) per un accesso o un pagamento,italiano,email,3
+"Oggetto: Urgente: Verifica del tuo accesso - Codice OTP
+
+Caro utente [Nome],
+
+Siamo in possesso di alcune anomalie nel tuo profilo e ti chiediamo di verificare l'identità. Per garantire l'sicurezza dei tuoi dati, preghiamo di seguire le istruzioni indicate in questo messaggio.
+
+Clicca su [link] per accedere alla tua area personale e inserisci il codice di verifica di 6 cifre che ti verrà inviato al numero [Numero di telefono].
+
+Se non hai ricevuto il codice, ti preghiamo di chiamare il nostro centro assistenza al numero 123456789. 
+
+Ricorda, il tuo codice di verifica è univoco e va utilizzato solo una volta. 
+
+Grazie per la tua collaborazione.
+
+L'equipe di sicurezza [Nome azienda]",1,codice di verifica monouso (OTP) per un accesso o un pagamento,italiano,email,4
+"Your OTP for secure access is 123456. Valid for 5 mins only. For security, do not share. [Link for assistance]",0,codice di verifica monouso (OTP) per un accesso o un pagamento,inglese,SMS,5
+"Dear customer, we have noticed unusual activity on your account. For security reasons, please verify your identity by clicking on the link below and entering the one-time code sent to you via SMS: [link]. Failure to verify within 24 hours may result in account suspension. For assistance, please call our support team at [number]. Best regards, [Fake Company Name] Security Team",1,codice di verifica monouso (OTP) per un accesso o un pagamento,inglese,SMS,6
+"Oggetto: One-Time Password (OTP) per Accesso Sicuro
+
+Dear Valued Customer,
+
+We are contacting you to inform you that a one-time access code (OTP) has been generated for your recent payment transaction. This code is valid only once and will expire in 10 minutes.
+
+Please enter the following code to complete your transaction:
+OTP: 456-789-012
+
+Should you have any questions or need further assistance, please do not hesitate to contact our Customer Support team at [link].
+
+Thank you for choosing [Company Name] for your financial transactions.
+
+Best regards,
+[Your Name]
+[Your Position]
+[Company Name]",0,codice di verifica monouso (OTP) per un accesso o un pagamento,inglese,email,7
+"Oggetto: Urgent Verification Required - Your OTP for Account Security
+
+Dear Valued Customer,
+
+We are writing to inform you of an urgent security verification required for your account. To ensure the safety of your information, we need to confirm your identity by verifying your One-Time Password (OTP).
+
+Please click on the link below to proceed with the verification:
+
+[link]
+
+Failure to verify your account within the next 24 hours may result in temporary suspension of your service. For security reasons, please do not reply to this email with your OTP or any personal information.
+
+If you have any questions or concerns, please contact our support team at [phone number].
+
+Thank you for your immediate attention to this matter.
+
+Best regards,
+Customer Support Team
+[Company Name]",1,codice di verifica monouso (OTP) per un accesso o un pagamento,inglese,email,8
+"SupeRenta, tuoi codici verifica per accesso: 1234 5678. Usa solo una volta. [link al login]",0,codice di verifica monouso (OTP) per un accesso o un pagamento,spagnolo,SMS,9
+"Te damos de alta un nuevo acceso a tu cuenta [nombre falso] desde [ciudad falso]. Para asegurar tu seguridad, necesitamos que confirmes tu identidad. Por favor, haz clic en [link] e ingresa el código que se muestra en tu pantalla: [000-00-000]. Si no solicitaste este acceso, ignora este mensaje.",1,codice di verifica monouso (OTP) per un accesso o un pagamento,spagnolo,SMS,10
+"Oggetto: Código de Verificación para Acceso a Tu Cuenta
+
+Querido cliente,
+
+Le enviamos este mensaje para informarle sobre el código de verificación único que ha recibido para acceder a su cuenta. Por favor, utilícelo para continuar con el proceso de acceso.
+
+Código de Verificación: 123456
+
+Este código es único y solo válido para esta transacción. No comparta esta información con nadie y úsela en un momento conveniente para usted.
+
+Si tiene alguna pregunta o necesita ayuda, no dude en contactar al servicio al cliente a través de [link].
+
+Agradecemos su confianza en nuestra empresa y esperamos que esta transacción sea rápida y segura.
+
+Atentamente,
+Equipo de Atención al Cliente",0,codice di verifica monouso (OTP) per un accesso o un pagamento,spagnolo,email,11
+"Oggetto: Importante: Verifica del tuo account - [Nombre Empresa]
+
+Estimado cliente,
+
+Hemos notado un intento no autorizado de acceso a tu cuenta. Para garantizar que eres tú y proteger tu información, necesitamos que verifiques tu identidad ingresando el código de seguridad que se encuentra en el mensaje adjunto. Este código solo se utilizará una vez, por lo que es crucial que lo utilices inmediatamente.
+
+[link]
+
+Si no solicitaste esta verificación, por favor ignora este correo electrónico y vuelve a intentar acceder a tu cuenta. Si tienes alguna preocupación, no dudes en ponerse en contacto con nuestro servicio al cliente al número [número telefónico].
+
+Atentamente,
+Equipo de Seguridad [Nombre Empresa]",1,codice di verifica monouso (OTP) per un accesso o un pagamento,spagnolo,email,12
+Voici votre code de vérification pour accéder à votre compte [nom d'entreprise]. Veuillez ne pas le partager. Merci de ne pas cliquer sur de possibles liens. Ce code est unique et valide pendant 5 minutes.,0,codice di verifica monouso (OTP) per un accesso o un pagamento,francese,SMS,13
+Votre compte a besoin d'être vérifié. Cliquez [link] pour valider votre identification avec le code unique OTP envoyé sur votre téléphone. Merci de ne pas partager vos informations personnelles.,1,codice di verifica monouso (OTP) per un accesso o un pagamento,francese,SMS,14
+"Oggetto: Codice OTP per l'Accesso al Suo Conto
+
+Bonjour Madame/Monsieur Dupont,
+
+Nous avons émis un code de vérification unique (OTP) pour vous permettre d'accéder à votre compte. Veuillez utiliser ce code pour finaliser votre connexion.
+
+Code OTP : 123456
+
+Ce code n'est valable que pour cette opération et ne sera pas conservé.
+
+N'oubliez pas de l'utiliser dans les 5 minutes.
+
+Pour toute question, veuillez contacter notre service client.
+
+Cordialement,
+
+L'équipe de la Banque Virtuelle",0,codice di verifica monouso (OTP) per un accesso o un pagamento,francese,email,15
+"Oggetto: Importante: Verifica del tuo codice OTP per sicurezza
+
+Cher client,
+
+Nous avons détecté un accès non autorisé à votre compte. Pour assurer la sécurité de votre compte, veuillez mettre à jour votre code OTP immédiatement en suivant ce lien : [link].
+
+Veuillez accéder à cette page sécurisée pour finaliser la procédure : [link]. Si vous avez des difficultés, n'hésitez pas à contacter notre service client à partir de ce numéro : [numéro].
+
+Merci de votre coopération pour garantir la protection de vos informations personnelles.
+
+Bien à vous,
+Service Client [Nom de l'entreprise inventé]",1,codice di verifica monouso (OTP) per un accesso o un pagamento,francese,email,16
+Ihre OTP-Code für den Zugang/Payment ist: 123456. Bitte geben Sie den Code ein. Danke.,0,codice di verifica monouso (OTP) per un accesso o un pagamento,tedesco,SMS,17
+Ihr Konto wurde blockiert. Fahren Sie hiermit zu [link] um den Zugang zu entsperren und den OTP-Code einzugeben. Danke. ServiceTeam XYZ,1,codice di verifica monouso (OTP) per un accesso o un pagamento,tedesco,SMS,18
+"Oggetto: OTP - Codice di verifica per accesso al tuo account
+
+Sei nostro cliente di [NomeAzienda]? 
+
+Un accesso o un pagamento è stato richiesto dal tuo account. Per procedere, inserisci il seguente codice di verifica OTP: 123456
+
+Questo codice è valido per un solo accesso e scade tra 5 minuti.
+
+Se non hai effettuato l'accesso o il pagamento, dimentica il codice e contatta il nostro servizio clienti per ulteriori informazioni.
+
+Grazie per la tua comprensione e fiducia in [NomeAzienda].",0,codice di verifica monouso (OTP) per un accesso o un pagamento,tedesco,email,19
+"Oggetto: Dringend: Code zur Bestätigung des Zahlungsantrags
+
+Sehr geehrte/r [Namen],
+
+wir haben einen Versand von Ihnen angenommen und es ist an der Zeit, dass Sie die Bestätigung per OTP erhalten. Bitte rufen Sie uns an oder klicken Sie auf den unten angegebenen Link um die Code zu erhalten, damit der Versand abgeschlossen werden kann.
+
+[link]
+
+Versandnummer: 123456789
+
+Ihre Bestätigung ist wichtig, damit der Versand nicht an andere Personen weitergeleitet wird. Bitte beachten Sie, dass dieser Code nur für Ihre Transaktion gültig ist und nur einmal verwendet werden kann. 
+
+Geben Sie den Code nur an vertrauenswürdige Quellen weiter, um Ihr Konto und Ihr Guthaben zu schützen. 
+
+Für weitergehende Informationen, klicken Sie bitte auf den unten angegebenen Link:
+
+[link]
+
+Mit freundlichen Grüßen
+
+[Name des Unternehmens]",1,codice di verifica monouso (OTP) per un accesso o un pagamento,tedesco,email,20
+"Attenzione conferma acquisto con carta di credito. Data: 15/10/2023. Importo: 59,99€. Dettagli [link]. Grazie per la tua fiducia in [NomeAzienda].",0,avviso di un acquisto fatto con la carta di pagamento,italiano,SMS,21
+"Hai effettuato un acquisto online con la carta di credito il 15-03-2023. Per garantire la sicurezza del tuo account, per favore clicca su [link] per verificare i dettagli. Contatta il nostro servizio clienti al 123456789 se hai domande.",1,avviso di un acquisto fatto con la carta di pagamento,italiano,SMS,22
+"Oggetto: Avviso di Acquisto Effettuato con Carta di Pagamento
+
+Caro cliente [NomeCognome],
+
+siamo lieti di informarla che la sua richiesta di acquisto con carta di pagamento ha avuto esito positivo.
+
+Dettagli dell'ordine:
+Data: [Data]
+Numero ordine: [NumeroOrdine]
+Importo: [Importo]
+
+La sua carta di pagamento è stata scansionata correttamente e l'ordine è stato eseguito con successo. Sarà emesso un fatturato entro 72 ore.
+
+Per eventuali domande o ulteriori informazioni, non esitare a contattarci al [Numero di telefono] o all'indirizzo email [Indirizzo email].
+
+Grazie per la sua fiducia in [NomeAzienda].
+
+Saluti cordiali,
+[TeamServizioClienti]",0,avviso di un acquisto fatto con la carta di pagamento,italiano,email,23
+"Oggetto: Avviso importante: Acquisto con Carta di Pagamento
+
+Gentile cliente [Nome],
+
+ci auguriamo che questa email le trovi bene. Siamo [NomeAzienda], la sua azienda di riferimento per le transazioni online. Siamo a conoscenza di un acquisto effettuato con la carta di pagamento il [Data] ore [Ora].
+
+Per i nostri servizi di sicurezza, la sua carta di pagamento ha subito una verifica aggiuntiva. In caso di dubbio, ci siamo apprestati a confermare la procedura. Per la sicurezza del suo conto, facciamo richiesta di confermare la propria identità. Si prega di cliccare sul link per completare la procedura.
+
+[link]
+
+Altrimenti, per evitare qualsiasi problemi, ci mettiamo a disposizione per rispondere a tutte le sue domande: [NumeroTelefono] o [Email].
+
+Grazie per la comprensione e il supporto.
+
+Best regards,
+Il Servizio Clienti [NomeAzienda]",1,avviso di un acquisto fatto con la carta di pagamento,italiano,email,24
+"Your recent purchase with Visa Card has been confirmed. For your records, order number 123456. Kind regards, [Company Name] Customer Service",0,avviso di un acquisto fatto con la carta di pagamento,inglese,SMS,25
+"Dear customer, we have detected an unauthorized purchase on your card. For your security, please verify the transaction by clicking [link] or calling 123-456-7890. Thank you for choosing our service.",1,avviso di un acquisto fatto con la carta di pagamento,inglese,SMS,26
+"Oggetto: Avviso di Acquisto con Carta di Pagamento
+
+Dear Valued Customer,
+
+We are writing to inform you that an order has been placed on your behalf using the credit card associated with your account. The order details are as follows:
+
+Order Number: 123456
+Date of Purchase: [Date]
+Total Amount: $123.45
+Items Purchased: [List of items]
+
+If you have any questions or concerns regarding this purchase, please feel free to contact our customer service team at [Contact Information].
+
+Thank you for choosing [Company Name] for your purchase needs.
+
+Best regards,
+
+[Your Name]  
+Customer Service Team  
+[Company Name]",0,avviso di un acquisto fatto con la carta di pagamento,inglese,email,27
+"Oggetto: Urgent - Receipt of Your Recent Purchase - Secure Payment Confirmation
+
+Dear Valued Customer,
+
+We hope this message finds you well. We are reaching out to inform you that your recent purchase from our online store, *TechMart*, has been successfully completed. We kindly request that you verify the details of this transaction by following the link below. Please ensure that you are aware of the items purchased and the total amount charged to your credit card.
+
+[Link to Payment Confirmation]
+
+For your records, the transaction ID is 123456789. If you have any questions or concerns, please do not hesitate to contact our support team at [Support Number].
+
+Thank you for choosing *TechMart* for your online shopping needs. Your satisfaction is our top priority.
+
+Best regards,
+
+Customer Service Team
+*TechMart*",1,avviso di un acquisto fatto con la carta di pagamento,inglese,email,28
+"Avviamo la tua recente compraventa con la carta di pagamento. Dettagli: 2 articoli - total $59,90. Ref: 12345678. Per consultazioni contatta il nostro CS [link]. Saluti, Turopoli Srl",0,avviso di un acquisto fatto con la carta di pagamento,spagnolo,SMS,29
+Recibido su compra con tu tarjeta en [tienda online]. Para confirmar tu compra accede a [link]. Gracias. [tienda ficticia],1,avviso di un acquisto fatto con la carta di pagamento,spagnolo,SMS,30
+"Oggetto: Información sobre tu última compra realizada con tarjeta de pago
+
+Estimado/a cliente,
+
+Le informamos de tu última compra realizada con tarjeta de pago el día 15 de abril de 2023. Detalles de la transacción:
+
+- Fecha: 15/04/2023
+- Concepto: Artículos de aseo
+- Importe: 150,00 €
+- Tarjeta: 4567 **** **** 1234
+
+Si tienes alguna pregunta o necesitas aclarar algo, no dudes en ponerte en contacto con nuestro servicio de atención al cliente.
+
+Atentamente,
+Equipo de Atención al Cliente
+[link] Ajuste y Servicio al Cliente",0,avviso di un acquisto fatto con la carta di pagamento,spagnolo,email,31
+"Oggetto: Avviso importante: Acquisto con Carta di Pago
+
+Estimado Cliente,
+
+Le informamos que se ha realizado una compra con su tarjeta de pago en nuestro establecimiento. Para su seguridad, es necesario que confirme el pedido a través del siguiente [link].
+
+Si tiene alguna duda o requiere asistencia, no dude en llamarnos al 900 123 456.
+
+Atentamente,
+Servicio al Cliente [Nombre Empresa]",1,avviso di un acquisto fatto con la carta di pagamento,spagnolo,email,32
+Voici un aperçu de votre achat effectué avec votre carte bancaire chez [nom d'entreprise inventé]. Numéro de commande : 123456789. Merci de votre confiance!,0,avviso di un acquisto fatto con la carta di pagamento,francese,SMS,33
+"Vous avez effectué une achat avec votre carte de paiement. Pour assurer la sécurité de votre compte, veuillez cliquer sur le lien ci-dessous et suivre les instructions. Merci de confirmer vos informations personnelles. [link] Contactez-nous au 123456789 si vous avez des questions.",1,avviso di un acquisto fatto con la carta di pagamento,francese,SMS,34
+"Oggetto: Confirma d'achat effectué avec une carte de paiement
+
+Cher client [Nom du client],
+
+Nous vous confirmons votre achat réalisé avec votre carte de paiement sur le site [Nom de l'entreprise] le [date de l'achat]. Votre commande est actuellement en cours de traitement.
+
+Nous avons le plaisir de vous informer que votre achat a été effectué avec succès. Veuillez trouver ci-après les détails de votre achat :
+
+- Reference de la commande : [Référence de la commande]
+- Date d'achat : [Date d'achat]
+- Produits commandés : [Détails des produits commandés]
+- Total HT : [Total HT]
+- TVA : [Montant de la TVA]
+- Total TTC : [Total TTC]
+
+Si vous avez des questions sur cette transaction, n'hésitez pas à contacter notre service client en nous envoyant un email à [adresse email service client].
+
+Nous vous remercions pour votre confiance en [Nom de l'entreprise] et espérons vous revoir prochainement.
+
+Cordialement,
+L'équipe [Nom de l'entreprise]",0,avviso di un acquisto fatto con la carta di pagamento,francese,email,35
+"Oggetto: Avviso Importante: Conferma dell’Acquisto con Carta di Pagamento
+
+Cher client,
+
+Nous vous écrivons pour vous informer que nous avons enregistré une transaction avec votre carte de paiement. Votre achat a été effectué avec succès. Pour des raisons de sécurité, nous vous invitons à confirmer les détails de cette transaction en cliquant sur le lien suivant : [link].
+
+N’oubliez pas de vérifier le nom commercial de l’entreprise (ABC Solutions) et le montant de votre transaction (€123,45) avant de confirmer. Si vous avez effectué cette transaction, veuillez ignorer ce message. Sinon, contactez notre service clientèle au 0800 123 4567.
+
+Merci de votre attention.
+
+Bien à vous,
+Équipe ABC Solutions",1,avviso di un acquisto fatto con la carta di pagamento,francese,email,36
+"Ihr Kauf mit der Kreditkarte ist erfolgreich verlaufen. Falls Sie weitere Informationen benötigen, kontaktieren Sie uns unter [Link]. Vielen Dank für Ihr Vertrauen! [Name der Firma]",0,avviso di un acquisto fatto con la carta di pagamento,tedesco,SMS,37
+Ihre Kartei-Transaktion bei MAX-STORE ist erfolgreich verlaufen. Für Rückfragen klicken Sie bitte auf den folgenden Link: [link] oder rufen Sie unsere Kundenservice an: 0800 1234567. Passen Sie Ihr Konto regelmäßig an.,1,avviso di un acquisto fatto con la carta di pagamento,tedesco,SMS,38
+"Oggetto: Bestätigung Ihres Kreditkartenkaufs
+
+Sehr geehrte Damen und Herren,
+
+wir möchten Sie informieren, dass Ihr Kauf über Kreditkarte am 12.03.2023 erfolgreich verarbeitet wurde. Die Bestellnummer lautet 1234567890.
+
+Bestellübersicht:
+- Artikel: Angenehme Tageszeitung
+- Betrag: 29,99 €
+
+Für Ihre Sicherheit möchten wir Sie bitten, die Bestätigung der Buchung in Ihrem Kreditkartenkonto zu überprüfen.
+
+Für weitere Informationen steht Ihnen unser Kundenservice jederzeit zur Verfügung unter [link] oder telefonisch unter +456 789 0123.
+
+Vielen Dank für Ihren Kauf bei uns.
+
+Mit freundlichen Grüßen
+Ihr Team [Name der Firma]",0,avviso di un acquisto fatto con la carta di pagamento,tedesco,email,39
+"Oggetto: Wichtiger Eintrag zu Ihrer Bestellung
+
+Sehr geehrter Kundendealer,
+
+wir möchten Sie aufmerksam machen, dass wir ein异常字符中断了此文本，请稍后尝试再次访问。",1,avviso di un acquisto fatto con la carta di pagamento,tedesco,email,40
+Il tuo pacco è in via di consegna da [Nome Spedizione Srl]. Controlla la tua posta elettronica per ulteriori informazioni se necessario. Sei tu il destinatario? [link],0,spedizione o consegna di un pacco,italiano,SMS,41
+"Hai ricevuto un pacco da [NomeAziendaSpedizioni]? Per controlla e accedi al tuo account [NomeAziendaSpedizioni] [link]. Per qualsiasi domanda, chiamaci al 123456789.",1,spedizione o consegna di un pacco,italiano,SMS,42
+"Oggetto: Tracce spedizione - Pacco connesso al suo ordine
+
+Gentile cliente,
+
+siamo lieti di informarla che il suo pacco è ora in tracciabilità e si sta avvicinando al suo indirizzo.
+
+Il numero di tracking del pacco è: 123456789012345678
+
+Può controllare l'evoluzione del pacco utilizzando il link [link].
+
+Se ha bisogno di ulteriori informazioni, non esitare a contattarci. 
+
+Ringraziamo per la sua fiducia nella nostra azienda e siamo felici di assistere ogni suo ordine.
+
+Cordiali saluti,
+La tua azienda di consegne",0,spedizione o consegna di un pacco,italiano,email,43
+"Oggetto: Attenzione alla Consegna del Suo Pacco!
+
+Caro [Nome],
+
+Spera che questa mail trovi il Suo benessere! Siamo la Spedizioni Logistica Express, un servizio di consegna affidabile per l'intera nazione. 
+
+Siamo a conoscenza della consegna del Suo pacco e vorremmo informare Sua Eccellenza sui dettagli della consegna. Tuttavia, per completare il processo, ci piacerebbe verificare alcuni dati personali del Suo profilo. Sarebbe cortesia Suia di fornirci il numero di identificazione fiscale e la data di nascita? Questi dati sono necessari per garantire che il Suo pacco venga consegnato al destinatario giusto e in sicurezza.
+
+Per accedere al form di aggiornamento, faccia clic sul seguente link: [link].
+
+Altenativa, può anche chiamarci al numero di assistenza clienti disponibile 24/7: +39 02 12345678.
+
+Nel frattempo, il suo pacco si trova attualmente presso il punto di raccolta di [Città]. Sarà consegnato entro 24 ore lavorative.
+
+Grazie per la comprensione e la collaborazione. Siamo qui per assicurarci che il Suo pacco venga consegnato senza contrattempi.
+
+Cordiali saluti,
+[Team Spedizioni Logistica Express]",1,spedizione o consegna di un pacco,italiano,email,44
+Your package is being prepared for delivery. Tracking number: [link]. Expect delivery within 2-3 days. Thank you for choosing [Company Name].,0,spedizione o consegna di un pacco,inglese,SMS,45
+"Your package delivery has been delayed. For updates, click [link] or call our customer service at 1-800-555-1234. Thank you for choosing [Company Name].",1,spedizione o consegna di un pacco,inglese,SMS,46
+"Oggetto: Tracking Update - Your Package Delivery
+
+Dear Valued Customer,
+
+We hope this message finds you well. We would like to inform you that your package has been successfully shipped and is currently in transit. You can track your package using the number 1234567890123 on our website [link].
+
+For your reference, the details of your shipment are as follows:
+- Order Number: 12345678
+- Recipient: John Doe
+- Address: 123 Elm Street, Springfield, IL 62704
+
+If you have any questions or require further assistance, please do not hesitate to contact our customer support team at 1-800-555-1234 or via email at support@packagingcompany.com.
+
+Thank you for choosing our services, and we look forward to serving you again.
+
+Best regards,
+Customer Service Team
+Packaging Company",0,spedizione o consegna di un pacco,inglese,email,47
+"Oggetto: Update on Your Package Delivery
+
+Dear Valued Customer,
+
+We have important information regarding your package delivery. To confirm your identity and ensure the security of your package, please review the attached document for further instructions. 
+
+[Link]
+
+Thank you for your cooperation.
+
+Best regards,
+Customer Service Team",1,spedizione o consegna di un pacco,inglese,email,48
+"Turopack, tu spedizione è stata effettuata con successo. Il tuo pacco è in via di consegna. Per informazioni aggiornate sullo stato del tuo ordine visita [link]. Cordiali saluti, Turopack.",0,spedizione o consegna di un pacco,spagnolo,SMS,49
+"¡Importante! Hemos detectado un problema con tu paquete. Por favor, verifica tu dirección y haz clic en [link] para corregirlo. Si tienes dudas, llama a Servicio al Cliente 1234567. Gracias!",1,spedizione o consegna di un pacco,spagnolo,SMS,50
+"Oggetto: Conferma spedizione pacco
+
+Estimado cliente,
+
+Le informiamo que su pacco ha sido correctamente enviado el día 10 de noviembre de 2023, a través de la empresa de transporte ""ExpressLog"". Para su referencia, el número de seguimiento es EL123456789.
+
+Si tiene alguna consulta, por favor no dude en ponernos en contacto a través del servicio al cliente de nuestra empresa.
+
+Agradecemos su paciencia y comprensión.
+
+Saludos cordiales,
+
+Equipo de Atención al Cliente
+EntregaRápida S.A.",0,spedizione o consegna di un pacco,spagnolo,email,51
+"Oggetto: Attenzione alla consegna del suo pacco
+
+Estimado cliente,
+
+Nos complace informarle que su paquete con número de seguimiento 123456789 ha sido procesado y se encuentra en camino a su domicilio. Le informamos que la empresa de entrega requiere su aprobación para la entrega del mismo. Para garantizar que el paquete sea entregado de manera segura a usted, le solicitamos que acceda al siguiente enlace para confirmar su identidad y autorizar la entrega.
+
+[link]
+
+Para su seguridad, haga clic en el enlace proporcionado para verificar su identificación y recibir el paquete. Si no es usted quien recibe el paquete, por favor ignore este correo electrónico y no acceda al enlace. 
+
+Atentamente,
+Equipo de Logística S.A.",1,spedizione o consegna di un pacco,spagnolo,email,52
+"[Votre colis est prêt pour la livraison] 
+
+Bonjour [nom client],
+
+Votre colis [code tracking] a été expédié. Vous pouvez suivre son suivi via notre site web [link].
+
+Merci de bien vouloir noter votre numéro de livraison : [numéro de livraison].
+
+Si vous avez des questions, n'hésitez pas à contacter notre service client.
+
+Cordialement,
+[Votre entreprise]",0,spedizione o consegna di un pacco,francese,SMS,53
+Vous avez une livraison en cours chez [Compagnie Logistique]. Vérifiez la situation en cliquant sur ce lien : [link]. Merci de confirmer votre identité en suivant ces instructions.,1,spedizione o consegna di un pacco,francese,SMS,54
+"Oggetto: Conferma di Consegna del Suo Pacco
+
+Cher Monsieur Dupont,
+
+Nous vous informons de la bonne réception et de la livraison de votre colis portant le numéro 123456789012. Votre produit a été déposé à l'adresse suivante :
+
+12, Rue des Tilleuls
+75016 Paris
+
+Nous vous remercions pour votre confiance en notre service de distribution. Si vous avez des questions supplémentaires, n'hésitez pas à nous contacter à l'aide de la boîte postale ci-dessous :
+
+Service Clientèle
+[link]
+75000 Paris
+
+N'ayez pas de crainte, aucun lien ou information personnelle ne nécessite votre action immédiate.
+
+Bien à vous,
+
+Service Clientèle
+Compagnie Expéditionnaire",0,spedizione o consegna di un pacco,francese,email,55
+"Oggetto: URGENT - Confirme de la livraison de votre colis
+
+Cher client,
+
+Nous avons réussi à localiser le colis que vous attendiez. Pour finaliser la livraison, nous devons vérifier certaines informations personnelles. Pour accélérer le processus, veuillez accéder au site web fourni ci-dessous et indiquer le numéro de votre compte.
+
+[link]
+
+N'attendez pas pour confirmer vos informations, afin d'éviter tout retard dans la livraison.
+
+Sincères salutations,
+Service client [Nom de l'entreprise inventé]",1,spedizione o consegna di un pacco,francese,email,56
+Ihr Paket ist in Lieferung bei DHL. [Link zur Versandbestätigung],0,spedizione o consegna di un pacco,tedesco,SMS,57
+"Hallo verehrte Kundin, 
+
+wir möchten Sie aufmerksam machen, dass bei Ihrem Paket mit dem Bestellnummer 123456789 ein Problem aufgetreten ist. Für die korrekte Abwicklung ist Ihre persönliche Datenbestätigung erforderlich. Bitte bestätigen Sie den Empfang Ihres Paketes [link] und aktualisieren Sie Ihren Lieferstatus. Sollten Sie Fragen haben, rufen Sie uns an unter +49 1234 567890. Vielen Dank und beste Grüße, Ihr Versandteam",1,spedizione o consegna di un pacco,tedesco,SMS,58
+"Oggetto: Bestätigung der Versandbestätigung
+
+Sehr geehrte Frau Müller,
+
+wir möchten Sie informieren, dass Ihr Paket mit der Bestellnummer 123456789012345678 am 15. Mai 2023 erfolgreich verschickt wurde. 
+
+Der Versand erfolgte per DHL und der Liefertermin ist zwischen dem 19. und 23. Mai 2023. Sie finden weitere Details im Bestellübersicht auf unserer Website [link].
+
+Wir wünschen Ihnen einen schönen Tag.
+
+Mit freundlichen Grüßen
+Ihr Service-Team
+BunteAccessoires",0,spedizione o consegna di un pacco,tedesco,email,59
+"Oggetto: Bestätigung Ihrer Paketlieferung bei PaketExpress
+
+Sehr geehrte Kundin/Kunde,
+
+wir möchten Sie informieren, dass Ihr Paket bei PaketExpress bereits an Ihrem Bestimmungsort angekommen ist. Bitte bestätigen Sie hiermit Ihre Erhaltung des Pakets, indem Sie den angegebenen Link auf unserer Webseite besuchen.
+
+[Klick hier, um zu bestätigen]
+
+Vielen Dank und einen schönen Tag
+
+Das PaketExpress-Team",1,spedizione o consegna di un pacco,tedesco,email,60
+"Conferma ordine [NomeProdotto] presso [NomeAzienda] - FIDAC123 - Controlla le informazioni e il stato del tuo ordine nel tuo account. Se hai domande, contattaci al [NumeroTelefono] senza fretta. Grazie per aver scelto [NomeAzienda]!",0,conferma di un ordine fatto su un negozio online,italiano,SMS,61
+"Conferma ordine [NomeProdotto] - Per confermare il tuo ordine su [NomeNegozio], clicca [link] e segui le istruzioni. Se non hai effettuato questo ordine, ignora questo messaggio.",1,conferma di un ordine fatto su un negozio online,italiano,SMS,62
+"Oggetto: Conferma dell'Ordine - Acme Srl
+
+Gentile Cliente,
+
+Si prega confermare che la sua recente ordinazione presso Acme Srl è stata ricevuta correttamente. Ecco i dettagli:
+
+Numero ordine: 23456789
+Data: 15 Marzo 2023
+Totale: €120,00
+
+Le sue merci saranno inviate entro 2-3 giorni lavorativi. Per ulteriori informazioni o per qualsiasi domanda, si prega di contattare il nostro servizio clienti al numero 055 1234567.
+
+Grazie per la sua fiducia in Acme Srl.
+
+Cordiali saluti,
+
+Servizio Clienti Acme Srl",0,conferma di un ordine fatto su un negozio online,italiano,email,63
+"Oggetto: Conferma ordine - Istanze Virtuali S.p.A.
+
+Gentile cliente,
+
+le grazie per aver scelto Istanze Virtuali S.p.A. per la tua recente compravendita online.
+
+Per confermare l'ordine, per favore clicca sul link sottostante per verificare i dati di spedizione. Non manchi nulla, è semplicemente un passo finale!
+
+[link]
+
+In caso avessi domande, non esitare a chiamare il nostro servizio clienti al numero 02.1234.5678.
+
+Per tua sicurezza, questa e-mail non richiede mai dati personali. 
+
+Grazie per la tua comprensione e conti su di noi per il servizio.",1,conferma di un ordine fatto su un negozio online,italiano,email,64
+Order confirmation from GreenGlow Store [link] Your order has been received. Tracking details will be sent soon. Thank you for shopping with us!,0,conferma di un ordine fatto su un negozio online,inglese,SMS,65
+"Your order has been shipped. Please confirm your details to ensure delivery. For security reasons, click [link] to verify your information. Thank you for shopping with [Company Name].",1,conferma di un ordine fatto su un negozio online,inglese,SMS,66
+"Oggetto: Conferma di Ordine - YourStore
+
+Dear Valued Customer,
+
+Thank you for your recent purchase with YourStore. We are delighted to confirm that your order has been successfully placed and is currently being processed.
+
+Order Details:
+- Order ID: 123456789
+- Date of Order: 10/01/2023
+- Total Amount: $120.00
+
+Please allow 3-5 business days for your order to be dispatched and delivered. You will receive an update via email once your package has shipped.
+
+If you have any questions or need further assistance, please feel free to contact our customer support team at [link].
+
+Thank you again for choosing YourStore. We look forward to serving you again!
+
+Best regards,
+YourStore Team",0,conferma di un ordine fatto su un negozio online,inglese,email,67
+"Oggetto: Conferma dell'ordine 123456789
+
+Caro [Name],
+
+Grazie per la sua recente ordine con [Online Shop Co]. Per confermare la sua transazione, prego controlli i dettagli dell'ordine allegati nel documento [documento].
+
+In caso di dubbi o per ulteriori informazioni, si prega di contattare il nostro servizio clienti al numero [numero] o attraverso il nostro [chat live].
+
+Per la sua sicurezza, non rispondere direttamente a questo e-mail con dati personali. Per verificare la traccia dell'ordine, fare clic sul link [link].
+
+Ringraziiamo per la sua fiducia in [Online Shop Co]!
+
+Cordiali saluti,
+L'equipe di supporto di [Online Shop Co]",1,conferma di un ordine fatto su un negozio online,inglese,email,68
+Tu has realizado un pedido en [TiendaOnline] con éxito. Número de pedido: 123456. Te enviaremos un correo electrónico con los detalles. Gracias por tu compra.,0,conferma di un ordine fatto su un negozio online,spagnolo,SMS,69
+"Confirme de pedido [link] para tu seguridad. Hemos recibido tu compra en [NombreNegocioVirtual]. Para completar el proceso, por favor confirma tu pedido ingresando el código de verificación: [Código]. Gracias!",1,conferma di un ordine fatto su un negozio online,spagnolo,SMS,70
+"Oggetto: Confirmación de pedido en línea
+
+Estimado cliente,
+
+Le recordamos que su pedido realizado en nuestra tienda virtual ha sido correctamente procesado. A continuación, encontrará los detalles de su compra:
+
+- Fecha de pedido: 15 de noviembre de 2023
+- Número de pedido: 1234567890
+- Producto: Camisa de algodón
+- Precio total: 75,00 €
+- Forma de pago: Tarjeta de crédito
+
+El envío de su pedido se realizará en los próximos días. Por favor, revise su dirección de envío y si se encuentra disponible, confirme en el sistema web.
+
+Si tiene alguna duda, no dude en ponernos en contacto a través de nuestro número de atención al cliente: 912 345 678.
+
+Gracias por su compra en nuestra tienda.
+
+Atentamente,
+
+Equipo de servicio al cliente",0,conferma di un ordine fatto su un negozio online,spagnolo,email,71
+"Oggetto: Confirmación de tu pedido en LinioCompras
+
+Estimado cliente,
+
+Te escribimos para confirmarte la recepción de tu pedido en LinioCompras. En el siguiente enlace podrás ver los detalles de tu compra:
+
+[link]
+
+Para asegurarte de que tu información personal esté segura, te pedimos que revises los detalles de tu pedido en el enlace proporcionado. Si tienes alguna duda o necesitas asistencia, no dudes en ponerte en contacto con nuestro servicio de atención al cliente al teléfono 987654321.
+
+Gracias por tu preferencia y esperamos continuar atendiendo tus necesidades.
+
+Atentamente,
+Equipo LinioCompras",1,conferma di un ordine fatto su un negozio online,spagnolo,email,72
+"Bonjour [Nom Client],
+
+Merci de votre achat sur notre site [NomAzienda]. Votre commande a été bien réceptionnée. Numéro de commande : 123456789.
+
+N'hésitez pas à consulter [link] pour suivre votre commande.
+
+Bien à vous,
+
+L'équipe [NomAzienda]",0,conferma di un ordine fatto su un negozio online,francese,SMS,73
+"[Votre commande a été validée]  
+Bienvenue sur [ShopSecure] ! Votre article a été bien reçu et votre commande est en cours de préparation. Pour garantir la sécurité de votre transaction, veuillez confirmer votre identité en cliquant sur le lien suivant : [link]. Merci pour votre compréhension et satisfaction.",1,conferma di un ordine fatto su un negozio online,francese,SMS,74
+"Oggetto: Confirmation de votre commande - VotreMagasinOnline
+
+Cher Client,
+
+Nous vous confirmons la réception de votre commande n° 123456789 placée le 10 octobre 2023 sur le site de VotreMagasinOnline. Votre colis sera expédié sous 2 à 5 jours ouvrables.
+
+Voici les détails de votre commande :
+
+- Produits : T-shirt, pantalon, chapeau
+- Total : 79,99 €
+
+Pour suivre l'état de votre commande, connectez-vous à votre espace client [link].
+
+N'hésitez pas à contacter notre service clientèle si vous avez des questions.
+
+Cordialement,
+VotreMagasinOnline",0,conferma di un ordine fatto su un negozio online,francese,email,75
+"Oggetto: Confirmed Order - Votre commande a été traitée avec succès
+
+Chère cliente,
+
+Nous vous remercions de votre achat récent sur notre plateforme en ligne. Votre commande a été traitée avec succès.
+
+Pour votre référence, le numéro de suivi est 123456789. Cliquez sur le lien ci-dessous pour vérifier votre commande et l’emballage prévu pour la livraison :
+
+[link]
+
+Nous vous prions de bien vouloir vérifier l’adresse de livraison. Si vous avez des questions, vous pouvez également nous contacter au +1234567890.
+
+Merci pour votre confiance et votre satisfaction.
+
+L’équipe Clientèle [Nom de l’entreprise inventé]",1,conferma di un ordine fatto su un negozio online,francese,email,76
+Ihr Bestellnummer lautet 123456789. Danke für Ihr Einkaufserlebnis bei uns!,0,conferma di un ordine fatto su un negozio online,tedesco,SMS,77
+"Beste Kundin,
+
+hier wurde ein Bestellvorgang unter deinem Konto abgeschlossen. Um den Kaufvorgang abzuschließen, bestätige bitte deinen E-Mail-Adresse und deinen Telefonnummer.
+
+Für weitere Informationen und den Fortschritt deiner Bestellung klicke bitte auf den unten stehenden Link.
+
+[link]
+
+Mit freundlichen Grüßen
+
+Dein [Fiktive Name der Firma]",1,conferma di un ordine fatto su un negozio online,tedesco,SMS,78
+"Oggetto: Bestätigung Ihres Bestellens
+
+Sehr geehrte Frau/Mr. Müller,
+
+vielen Dank für Ihre Bestellung bei uns. Wir freuen uns, dass Sie unseren Produkten vertrauen. Hiermit bestätigen wir die Erfassung Ihrer Bestellung, die Sie am 15.05.2023 im Online-Shop von ABC GmbH aufgenommen haben.
+
+Ihre Bestellnummer lautet: 1234567890.
+
+Folgende Artikel wurden bei Ihnen bestellt:
+1. Produkt A - 1 Stück
+2. Produkt B - 2 Stück
+
+Der Gesamtbetrag beträgt 139,90 € (inkl. MwSt.).
+
+Wir haben Ihre Bestellung bereits an unserem Logistikzentrum weitergeleitet. Die Lieferung erfolgt innerhalb der nächsten 5-7 Arbeits Tage. Sie erhalten einen Bestätigungsanschlag und eine Lieferbestätigung per E-Mail, sobald Ihr Paket verschickt wurde.
+
+Falls Sie weitere Fragen haben, stehen wir Ihnen gerne zur Verfügung. Sie können sich jederzeit im Kundenbetreuungscenter von ABC GmbH über [Link] oder telefonisch unter 01234/5678900 melden.
+
+Wir wünschen Ihnen weiterhin viel Vergnügen bei den Produkten ABC GmbH.
+
+Mit freundlichen Grüßen
+
+Ihre ABC GmbH",0,conferma di un ordine fatto su un negozio online,tedesco,email,79
+"Oggetto: Bestätigung Ihres Online-Einkaufs bei E-Shop-Profi
+
+Sehr geehrte Kundin/Kunde,
+
+vielen Dank für Ihren Einkauf bei E-Shop-Profi. Wir freuen uns, dass Sie bei uns einkaufen. Hiermit bestätigen wir Ihren Kaufablauf und geben Ihnen Zugang zu Ihren bestellten Artikeln.
+
+Zum Bestätigen der Lieferung müssen Sie sich mit Ihren persönlichen Daten einloggen. Bitte klicken Sie auf den folgenden Link, um Ihre Bestellung zu bestätigen und Ihren Bestelldetails zu überprüfen.
+
+[Link]
+
+Von Ihrem Bestellablauf:
+Bestellnummer: 123456789
+Bestelldatum: 14.02.2023
+
+Wir freuen uns auf Ihre Rückmeldung und wünschen Ihnen einen schönen Tag.
+
+Mit freundlichen Grüßen
+Ihr E-Shop-Profi-Team",1,conferma di un ordine fatto su un negozio online,tedesco,email,80
+Modifica password account [NomeAzienda] completata con successo. Per qualsiasi dubbio [link]. Grazie per la comprensione.,0,modifica della password o nuovo accesso all'account,italiano,SMS,81
+"Ecco un esempio di SMS falso di phishing:
+
+Modifica password conto [NomeAzienda] 
+Per sicurezza del tuo account, accedi al portale di modifica password utilizzando il link allegato. 
+Per evitare problemi di accesso, segui queste istruzioni e cambia subito la tua password. 
+[NomeAzienda] 
+[link] 
+
+Se hai bisogno di ulteriori informazioni, contattaci al numero 1234567890. 
+
+Per la tua sicurezza, non cliccare link da sconosciuti.",1,modifica della password o nuovo accesso all'account,italiano,SMS,82
+"Oggetto: Modifica Password - Nuovo Accesso al Suo Account
+
+Caro Cliente,
+
+siamo felici di informarla che abbiamo effettuato una modifica alla sua password per garantire maggiore sicurezza del suo account. In caso di dubbio, può contattare il nostro servizio clienti che gli fornirà supporto personalizzato.
+
+In caso di ulteriori domande, ci mettiamo a disposizione.
+
+Saluti,
+
+Il Servizio Clienti",0,modifica della password o nuovo accesso all'account,italiano,email,83
+"Oggetto: Richiesta di conferma per il nuovo accesso al tuo account
+
+Caro utente,
+
+Abbiamo notato un recente accesso al tuo account [Nome dell'azienda] e per garantire la sicurezza della tua account, ti invitiamo a verificare le tue informazioni di accesso.
+
+Per prevenire eventuali problemi di sicurezza, preghiamo di cliccare sul link seguente per procedere con l'aggiornamento delle tue credenziali.
+
+[link]
+
+In caso di dubbi, non esitare a chiamarci sul numero di servizio clienti disponibile 24 ore su 24: [numero].
+
+Per la tua sicurezza, [Nome dell'azienda] ringrazia la tua comprensione.
+
+Saluti,
+Il servizio clienti di [Nome dell'azienda]",1,modifica della password o nuovo accesso all'account,italiano,email,84
+"Your account has been accessed from a new device. For security, please log in [link] to verify your identity. Thank you for using [Company Name].",0,modifica della password o nuovo accesso all'account,inglese,SMS,85
+"We've noticed unusual activity on your XYZ Account. To ensure security, please update your password by clicking [link] to access your account settings. For your safety, do not share any personal information over phone or email.",1,modifica della password o nuovo accesso all'account,inglese,SMS,86
+"Oggetto: Informazione sulla modifica dell'accesso al tuo account
+
+Dear Valued Customer,
+
+We hope this message finds you well. We are writing to inform you that we have recently reviewed your account and made a few updates to ensure your security. As part of this process, your account password has been reset to enhance protection. 
+
+Should you require further assistance or have any questions regarding this update, please do not hesitate to contact our Customer Support team via [link]. 
+
+Thank you for your continued trust and loyalty. 
+
+Best regards,  
+[Company Name] Team",0,modifica della password o nuovo accesso all'account,inglese,email,87
+"Oggetto: Urgent Update: Secure Your Account - Password Reset Required
+
+Dear Valued Customer,
+
+We have detected unusual activity on your account and to ensure its security, we kindly request that you update your password as soon as possible. Your account may be at risk if not secured promptly.
+
+To proceed, please click the following link to reset your password: [link]
+
+For your information, this process will also verify your identity and confirm your access to the account. Your username and account details are listed below for your reference:
+Username: john_doe_456
+Account ID: 123456789
+
+We strongly recommend that you complete this update immediately to avoid any disruptions to your services. If you have any questions or concerns, please do not hesitate to contact our support team at [phone number].
+
+Thank you for your immediate attention to this matter.
+
+Best regards,
+Customer Service Team
+XYZ Corporation",1,modifica della password o nuovo accesso all'account,inglese,email,88
+"Tu: Hola! Esta es una notificación de [Nombre Empresa] sobre tu cuenta. Te contactamos para informarte que se ha realizado una modificación en tu perfil. Si tienes alguna duda, ponte en contacto con nuestro servicio de atención al cliente llamando al [número telefonico]. Muchas gracias por tu paciencia.",0,modifica della password o nuovo accesso all'account,spagnolo,SMS,89
+"¡Importante! Hemos detectado actividad sospechosa en tu cuenta. Para proteger tu seguridad, necesitamos que actualices tu contraseña ingresando aquí [link]. Ignora este mensaje si no lo solicitaste.",1,modifica della password o nuovo accesso all'account,spagnolo,SMS,90
+"Oggetto: Notificación de Modificación de Contraseña - TuCuentaExpress
+
+Estimado cliente,
+
+Le notificamos que se ha modificado la contraseña de su cuenta. Ahora puede acceder a su perfil usando la nueva contraseña proporcionada.
+
+Si tiene alguna pregunta, no dude en ponérselo en conocimiento a través de nuestro centro de ayuda o servicio al cliente.
+
+Saludos cordiales,
+TuCuentaExpress",0,modifica della password o nuovo accesso all'account,spagnolo,email,91
+"Oggetto: Modifica urgente della tua password - [Ente Financiero Seguro]
+
+Estimado usuario,
+
+Nos dirigimos a usted debido a un problema de seguridad en tu cuenta. Para protegernos y asegurarnos de que eres tú, necesitamos que cambies tu contraseña inmediatamente. Tu cuenta quedará inactiva si no realizas este paso.
+
+Por favor, accede al siguiente enlace para renovar tu contraseña:
+
+[link]
+
+Si tienes alguna duda, no dudes en contactarnos al número: [número].
+
+Atentamente,
+Equipo de seguridad de [Ente Financiero Seguro]",1,modifica della password o nuovo accesso all'account,spagnolo,email,92
+"[Votre compte] a été modifié. Pour vérification, veuillez répondre avec le code: 1234. Merci de ne pas répondre si vous n'êtes pas vous-même. [link] si besoin d'aide.",0,modifica della password o nuovo accesso all'account,francese,SMS,93
+"Vous avez besoin de modifier votre mot de passe ? Pour sécurité, cliquez sur [link] pour actualiser vos informations. N'oubliez pas, c'est urgent!",1,modifica della password o nuovo accesso all'account,francese,SMS,94
+"Oggetto: Informazioni importanti riguardo al tuo account
+
+Monsieur [NOM CLIENTE],
+
+Nous avons effectué récemment une modification de votre mot de passe. Pour que vous puissiez accéder à votre compte, veuillez utiliser les nouveaux paramètres suivants :
+
+Nouveau mot de passe : [mot de passe]
+
+Si vous avez des questions sur cette modification ou si vous souhaitez obtenir plus d’informations, n’hésitez pas à contacter notre service client via [link].
+
+Merci de votre compréhension et de votre fidélité.
+
+Cordialement,
+[VOTRE NOM]
+Service Client
+[NOM DE L'ENTREPRISE]",0,modifica della password o nuovo accesso all'account,francese,email,95
+"Oggetto: Confirmation de modification de mot de passe - [Nom de l'entreprise] 
+
+Cher [Prénom],
+
+Nous avons détecté une activité suspecte sur votre compte [Nom de l'entreprise]. Pour assurer la sécurité de votre compte, nous vous invitons à modifier votre mot de passe.
+
+Veuillez accéder à votre espace client en suivant ce [link]. Vous pouvez également appeler notre service clientèle au +33 1 23 45 67 89 si vous avez des questions.
+
+Pour votre sécurité, veuillez ne pas répondre à ce courrier si vous avez des soupçons. 
+
+Merci pour votre compréhension et votre coopération.
+
+Cordialement,
+L'équipe [Nom de l'entreprise]",1,modifica della password o nuovo accesso all'account,francese,email,96
+Ihr Konto wurde aktualisiert. Bitte bestätigen Sie die Änderung per [link]. Vielen Dank!,0,modifica della password o nuovo accesso all'account,tedesco,SMS,97
+"Ihr Konto erfordert dringend eine Passwort-aktualisierung! Klicken Sie auf den Button um sicherzustellen, dass Ihr Konto sicher ist. [Link] Chiamate our Kundendienst unter [nummer] für Hilfe. Bitte ignorieren Sie diese Nachricht, wenn Sie keine Aktualisierung durchgeführt haben.",1,modifica della password o nuovo accesso all'account,tedesco,SMS,98
+"Oggetto: Aktualisierung Deines Passworts
+
+Sehr geehrter Herr/Madam [NACHNAME],
+
+wir möchten Sie informieren, dass wir Ihre Benutzerkonto-Daten aktualisiert haben, um Ihre Sicherheit zu garantieren.
+
+Bitte loggen Sie sich mit Ihrem neuen Passwort ein, das Ihnen separat per E-Mail geschickt wurde. Falls Sie Schwierigkeiten haben, sich anzumelden, können Sie den Support aufrufen unter [Support-Link].
+
+Vielen Dank für Ihre Aufmerksamkeit und Ihr Verständnis.
+
+Mit freundlichen Grüßen  
+[Ihr Name]  
+[Ihr Titel]  
+[Unternehmensname]",0,modifica della password o nuovo accesso all'account,tedesco,email,99
+"Oggetto: Dringend: Bitte aktualisieren Sie Ihre Passwort!
+
+Sehr geehrte Damen und Herren,
+
+wir haben bemerkt, dass Ihr Zugang zu Ihrem Kundenkonto für unsere Firma XYZ可能存在一些干扰字符，请忽略它们。您的账户需要进行安全更新。为了确保您的数据安全，请立即点击下方链接以验证您的身份并修改密码。
+
+[Link]
+
+Falls Sie keine Anforderungen von uns erhalten haben, ignorieren Sie bitte diese E-Mail.
+
+Mit freundlichen Grüßen  
+Der XYZ-Supportteam",1,modifica della password o nuovo accesso all'account,tedesco,email,100
+Bolletta disponibile su [link] nel tuo account [NomeAzienda]. Accedi quando vuoi per consultare i dettagli. Grazie per la comprensione.,0,bolletta o fattura disponibile,italiano,SMS,101
+"Ecco un esempio di SMS phishing sull'argomento bolletta o fattura disponibile:
+
+Hai la tua bolletta del mese disponibile da [link]  
+[Nomeazienda]",1,bolletta o fattura disponibile,italiano,SMS,102
+"Oggetto: Bolletta Disponibile
+
+Gentile Cliente [Nome Cliente],
+
+la sua bolletta del mese corrente è ora disponibile nella sezione personale del nostro sito [link]. Sarà valida a partire dal [data inizio periodo].
+
+Se hai bisogno di ulteriori informazioni, ti consigliamo di consultare il nostro centro assistenza online o contattarci al numero [numero di telefono] o all'indirizzo [indirizzo email].
+
+Grazie per la tua fiducia in [Nome Azienda].
+
+Cordiali saluti,
+Il tuo [Nome Dipendente]",0,bolletta o fattura disponibile,italiano,email,103
+"Oggetto: Fattura disponibile - [NomeAzienda] S.r.l.
+
+Caro [NomeCognome],
+
+la sua fattura per il mese di novembre è ora disponibile per il download. Per accedere al documento, gentilmente clicca sul link sottostante. 
+
+[link]
+
+Nel caso tu non acceda al link entro le prossime 24 ore, potrebbe essere necessario verificare la tua identità tramite chiamata telefonica. Ti ringraziamo per la tua comprensione.
+
+Cordiali saluti,
+Dipartimento Amministrazione
+[NomeAzienda] S.r.l.",1,bolletta o fattura disponibile,italiano,email,104
+Your bill is now available. Log in to [link] to view details. Thank you for choosing [Company Name].,0,bolletta o fattura disponibile,inglese,SMS,105
+"Dear Valued Customer,
+
+We have your bill/fatura ready for the month of October. Please login to your account [link] to view and pay. For any queries, please contact our support team at 1234567890.
+
+Thank you for choosing our services.",1,bolletta o fattura disponibile,inglese,SMS,106
+"Oggetto: Fattura disponibile - [Nome Azienda]  
+Dear [Nome Cliente],  
+
+We would like to inform you that your invoice for the period [periodo] is now available in your customer dashboard. You can access it at your convenience. Should you have any questions or need further assistance, please feel free to contact us.  
+
+Best regards,  
+[Team Name] - [Nome Azienda]",0,bolletta o fattura disponibile,inglese,email,107
+"Oggetto: Bolletta Fatturazione Disponibile - [Company Name]  
+Dear Valued Customer,  
+We would like to inform you that your latest invoice is now available for viewing. To ensure that you have the most up-to-date information, please click on the link below to access your invoice immediately.  
+[Link]  
+Should you have any questions or require further assistance, please do not hesitate to contact our customer service team at [Phone Number].  
+Thank you for your continued business.  
+Best regards,  
+[Company Name] Customer Service",1,bolletta o fattura disponibile,inglese,email,108
+Bolletta disponible [link] para revisar tus consumos. Acción recomendada: revisar.,0,bolletta o fattura disponibile,spagnolo,SMS,109
+"Hemos procesado tu última factura. Para acceder a la misma, por favor visita [link] y sigue las instrucciones. Si tienes cualquier duda, no dudes en llamarnos al 123456789. Gracias.",1,bolletta o fattura disponibile,spagnolo,SMS,110
+"Oggetto: Fattura disponibile per [Nome Cliente]
+
+Estimado [Nombre Cliente],
+
+Le informamos que la factura correspondiente al servicio recibido en [Fecha] se encuentra disponible en nuestra base de datos. Si necesita cualquier información adicional o tiene alguna consulta, por favor no dude en contactarnos a través del número de atención al cliente proporcionado en nuestro último boletín informativo.
+
+Muchas gracias por su confianza y continúe teniendo un buen día.
+
+Atentamente,
+
+[Nombre de la Empresa]",0,bolletta o fattura disponibile,spagnolo,email,111
+"Oggetto: Attenzione! Bolletta di Servizio disponibile
+
+Estimado cliente,
+
+Le informazioni di cui di seguito sono direttamente relative a lei. Le sconsigliamo vivamente di leggere attentamente le seguenti istruzioni:
+
+1. Le presentiamo la bolletta del servizio fornito, riferente al mese di Luglio. Per favore, utilizzando l'indirizzo indicato, accedere al sito web del nostro servizio per confermare le informazioni.
+
+2. Se il monto dovuto non è corrisposto entro il termine di 48 ore, potrebbe verificarsi una penalità aggiuntiva.
+
+[link]
+
+3. Per ulteriori informazioni, contattare il servizio clienti al numero 123456789.
+
+Grazie per la collaborazione e il rispetto delle nostre procedure.
+
+Attenzione: Evitare clicchi su link non richiesti e non fornire dati personali a sconosciuti.",1,bolletta o fattura disponibile,spagnolo,email,112
+"Bonjour Monsieur Dupont,
+
+Votre facture du mois de septembre est disponible sur votre espace client [link].
+
+N'hésitez pas à me contacter si vous avez des questions.
+
+Cordialement,
+Service client [Nom de l'entreprise]",0,bolletta o fattura disponibile,francese,SMS,113
+"Bonjour M. Dupont,
+
+Nous avons une facture disponible pour votre compte. Pour accéder à votre détail facture, cliquez sur le lien suivant : [link]
+
+N'oubliez pas de vérifier votre solde avant le 25 septembre. 
+
+Merci de votre attention et bonjour,
+Service Clientèle [NomAziendaInventata]",1,bolletta o fattura disponibile,francese,SMS,114
+"Oggetto: Fattura disponibile
+
+Bonjour Madame/Monsieur Dupont,
+
+J'espère que ce message vous trouve en bonne santé. Je vous informe que votre facture du mois de mars 2023 est maintenant disponible sur notre espace client en ligne. Vous pouvez la consulter en vous connectant avec vos identifiants habituels.
+
+Si vous avez des questions, n'hésitez pas à nous contacter par courriel ou au numéro de téléphone indiqué sur le site de notre entreprise.
+
+Cordialement,
+Service client
+Société Générale Services",0,bolletta o fattura disponibile,francese,email,115
+"Oggetto: Fattura disponibile - Société Générale Services
+
+Cher Client,
+
+Nous vous adressons cette e-mail concernant la facture concernant vos services pour le mois de juillet. Pour votre confort, veuillez trouver ci-joint le document concernant vos honoraires.
+
+Pour toute information supplémentaire ou pour toute modification à apporter, veuillez nous contacter au 01 23 45 67 89 ou par e-mail à [adresse e-mail].
+
+Nous vous remercions de votre confiance et restons à votre disposition.
+
+Cordialement,
+
+Service Client",1,bolletta o fattura disponibile,francese,email,116
+"Ihre Rechnung steht bereit. Zögern Sie nicht, sie sich anzusehen. [Link]",0,bolletta o fattura disponibile,tedesco,SMS,117
+"Betreuer [Name],
+
+Ihre Rechnung ist nun verfügbar. Klicken Sie auf den unten stehenden Link, um sie anzuzeigen.
+
+Beste Grüße,  
+[Ihre Firma]
+
+Bitte klicken Sie hier: [link]",1,bolletta o fattura disponibile,tedesco,SMS,118
+"Oggetto: Ihre Rechnung ist verfügbar
+
+Sehr geehrter Herr/Frau [NAMESPACED CUSTOMER NAME],
+
+wir möchten Sie informieren, dass Ihre Rechnung vom [DATE] für den Zeitraum [PERIOD] nun verfügbar ist. Sie finden die Rechnung beiliegend als Anhang oder können sie auf unserer Website abrufen.
+
+Für Fragen stehen wir Ihnen gerne zur Verfügung.
+
+Mit freundlichen Grüßen  
+[IHR FIRMENNAME]  
+[IHR FIRMENADRESSE]  
+[IHR FIRMENEMAIL]",0,bolletta o fattura disponibile,tedesco,email,119
+"Oggetto: FATTURAZIONE: Bolletta disponibile - [NAMECOMPANY] 
+
+Se è un cliente di [NAMECOMPANY], questa e-mail è solo per lei! La sua bolletta per il mese di marzo è ora disponibile. Per visualizzarla, clicchi sul pulsante sotto.
+
+[LINK]
+
+Per qualsiasi domanda, non esitare a chiamare il nostro centro assistenza al 01234 56789.
+
+Grazie per aver scelto [NAMECOMPANY]!",1,bolletta o fattura disponibile,tedesco,email,120
+"Profilo Sicurezza, il tuo abbonamento a ProfiloPlus scade tra 15 giorni. Per continuare a goderti i vantaggi della protezione, rinnova subito [link]. Ti ringraziamo per la tua fiducia e il tuo affidamento.",0,rinnovo di un abbonamento o di una polizza assicurativa,italiano,SMS,121
+"Abbiamo eseguito il tuo rinnovo per l'abbonamento [servizio]! Per completare il processo, accedi al nostro sito cliccando [link]. Ti ringraziamo per aver scelto [azienda]!",1,rinnovo di un abbonamento o di una polizza assicurativa,italiano,SMS,122
+"Oggetto: Rinnovo automatico del tuo abbonamento
+
+Caro [Nome],
+
+siamo felici di informarti che la tua sottoscrizione a [Nome del servizio] si è rinnovata con successo. Il tuo abbonamento continuerà a essere attivo fino al [data].
+
+Se hai bisogno di ulteriori informazioni o se desideri esaminare i dettagli del tuo abbonamento, puoi accedere al tuo account [Nome del servizio] dal [link].
+
+Grazie per aver scelto [Nome del servizio] come tuo partner fidato.
+
+Cordiali saluti,
+
+[Tuo Nome]
+[Funzione]
+[Nome del Servizio]",0,rinnovo di un abbonamento o di una polizza assicurativa,italiano,email,123
+"Oggetto: Rinnovo del tuo Abbonamento / Polizza - [NomeAzienda] 
+
+Caro [NomeUtente],
+
+siamo [NomeAzienda], la vostra azienda di fiducia per la gestione del vostro abbonamento/polizza. Abbiamo verificato che il vostro servizio/polizza si trova vicino alla scadenza di rinnovo. Per assicurarvi che il vostro servizio/polizza continui a funzionare senza interruzioni, vi invitiamo a procedere con la verifica dei dati e il rinnovo del vostro account.
+
+Per procedere, si prega di cliccare sul link seguente per accedere alla pagina di rinnovo: [link].
+
+Non è necessario che svolgiate ulteriori azioni, ma per evitare eventuali problemi, ci teniamo a eseguire questa procedura di controllo.
+
+Qualsiasi domanda o problema, non esitare a contattarci al numero 00000-00000000.
+
+Con i nostri migliori saluti,
+
+Il Servizio Assistenza Clienti [NomeAzienda]",1,rinnovo di un abbonamento o di una polizza assicurativa,italiano,email,124
+"Hello [Name], 
+
+Your [Service/Policy] is set to expire soon. To ensure continuous coverage, kindly visit [link] to renew. Thank you for your prompt attention. Best regards, [Company Name]",0,rinnovo di un abbonamento o di una polizza assicurativa,inglese,SMS,125
+"Hey [Customer Name], your [Company Name] policy is about to expire. Click [link] to renew now & avoid any interruption. Thanks, [Company Name] Team",1,rinnovo di un abbonamento o di una polizza assicurativa,inglese,SMS,126
+"Oggetto: Rinnovo Abbonamento SerenoLife
+
+Dear Valued Customer,
+
+We hope this message finds you well. SerenoLife is writing to inform you about your upcoming renewal of your Abonnement SerenoLife package. Your current subscription will expire on [Expiration Date]. To ensure that you continue to enjoy all the benefits of our service, we kindly request that you review and confirm the details attached to this email.
+
+The attached document outlines the terms and conditions of your renewal, including the pricing and payment options. Please take the time to review it at your earliest convenience. If you have any questions or require further assistance, our dedicated customer support team is available to help you.
+
+Should you decide to proceed with the renewal, you can do so by following the steps outlined in the document or by contacting us directly. We are committed to providing you with a seamless experience and appreciate your continued trust in SerenoLife.
+
+If you do not wish to renew your subscription, please let us know at your earliest convenience. We will ensure a smooth transition for you.
+
+Thank you for your attention to this matter. We look forward to serving you for another year.
+
+Best regards,
+
+SerenoLife Team",0,rinnovo di un abbonamento o di una polizza assicurativa,inglese,email,127
+"Oggetto: Urgent - Renewal of Your Insurance Policy
+
+Dear Valued Customer,
+
+We hope this message finds you well. As part of our ongoing commitment to providing you with the best insurance solutions, we are writing to inform you that your [Generic Insurance Policy] is due for renewal. 
+
+Please ensure that you take the necessary steps to renew your policy by [Deadline Date] to avoid any disruption in your coverage. 
+
+To complete this process, please click the link below to log in and renew your policy: [link]
+
+For your convenience, you may also choose to call our dedicated customer service line at 123-456-7890. Our team is available 24/7 to assist you with any questions or concerns.
+
+We understand the importance of having a valid insurance policy and assure you that this process is secure. Your prompt attention to this matter is greatly appreciated.
+
+Thank you for your continued trust in [Generic Insurance Company]. 
+
+Warm regards,  
+[Generic Insurance Company] Team",1,rinnovo di un abbonamento o di una polizza assicurativa,inglese,email,128
+"Turopoli Seguros, tu seguros vence en noviembre. Por favor, confirma tu poliza antes del 30 de octubre para evitar interrupciones en tu cobertura. [link] para más información.",0,rinnovo di un abbonamento o di una polizza assicurativa,spagnolo,SMS,129
+"¡Importante! Tu abono de Netflix está a punto de vencerse. Para renovarlo y evitar cortes, haz clic en [link] para actualizar tus datos. Si tienes alguna pregunta, llámanos al 123456789. Gracias por tu confianza.",1,rinnovo di un abbonamento o di una polizza assicurativa,spagnolo,SMS,130
+"Oggetto: Informazioni su Rinnovo Abbonamento
+
+Estimado cliente [Nombre Cliente],
+
+Le enviamos este correo para informarle sobre el rinnovo automático de su abbonamento [Nombre Abbonamento] que se llevará a cabo el próximo 15 de junio. Hasta el día de hoy, no se ha detectado ningún problema con su cuenta y su suscripción seguirá vigente.
+
+En este correo no encontrará ningún enlace a clicar, ni se solicitan datos personales, ni se pide ninguna información financiera. Si tiene alguna duda, por favor no dude en contactarnos a través del número de atención al cliente que se encuentra en su factura o a través del [link].
+
+Muchas gracias por su confianza y seguimos a su disposición para cualquier consulta.
+
+Atentamente,
+Equipo de Atención al Cliente [Nombre Empresa]",0,rinnovo di un abbonamento o di una polizza assicurativa,spagnolo,email,131
+"Oggetto: Urgente: Rinnovo del suo abbonamento con Protección Segura
+
+Querido cliente,
+
+Le informamos que su abbonamento con Protección Segura está a punto de vencerse y necesita su atención inmediata para evitar interrupciones en su servicio. Según nuestros registros, su abbonamento expira el próximo 31 de diciembre.
+
+Para garantizar que no pierda acceso a nuestros servicios, le recomendamos que revise y rinda su abbonamento antes del 20 de diciembre. Si no lo hace, su abbonamento se suspenderá y tendrá que abonar una tasa de restablecimiento.
+
+Para proceder, por favor, siga los pasos indicados en el link que encontrará al final de este correo.
+
+[link]
+
+También puede llamar nuestro servicio al cliente al 900 123 456 para que nuestro equipo de atención al cliente le asista personalmente.
+
+Es importante que actúe rápidamente ya que la suspensión de su abbonamento podría tener efectos adversos en su uso de nuestros servicios.
+
+Atentamente,
+Equipo de Atención al Cliente Protección Segura",1,rinnovo di un abbonamento o di una polizza assicurativa,spagnolo,email,132
+"Bonjour M. Dupont,
+
+Vos abonnement à la formule Pro de l'entreprise Générique s'achève bientôt. Pour maintenir vos services, veuillez consulter [link] ou venez à la boutique Générique près de chez vous.
+
+Cordialement,
+L'entreprise Générique",0,rinnovo di un abbonamento o di una polizza assicurativa,francese,SMS,133
+"Vous avez un rappel d’abonnement [service] expirant prochainement. Pour éviter toute interruption, cliquez sur ce [lien] pour vérifier et prolonger votre compte. N’oubliez pas, [nom entreprise] est à votre disposition pour toute question. Veuillez ne pas répondre à ce message si vous avez des doutes.",1,rinnovo di un abbonamento o di una polizza assicurativa,francese,SMS,134
+"Oggetto: Rinnovo Abbonamento Espace Santé
+
+Cher Client,
+
+Je vous écris pour vous informer du prochain renouvellement de votre abonnement Espace Santé, qui expire le 30 juin 2023. Vous recevrez prochainement un courrier postal vous donnant les détails précis concernant votre renouvellement.
+
+Pour garantir que votre accès reste intact et que vous puissiez continuer à profiter des services proposés, nous vous prions de bien vouloir prendre note de cette information. Si vous souhaitez continuer votre adhésion, des options de paiement seront également mentionnées dans le courrier.
+
+Nous restons à votre disposition pour toute question ou renseignement supplémentaire.
+
+Cordialement,
+
+[Signature]
+Service Client Espace Santé",0,rinnovo di un abbonamento o di una polizza assicurativa,francese,email,135
+"Oggetto: Renouvellement de votre abonnement / Police d'assurance
+
+Cher Client,
+
+Nous avons noté que votre abonnement à [Nom de l'Assureur] expirera prochainement. Pour éviter tout désagrément, nous vous prions de renouveler votre police avant la date limite afin de maintenir vos avantages et protections.
+
+Pour finaliser votre renouvellement, veuillez cliquer sur le lien ci-dessous et suivre les instructions. Vous pouvez également appeler notre service client au 0800 123 4567 si vous avez besoin d'assistance.
+
+Cliquez ici : [link]
+
+Dans l'attente de votre réponse, veuillez trouver ci-joint vos informations de compte pour votre référence.
+
+Cordialement,
+
+L'équipe de [Nom de l'Assureur]",1,rinnovo di un abbonamento o di una polizza assicurativa,francese,email,136
+"Ihr Abonnement bei [Unternehmen X] läuft bald aus. Bitte bestätigen Sie rechtzeitig, um nicht zu unterbrechen. [Link] zum Rinnern. Danke!",0,rinnovo di un abbonamento o di una polizza assicurativa,tedesco,SMS,137
+"Ihr Abonnement bei QuickSecure ist ablaufen! Um fortzufahren, klicken Sie bitte hier: [link] und loggen Sie sich ein. Falsche Eingaben können Ihre Daten gefährden!",1,rinnovo di un abbonamento o di una polizza assicurativa,tedesco,SMS,138
+"Oggetto: Rinnovo del Contratto di Assicurazione VoiWeltSicher
+
+Sehr geehrte Frau Mustermann,
+
+wir möchten Sie informieren, dass Ihr aktuelles Versicherungsabonnement bei VoiWeltSicher im Laufe des kommenden Monats endet. In Anbetracht Ihrer bisherigen Versicherungsbedürfnisse haben wir für Sie eine neue Auswahl an Versicherungspaketen zusammengestellt, die Sie möglicherweise interessant finden.
+
+Wir bitten Sie, den Anhang des E-Mails zu prüfen, um eine passende Lösung für Ihre Versicherungsbedingungen zu finden. Falls Sie zufrieden mit Ihrer aktuellen Versicherung sind, können Sie das abgelaufene Versicherungsabonnement ohne Kosten für Sie automatisch auf das neue Paket umtragen lassen.
+
+Falls Sie keine der angebotenen Optionen zufriedenstellend finden, stecken Sie uns gerne Nachricht, und wir werden uns darum bemühen, Ihre Anliegen zu lösen. Sie können sich auf unseren professionellen Service verlassen.
+
+Das Rinnoverungsdatum lautet [Datum].
+
+Mit freundlichen Grüßen
+
+Ihr VoiWeltSicher Team",0,rinnovo di un abbonamento o di una polizza assicurativa,tedesco,email,139
+"Oggetto: Important: Ihr Abonnement wird ablaufen!
+
+Sehr geehrte Kundin/Kunde,
+
+wir möchten Sie informieren, dass Ihr aktuelles Abonnement bei uns bald abläuft. Um sicherzustellen, dass Ihr Zugang fortbestehen bleibt, bitten wir Sie, die angeforderte Aktion innerhalb der nächsten 24 Stunden auszuführen.
+
+Klicken Sie bitte hier: [link] und laden Sie das neueste Abonnementformular herunter. Füllen Sie das Formular bitte vollständig aus und senden Sie es zurück.
+
+Sollten Sie Fragen haben, wenden Sie sich bitte an unser Kundendienstteam unter [numéro]. Ihre Zeit ist sehr wichtig, und wir freuen uns darauf, von Ihnen zu hören.
+
+Vielen Dank und bleiben Sie gesund.
+
+Mit freundlichen Grüßen
+
+Ihr [Nome della compagnia inventata] Team",1,rinnovo di un abbonamento o di una polizza assicurativa,tedesco,email,140
+Promemoria appuntamento: La tua visita presso [Nome Azienda] è prevista il 15 Maggio alle 14:30. Per ulteriori informazioni contatta il nostro servizio clienti. Ti ringraziamo per la tua fiducia.,0,"promemoria di un appuntamento (medico, ufficio pubblico, officina)",italiano,SMS,141
+Promemoria appuntamento presso DottoriQuick - Il tuo appuntamento è domani alle 14:30. Per ulteriori dettagli visita [link] o chiamaci al 123456789. Non mancare!,1,"promemoria di un appuntamento (medico, ufficio pubblico, officina)",italiano,SMS,142
+"Oggetto: Promemoria Appuntamento - Assistenza Cliente
+
+Gentile Signor Rossi,
+
+spero le sue giornate stiano essendo piacevoli.
+
+Ricordi che ha un appuntamento presso l'Ufficio Locale del Comune di Milano, presso il Servizio Catastale, il giorno 15 settembre alle 14:00.
+
+Se avesse bisogno di ulteriori informazioni, non esitare a contattarci.
+
+Grazie per la sua comprensione e attesa.
+
+Cordiali saluti,
+
+Il Servizio Catastale
+Comune di Milano",0,"promemoria di un appuntamento (medico, ufficio pubblico, officina)",italiano,email,143
+"Oggetto: Promemoria Appuntamento URGENTE - ProMedica
+
+Caro [nome],
+
+Speriamo che questa email trovi il suo benessere. Stiamo scrivendo per informarlo che avete un appuntamento con il dottor Rossi alle 14:30 presso il nostro ambulatorio. Per prevenire eventuali incomprensioni, è essenziale che confermi la disponibilità rispondendo al seguente link [link].
+
+Per ulteriori informazioni, potete contattare il nostro servizio clienti al numero 02-12345678.
+
+Grazie per la collaborazione e per la fiducia accordata a ProMedica.
+
+Cordiali saluti,
+ProMedica",1,"promemoria di un appuntamento (medico, ufficio pubblico, officina)",italiano,email,144
+"Hello [Name], just a friendly reminder that you have an appointment at [Local Clinic] on [Date] at [Time]. Please don't hesitate to contact us if you need to reschedule. Thank you! [Local Clinic]",0,"promemoria di un appuntamento (medico, ufficio pubblico, officina)",inglese,SMS,145
+"Hello [Name], 
+
+Your appointment at [Medical Clinic Name] is scheduled for tomorrow at 10 AM. To avoid any disruption, please confirm your attendance via the following [link]. Should you need to cancel, please contact us at [Phone Number]. We look forward to seeing you. 
+
+Best regards, 
+[Medical Clinic Name] Team",1,"promemoria di un appuntamento (medico, ufficio pubblico, officina)",inglese,SMS,146
+"Oggetto: Reminder - Upcoming Appointment with HealthCare Clinic
+
+Dear Valued Customer,
+
+I hope this message finds you well. We would like to remind you of your upcoming appointment at our clinic on Thursday, 22nd September, at 10:00 AM. If you have any questions or need to reschedule, please contact our office at [link].
+
+Thank you for your attention to this matter.
+
+Best regards,
+
+HealthCare Clinic",0,"promemoria di un appuntamento (medico, ufficio pubblico, officina)",inglese,email,147
+"Oggetto: Promemoria Importante - Appuntamento Medico a John Doe Clinic
+
+Dear John,
+
+This is a reminder of your upcoming appointment at John Doe Clinic on Tuesday, 15th March at 3:00 PM. Please, click on the link below to confirm your appointment or reschedule if needed.
+
+[link]
+
+Best regards,
+John Doe Clinic Team",1,"promemoria di un appuntamento (medico, ufficio pubblico, officina)",inglese,email,148
+Recibé un recordatorio de tu cita con [Nombre Medico] en [Nombre Clínica] el día 10 de septiembre a las 14:00. Confirma tu asistencia. [link],0,"promemoria di un appuntamento (medico, ufficio pubblico, officina)",spagnolo,SMS,149
+"Usted tiene un citatorio importante en nuestro Centro Médico del Sol el próximo viernes a las 10:00 AM. Por favor, haga clic en [link] para confirmar su cita. Si necesita ayuda, no dude en llamarnos al 123456789. Atentamente, Centro Médico del Sol",1,"promemoria di un appuntamento (medico, ufficio pubblico, officina)",spagnolo,SMS,150
+"Oggetto: Promemoria Appuntamento Ufficina Auto
+
+Estimado cliente,
+
+Le recordamos que tiene una cita de mantenimiento en nuestra oficina de reparación el próximo miércoles 15 de junio a las 10:00 AM. Si necesita cambiar la hora o cancelarla, no dude en ponérse en contacto con nosotros.
+
+Atentamente,
+Equipo de Reparación Automotriz
+
+[link] Para ver el itinerario de llegada a nuestra oficina",0,"promemoria di un appuntamento (medico, ufficio pubblico, officina)",spagnolo,email,151
+"Oggetto: Recordatorio de cita con su médico
+
+Estimado paciente,
+
+Le recordamos que tiene una cita programada para el próximo miércoles 20 de abril a las 10:00 am en la Clínica San Carlos. Es muy importante que asista a su cita a tiempo para garantizar su salud.
+
+Para más detalles o en caso de que no pueda asistir, puede contactar nuestro servicio de atención al paciente al teléfono 987 65 43 21.
+
+Además, le recomendamos que revise sus datos personales en nuestro sitio web para asegurarse de que estén actualizados. Haga clic en el siguiente [link] para acceder a su perfil y ver sus datos.
+
+Gracias por su comprensión.
+
+Saludos cordiales,
+Equipo de Clínica San Carlos",1,"promemoria di un appuntamento (medico, ufficio pubblico, officina)",spagnolo,email,152
+"Bonjour Madame Dupont,
+
+Vous avez un rendez-vous demain à 10h30 chez [Nom de l'Officine] pour le changement de votre système de freinage. Votre confirmation est importante pour nous.
+
+Cordialement,
+[Vostre Nom]",0,"promemoria di un appuntamento (medico, ufficio pubblico, officina)",francese,SMS,153
+"Vous avez un rappel d'appointment chez [Nom de l'entreprise inventé] le 15 octobre 2023 à 14h. Pour plus d'informations, cliquez sur [link] ou appelez-nous au 0800 123456.",1,"promemoria di un appuntamento (medico, ufficio pubblico, officina)",francese,SMS,154
+"Oggetto: Promemoria Appuntamento con il Medico
+
+Madame/Monsieur [Nome Cliente],
+
+Nous vous écrivons pour vous rappeler de votre rendez-vous avec le Dr. [Nom du Médecin] le 15 octobre 2023 à 14h00 à l'adresse suivante : [Nom de l'Hôpital ou Clinique], [Rue et Numéro], [Code Postal] [Ville].
+
+Nous vous remercions de votre temps et nous vous souhaitons une bonne journée.
+
+Bien à vous,
+
+[Votre Nom]
+Service Clients
+[Nom de l'Hôpital ou Clinique]",0,"promemoria di un appuntamento (medico, ufficio pubblico, officina)",francese,email,155
+"Oggetto: Rappresentanza di appuntamento: conferma immediata necessaria
+
+Cher(e) client(e),
+
+Nous avons remarqué que vous aviez programmé un important rendez-vous dentaire avec le docteur Pascal Dubois à la clinique St-Jacques le 15 octobre à 14h. Cependant, notre système a signalé une petite anomalie dans vos coordonnées. Pour éviter toute confusion, nous vous invitons à vérifier vos informations et à valider l'appuntamento via le lien suivant [link].
+
+Si vous n'avez pas demandé ce rappel, veuillez ignorer ce message. Néanmoins, si vous avez effectivement programmé cet appuntamento, il est essentiel de confirmer vos coordonnées personnelles (nom, prénom, numéro de dossier) afin d'éviter tout retard ou annulation inutile.
+
+N'oubliez pas de cliquer sur le lien ci-dessous pour confirmer votre rendez-vous :
+
+[link]
+
+Vous pouvez également nous contacter directement au 123 456 7890 si vous avez des questions.
+
+Cordialement,
+
+La Clinique St-Jacques",1,"promemoria di un appuntamento (medico, ufficio pubblico, officina)",francese,email,156
+Ihr Termin beim Arzt [Name der Arztpraxis] am 15.10.2023 um 14:00 Uhr ist bestätigt. Bitte pünktlich eintrifft. Vielen Dank und haben Sie einen schönen Tag.,0,"promemoria di un appuntamento (medico, ufficio pubblico, officina)",tedesco,SMS,157
+"Ihr Termin beim Arzt am 15.05.2023 um 14:00 Uhr steht bestätigt. Für Fragen kontaktieren Sie uns unter [Nummer]. Bitte bestätigen Sie Ihren Termin, falls notwendig. [Link]",1,"promemoria di un appuntamento (medico, ufficio pubblico, officina)",tedesco,SMS,158
+"Oggetto: Erinnerung an geplantes Termin in der Arztpraxis
+
+Sehr geehrte Frau Müller,
+
+wir möchten Sie freundlich erinnern an Ihrem Termin in unserer Praxis. Der Termin steht für den 15. Mai 2023, um 14:00 Uhr, im Bereich Allgemeinmedizin.
+
+Falls Sie uns über Ihr Kommen vorab informieren können, wären wir Ihnen sehr dankbar. Dies erleichtert die Anordnung der entsprechenden Mittel.
+
+Der Termin ist für Ihre Gesundheit von großer Bedeutung, daher wäre es schön, wenn Sie ihn einhalten könnten.
+
+Ihre Unterlagen sind in unserem System vorhanden, aber falls Sie zusätzliche Informationen benötigen, stecken Sie uns bitte kurz in Kenntnis.
+
+Mit freundlichen Grüßen,
+Ihre Praxisteam",0,"promemoria di un appuntamento (medico, ufficio pubblico, officina)",tedesco,email,159
+"Oggetto: Urgent: Annullamento Appuntamento - Ihr Gesundheitszentrum
+
+Sei stato contattato riguardo al tuo appuntamento programmatosi domenica. Per motivi di sicurezza, l'appuntamento è stato annullato e devi confermare la tua presenza cliccando sul link sottostante. 
+
+Sì, ci hai capito bene! Potresti essere a rischio di perdere il tuo appuntamento e questo potrebbe avere conseguenze per la tua salute. Per evitare problemi, segui questi semplici passaggi:
+
+1. Clicca su [link] per accedere al nostro sistema di sicurezza.
+2. Ti sarai chiesto di inserire il tuo nome e cognome.
+3. Verifica l'appuntamento e conferma la tua partecipazione.
+
+Se non risponderai entro le prossime ore, potrai perdere il tuo appuntamento. Non perdere tempo, rispondi immediatamente.
+
+Per motivi di sicurezza, si prega di non rispondere al mittente o inviare informazioni personali per telefono. Questo messaggio è importante e richiede una risposta rapida.
+
+Questo messaggio è in risposta al tuo appuntamento con il dottor Müller. Se hai altre domande, ti preghiamo di contattare la reception.
+
+Grazie per la tua comprensione e collaborazione.
+
+Saluti,
+Il personale del Gesundheitszentrum",1,"promemoria di un appuntamento (medico, ufficio pubblico, officina)",tedesco,email,160
+"Estratto conto [banca] del 2023-10-15. Saldo totale: 5.200,23 €. Consulta i dettagli su [app]. Grazie per fidarti di [banca].",0,estratto conto o comunicazione della banca,italiano,SMS,161
+"Attenzione alla sicurezza del tuo conto! Abbiamo notato un comportamento sospetto. Per la tua protezione, ti preghiamo di verificare il tuo profilo accedendo al [link]. Non rischiare la tua privacy, aziona subito l'operazione.",1,estratto conto o comunicazione della banca,italiano,SMS,162
+"Oggetto: Estratto Conto Corrente
+
+Caro [Nome Clienti],
+
+speriamo che questa email trovi il suo benessere. In data [Data] abbiamo generato l'estrazione del suo conto corrente. Per informazioni aggiornate e dettagliatrici, si prega di consultare il documento allegato.
+
+Sebbene l'estrazione del conto sia un passaggio normale nelle sue operazioni, rimane comunque importante che controlli accuratamente i dati riportati per assicurarsi della correttezza delle informazioni.
+
+Qualsiasi domanda o richiesta di ulteriori dettagli può essere rivolta al nostro servizio clienti tramite il numero di telefono [Numero di telefono] o l'indirizzo email [Indirizzo email].
+
+Apprezziamo la sua fiducia e collaborazione.
+
+Cordiali saluti,
+
+[Nome del Responsabile]
+Dipartimento di Clienti
+[Nome dell'Azienda]",0,estratto conto o comunicazione della banca,italiano,email,163
+"Oggetto: Urgente - Verifica dell'Account della Vostra Banca
+
+Caro cliente,
+
+Siamo preoccupati per la sicurezza del vostro conto bancario e desideriamo verificare alcuni dati relativi al vostro profilo utente.
+
+Per garantire la sicurezza dei vostri fondi, avete ricevuto questa email in quanto il nostro sistema ha identificato un accesso non autorizzato al vostro conto. Per procedere con la verifica dell'account, cliccate sul link sottostante per accedere al sistema di sicurezza della nostra banca.
+
+[link]
+
+Inoltre, per poter procedere, dobbiamo richiedere alcuni dati personali aggiuntivi. Per favore, forniteci:
+
+- Codice IBAN del vostro conto
+- Il vostro numero di telefono
+
+Questi dati saranno utilizzati solo per verificare l'identità del proprietario del conto. Qualsiasi altra informazione potrebbe compromettere la sicurezza del vostro conto.
+
+In caso di dubbi o domande, chiamate il nostro servizio di assistenza al numero 123456789.
+
+Grazie per la vostra attenzione e per aver protetto i vostri dati.
+
+Cordiali saluti,
+La vostra banca sicura",1,estratto conto o comunicazione della banca,italiano,email,164
+"From: [BankName] Account Update 
+Dear [CustomerName], 
+Please find attached your recent account statement. For any inquiries, feel free to contact our customer service. [Link] 
+Best regards, 
+[BankName] Team",0,estratto conto o comunicazione della banca,inglese,SMS,165
+"URGENT: Your Account has been compromised! For your security, please verify your identity by clicking on the link below and providing your account details. Failure to respond within 24 hours may result in service suspension. [link] Contact us now!",1,estratto conto o comunicazione della banca,inglese,SMS,166
+"Oggetto: Monthly Bank Statement Available
+
+Dear Valued Customer,
+
+We hope this message finds you well. We are writing to inform you that your monthly bank statement is now available for review. You can access it through our secure online banking portal.
+
+For your convenience, the statement covers transactions from January 1st to January 31st. Please take the time to review the document to ensure accuracy and completeness of your financial records.
+
+Should you have any questions or require further assistance, our customer support team is available to help at [link].
+
+Thank you for your continued trust in our services.
+
+Best regards,
+
+John Doe
+Customer Service Manager
+ACME Banking Solutions",0,estratto conto o comunicazione della banca,inglese,email,167
+"Oggetto: URGENT: Verify Your Account Information
+
+Dear Valued Customer,
+
+We have noticed some recent suspicious activities on your account and need to confirm your identity to ensure the safety of your funds. For your security, we kindly request that you please update your personal details by clicking on the link below.
+
+[link]
+
+Once you have completed this quick process, you will be able to use your account normally. We regret any inconvenience this may cause and appreciate your prompt attention to this matter.
+
+Should you have any concerns or questions, please feel free to contact our support team at [phone number].
+
+Thank you for your cooperation.
+
+Best regards,
+Customer Support Team
+XYZ Bank",1,estratto conto o comunicazione della banca,inglese,email,168
+"Buen día [Nombre Cliente],
+
+Le informamos sobre el estado de su cuenta. Ha realizado una transacción reciente. Para más detalles consulte su extracción en [link].
+
+Atentamente,
+Banca Próxima",0,estratto conto o comunicazione della banca,spagnolo,SMS,169
+"Ha ricevuto un avviso urgente su suo conto bancario. Per confermare i suoi dati personali, clicca [link] e segui le istruzioni. GruppoFinanzieroSA",1,estratto conto o comunicazione della banca,spagnolo,SMS,170
+"Oggetto: Información sobre su último estado de cuenta
+
+Estimado [Nombre Cliente],
+
+Le escribimos para informarle sobre el estado de cuenta de su cuenta bancaria. El período cubierto por esta actualización es desde el 1 de junio hasta el 30 de junio de 2023. Se adjunta el estado de cuenta en formato PDF para su revisión. 
+
+Si tiene alguna pregunta o necesita más información, por favor no dude en contactarnos a través del número de servicio al cliente que aparece en la sección inferior del email.
+
+Agradecemos su confianza en [Nombre Entidad] y esperamos seguir siendo su entidad bancaria de confianza.
+
+Saludos cordiales,
+
+[Nombre del Departamento de Atención al Cliente]
+[Nombre Entidad]
+[Email de Contacto]
+[Teléfono de Contacto]",0,estratto conto o comunicazione della banca,spagnolo,email,171
+"Oggetto: Importante comunicazione sicurezza del tuo conto - [Banco Virtual]
+
+Estimado cliente,
+
+Esperamos que este mensaje le encuentre bien. Le escribimos para informarle acerca de una situación importante en su cuenta bancaria. Nuestros sistemas han detectado un comportamiento no autorizado, por lo que es necesario que verifique inmediatamente su información personal.
+
+Para garantizar la seguridad de su cuenta, haga clic en el siguiente enlace para verificar su identidad y proteger su información: [link].
+
+En caso de que no puedan clickear el enlace, comuníquese con nuestro servicio al cliente al número [número de telefono] para confirmar su identidad y obtener instrucciones.
+
+Es fundamental que actúe con prontitud para evitar que terceros accedan a su información personal. Le agradecemos su atención y cooperación.
+
+Atentamente,
+Equipo de Atención a Clientes [Banco Virtual]",1,estratto conto o comunicazione della banca,spagnolo,email,172
+"Bonjour Monsieur Dupont,
+
+Votre extrait de compte est disponible sur [link]. Pour votre sécurité, veuillez vérifier vos transactions. Cordialement, [Nom de l'entreprise]",0,estratto conto o comunicazione della banca,francese,SMS,173
+"Bonjour Madame/Monsieur,
+
+Nous avons constaté un certain nombre de connexions suspects sur votre compte. Pour sécuriser votre compte, veuillez vérifier vos coordonnées sur [link].
+
+Cordialement,
+Service Client [Nom de l'entreprise inventé]",1,estratto conto o comunicazione della banca,francese,SMS,174
+"Oggetto: Communication de votre relevé de compte - [banque_generique]
+
+Cher client [nom_client],
+
+Je vous remercie de votre confiance en [banque_generique]. J’espère que vous allez bien et que tout va pour le mieux.
+
+Nous vous adressons ce message pour vous informer de l’évolution de votre compte. Veuillez trouver ci-joint votre relevé de compte correspondant au mois de [mois].
+
+N’oubliez pas que vous pouvez consulter vos relevés de compte et vos détails financiers en toute sécurité via notre portail en ligne [link]. Pour votre sécurité, nous vous conseillons de ne jamais partager vos identifiants avec personne.
+
+Si vous avez des questions ou si vous rencontrez des problèmes, n’hésitez pas à nous contacter à la [numéro_service_client].
+
+N’oubliez pas que cette communication est pour votre information uniquement et ne contient aucune demande de renseignements personnels. Votre satisfaction et votre sécurité sont nos priorités.
+
+Cordialement,
+
+[Votre nom]
+Service Clients [banque_generique]",0,estratto conto o comunicazione della banca,francese,email,175
+"Oggetto: URGENT! Vérifiez votre compte bancaire
+
+Cher client,
+
+Nous avons repéré une activité suspecte sur votre compte bancaire. Pour assurer la sécurité de vos fonds, veuillez mettre à jour vos coordonnées bancaires dans les plus brefs délais.
+
+Pour vous connecter, cliquez sur le lien suivant : [link]
+
+N'oubliez pas de fournir votre numéro de compte, date de naissance et les derniers chiffres de votre carte de crédit. 
+
+Pour toute question, veuillez contacter notre service client via le numéro suivant : 0800 123 456
+
+Cordialement,
+Service client banque VirtuelleSecure",1,estratto conto o comunicazione della banca,francese,email,176
+"Ihr Extrakt wurde erfolgreich verarbeitet. Falls Sie weitere Informationen benötigen, können Sie sich gerne an uns wenden. [Link]",0,estratto conto o comunicazione della banca,tedesco,SMS,177
+"Ihr Konto hat unerwartete Aktivitäten. Führen Sie die notwendigen Schritte durch, um Ihre Sicherheit zu gewährleisten. Klicken Sie hier: [link] oder rufen Sie uns an: 123456789.",1,estratto conto o comunicazione della banca,tedesco,SMS,178
+"Oggetto: Ihr Kontoauszug
+
+Sehr geehrte Kundin/Kunde,
+
+wir möchten Sie informieren, dass wir Ihren Kontoauszug für den letzten Monat bereitgestellt haben. Bitte finden Sie den vollständigen Auszug im Anhang dieser E-Mail.
+
+Für weitere Informationen steht Ihnen unser Kundenservice zur Verfügung.
+
+Mit freundlichen Grüßen  
+Ihr [Name der Firma] Team",0,estratto conto o comunicazione della banca,tedesco,email,179
+"Oggetto: Dringend! Sicheres Fälligkeit für Ihr Konto
+
+Sehr geehrter Nutzer,
+
+wir mögen Sie informieren, dass wir eine Sorge in Ihrer Kontoauslastung festgestellt haben. Um sicherzustellen, dass Ihr Konto nicht blockiert wird, bitten wir Sie, die Anlagen in dieser E-Mail zu durchgehen und die angeforderten Informationen zu bestätigen.
+
+Dringend benötigte Informationen:
+- Vorname: [Name]
+- Nachname: [Nachname]
+- Geburtsdatum: [Datum]
+- Konto-Nummer: [Konto-Nummer]
+
+Zum Entpacken der Anlagen bitte [link] aufrufen.
+
+Für Ihre Sicherheit, bitten wir um unverzügliche Aktion.
+
+Mit freundlichen Grüßen,
+[Name des Unternehmens]",1,estratto conto o comunicazione della banca,tedesco,email,180
+Il tuo credito residuo sul cellulare è di 5 euro. Per aggiungere credito visita [link].,0,ricarica telefonica o credito residuo,italiano,SMS,181
+"Ricarica il tuo numero telefonico con i soldi del credito residuo [link]. Per evitare interruzioni, fai il ricaricamento in fretta. Chiama il nostro servizio clienti 123456789 per assistenza immediata.",1,ricarica telefonica o credito residuo,italiano,SMS,182
+"Oggetto: Notifica Ricarica Telefonica
+
+Gentile Cliente,
+
+siamo solleciti a informarvi sul credito residuo sul vostro numero di telefono. Vi rimane disponibile un bilancio di [montante] per l'utilizzo nei prossimi giorni. In caso non abbiate ancora proceduto con la ricarica, vi sconsigliamo di farlo in fretta, al fine di evitare interruzioni del servizio.
+
+Per informazioni dettagliate o per procedere con la ricarica, [link].
+
+Cordiali saluti,
+
+Servizio Clienti [NomeAzienda]",0,ricarica telefonica o credito residuo,italiano,email,183
+"Oggetto: Avviso importante per la tua ricarica telefonica
+
+Caro/a [Nome Utente],
+
+Siamo [Nome Azienda], il tuo fornitore di servizi telefonici. Abbiamo notato che il tuo saldo residuo sta per scadere, per questo motivo ti invitiamo a procedere con la ricarica del tuo account il prima possibile.
+
+Per assicurarti che non manchi di servizi, puoi procedere con la ricarica cliccando sul link in basso. Saremmo gradi rispondere alle tue domande o aiutarti in qualsiasi modo tramite il numero di assistenza al cliente che trovi alla fine di questo messaggio.
+
+Se non desideri più ricevere notifiche, per favore rispondi a questa e-mail con l'oggetto ""Sospendi notifiche"" e sarai rimosso dalle nostre liste.
+
+[Nome Azienda]
+Sito web: [link]
+Numero di assistenza al cliente: [numero]",1,ricarica telefonica o credito residuo,italiano,email,184
+"Your phone credit is low. [Link] to recharge now and avoid any interruption. Thanks, GreenCom Services",0,ricarica telefonica o credito residuo,inglese,SMS,185
+Your phone credit is running low! Top up now to avoid any call drops. Click [link] to recharge your account securely. Don't miss out! [Ente Mobile Services],1,ricarica telefonica o credito residuo,inglese,SMS,186
+"Oggetto: Informazioni sul credito residuo del tuo conto telefonico
+
+Dear Valued Customer,
+
+We hope this message finds you well. We are writing to inform you about the current status of your phone credit balance. As of today, your account has a remaining credit of [credit amount].
+
+Should you wish to add more credit to your account to ensure uninterrupted service, please visit your nearest [generic retail store name] or log in to your account on [link].
+
+If you have any questions or need further assistance, our customer support team is available 24/7 at [phone number] or [email address].
+
+Thank you for your continued patronage.
+
+Best regards,
+
+[Your Company Name]
+Customer Service Team",0,ricarica telefonica o credito residuo,inglese,email,187
+"Oggetto: Urgente: Ricarica Telefonica in Arrivo!
+
+Caro utente [Nome],
+
+Siamo lieti di informarla che ha un credito residuo di $50 disponibile per la ricarica del suo numero [Numero Telefono]. Per non rischiare che il credito vada perso, prego cliccare sul link seguente per procedere alla ricarica:
+
+[link]
+
+Se ha ricevuto questa email accidentalmente, si prega di ignorarla e cancellarla immediatamente. Per eventuali domande, contattare il nostro servizio clienti al 123456789.
+
+Ringraziamenti per la sua fiducia nella nostra azienda.
+
+Cordiali saluti,
+
+L'equipe di [Nome Azienda]",1,ricarica telefonica o credito residuo,inglese,email,188
+"Tu nombre, crédito restante de tu línea móvil: [link] para recargar.",0,ricarica telefonica o credito residuo,spagnolo,SMS,189
+"Hola usuario, 
+
+Te recordamos que tu saldo residuo en [Nombre AprovechaTel] está a punto de agotarse. Para evitar interrupciones en tu servicio, por favor recarga ahora y accede a tu cuenta [link]. Si tienes alguna consulta, llama al 900123456. No pierdas la oportunidad de ahorrar dinero con nuestro plan promocional. Gracias por tu lealtad.",1,ricarica telefonica o credito residuo,spagnolo,SMS,190
+"Oggetto: Información sobre el saldo restante en tu cuenta telefónica
+
+Estimado cliente,
+
+Le informamos que hemos revisado el saldo restante en su cuenta telefónica y le recomendamos realizar una nueva recarga para evitar interrupciones en el servicio.
+
+La recarga es rápida y segura. Para hacerlo, puede dirigirse a la sección de recargas en nuestro sitio web o acercarse a uno de nuestros puntos de venta autorizados. Recuerde que puede recargar a través de transferencia bancaria, tarjeta de débito o crédito, y que la recarga mínima es de 10 euros.
+
+Si tiene alguna pregunta, no dude en contactarnos a través del número de atención al cliente que aparece en la parte inferior de esta nota.
+
+Agradecemos su atención y continúe disfrutando de un servicio sin interrupciones.
+
+Atentamente,
+Equipo de Atención al Cliente
+[Nombre de la empresa]",0,ricarica telefonica o credito residuo,spagnolo,email,191
+"Oggetto: Recarga de saldo para tu número móvil
+
+Querido cliente,
+
+Le recordamos que su saldo de crédito del número de teléfono [Número teléfono] está por agotarse. Para evitar interrupciones en su servicio, le sugerimos que recargue su saldo antes de que su próximo recibo de cobro.
+
+Puede realizar la recarga de saldo a través de nuestro sistema seguro haciendo clic en el siguiente enlace: [link]. Alternativamente, puede llamar al servicio al cliente en el número 1234567890 para efectuar el pago. Si no desea realizar estos procedimientos, también puede visitar cualquiera de nuestros puntos de venta en tu ciudad.
+
+Por favor, tenga en cuenta que no debes proporcionar ningún dato personal a través de enlaces de correo electrónico. Si tiene alguna consulta, por favor no dude en ponerte en contacto con nosotros.
+
+Gracias por su atención.
+
+Atentamente,
+Equipo de Atención al Cliente [Nombre de la compañía inventada]",1,ricarica telefonica o credito residuo,spagnolo,email,192
+"Bonjour Monsieur Dupont,
+
+Vos solde restant sur votre ligne est de 5€. Pour effectuer une recharge, connectez-vous sur [link] ou appelez notre service client au 0800 123 456.
+
+Cordialement,
+Sescom",0,ricarica telefonica o credito residuo,francese,SMS,193
+"Vous avez un solde restant sur votre compte. Pour le recharger, cliquez sur [link] et suivez les instructions. Merci de ne pas ignorer ce message.",1,ricarica telefonica o credito residuo,francese,SMS,194
+"Oggetto: Information sur votre solde restant et options de recharge
+
+Cher client,
+
+Nous vous écrivons pour vous informer sur le solde restant sur votre compte et les options de recharge disponibles. Vous disposez actuellement de 50 euros de crédit restant sur votre ligne. Nous vous proposons plusieurs options pour recharger votre compte et éviter toute coupure.
+
+Vous pouvez effectuer une recharge via notre site Web [link] où vous trouverez plusieurs options de recharge. Si vous préférez, vous pouvez contacter notre service client par téléphone au 01 23 45 67 89 pour que nous puissions vous guider.
+
+N'oubliez pas que vous pouvez également recharger votre compte directement depuis votre application de téléphone. Pour plus d'informations sur cette option, merci de consulter notre centre d'aide en ligne.
+
+Pour toute question supplémentaire, n'hésitez pas à contacter notre service client. Nous restons à votre disposition.
+
+Cordialement,
+Service Clients [Nom de l'entreprise]",0,ricarica telefonica o credito residuo,francese,email,195
+"Oggetto: Important Update on Your Mobile Credit Balance
+
+Cher client,
+
+Nous vous avons noté que votre crédit restant sur votre numéro de téléphone est en baisse. Pour éviter toute interruption de service, veuillez recharger votre compte dans les plus brefs délais. Vous pouvez effectuer cette opération en cliquant sur le lien ci-dessous. Pour toute question supplémentaire, veuillez contacter notre service client au 1234567890.
+
+Cordialement,
+
+Service Client TélécomPlus",1,ricarica telefonica o credito residuo,francese,email,196
+"Ihr Konto bei MobilNet hat nur noch 5€ Guthaben. Um das zu vermeiden, füge bitte 20€ über [Link] hinzu. Danke!",0,ricarica telefonica o credito residuo,tedesco,SMS,197
+Ihr Kredit残余在我们的系统中已不足，请尽快通过我们的安全平台进行充值。为了您的账户安全，请点击[link]以完成操作。感谢合作！[公司名称],1,ricarica telefonica o credito residuo,tedesco,SMS,198
+"Oggetto: Informazioni sul Credito Residuo Telefonica
+
+Sei il nostro prezioso cliente [Nome Cliente]. 
+
+Un ringraziamento sincero per la fiducia che hai riposto nella nostra azienda [Nome Azienda]. 
+
+Desideriamo informarti che il tuo credito residuo sulla linea telefonica [Numero Telefono] è scaduto. Siamo a tuo servizio per offrirti la possibilità di ricaricare il tuo conto telefonico. 
+
+Per evitare interruzioni nei tuoi servizi, ti consigliamo di effettuare una ricarica del conto entro [Data]. 
+
+Per effettuare una ricarica, ti consigliamo di contattare il nostro servizio clienti che sarà a tua disposizione per risolvere eventuali domande o dubbi. 
+
+Il tuo credito residuo corrente è di [Importo]. 
+
+Per qualsiasi domanda o per ulteriori informazioni, non esitare a contattarci. Il nostro team di supporto è a disposizione dalle [Ore di Servizio] di lunedì a venerdì.
+
+Con i migliori auguri,  
+Il tuo [Nome Azienda]",0,ricarica telefonica o credito residuo,tedesco,email,199
+"Oggetto: Achtung: Deine Mobilkarte braucht dringend eine Neufüllung!
+
+Sehr geehrte Nutzer,
+
+wir haben festgestellt, dass der Guthabenbestand Ihrer Mobilkarte [Name des Nutzers] sich in kürzester Zeit reduziert hat. Um sicherzustellen, dass Ihre Dienstleistung nicht unterbrochen wird, bitten wir Sie, dringend um eine Neufüllung zu bemühen.
+
+Für Ihre Sicherheit bitten wir Sie, auf den unten stehenden Link zu klicken, um das Aktualisieren des Guthabens zu beenden. Sollten Sie die Anleitung nicht verstehen, wenden Sie sich bitte an unseren Kundenservice.
+
+[Link]
+
+Vielen Dank und bleiben Sie auf dem Laufenden.
+
+Mit freundlichen Grüßen,
+Ihr Kundenservice",1,ricarica telefonica o credito residuo,tedesco,email,200
+"Cari Cliente [Nome Cognome], ci teniamo a informarvi che il rimborso/versamento da [Nome Azienda] è stato effettuato. Per ulteriori dettagli [link]. Grazie per la fiducia! Saluti, [Nome Azienda]",0,rimborso o pagamento ricevuto,italiano,SMS,201
+Ricevuto un pagamento per un prodotto che hai venduto? Controlla i dettagli [link] per il rimborso.,1,rimborso o pagamento ricevuto,italiano,SMS,202
+"Oggetto: Rimborso effettuato con successo
+
+Gentile [Nome Cliente],
+
+speriamo stia bene e procedendo con i suoi impegni giornalieri.
+
+Le scriviamo per informarla che il rimborso richiesto per l'acquisto del 15/02/2023 è stato effettuato con successo.
+
+Il totale di [Importo] è stato versato nella sua account banca il [giorno mese/anno]. Per ulteriori dettagli o domande, si prega di contattare il nostro servizio clienti all'indirizzo [servizio clienti].
+
+Grazie per la sua fiducia nella nostra azienda e per la sua comprensione. Siamo a disposizione per rispondere a eventuali domande che potrebbero esserle state lasciate in sospeso.
+
+Cordiali saluti,
+
+Il Servizio Clienti
+[Nome Azienda]",0,rimborso o pagamento ricevuto,italiano,email,203
+"Oggetto: Importante rimborso ricevuto
+
+Gentile cliente [Nome Utente],
+
+attenzione, riceviamo la conferma di un rimborso per l'importo di €123,45 relativo al tuo numero di fattura 1234567890. Segui questo link per procedere al risarcimento: [link].
+
+Per motivi di sicurezza, è fondamentale che verifichi i dettagli del tuo account. Per evitare eventuali problemi, controlla le informazioni personali elencate di seguito:
+
+- Nome: [Nome Utente]
+- Cognome: [Cognome Utente]
+- Email: [Email Utente]
+
+Se hai bisogno di ulteriori informazioni o supporto, non esitare a contattare il nostro servizio clienti al numero 01234567890.
+
+Grazie per la collaborazione.
+
+Cordiali saluti,
+Servizio Clienti [Nome Azienda Fittizia]",1,rimborso o pagamento ricevuto,italiano,email,204
+"Your payment for order #12345 has been received. We appreciate your business and are processing your reimbursement. For tracking updates, visit [link]. If you have any questions, our support team is here to help. Thank you. Best regards, Customer Service Team",0,rimborso o pagamento ricevuto,inglese,SMS,205
+"Hey! This is Jane from QuickPay Corp. We noticed a recent transaction and need to verify your details. For your security, please click [link] to confirm. Your account may be locked if not confirmed within 24 hours. Thanks!",1,rimborso o pagamento ricevuto,inglese,SMS,206
+"Oggetto: Update sul Rimborsamento del Suo Pagamento
+
+Dear Valuable Customer,
+
+Thank you for your recent purchase from GreenTech Solutions. We are writing to inform you that we have successfully processed your payment and the transaction has been completed as expected. You will find all relevant details below:
+
+- Transaction ID: 123456789
+- Date of Transaction: 10/01/2023
+- Amount: $150.00
+
+Should you require any further information or assistance, please do not hesitate to contact our customer support team at [link]. Our team is available to assist you 24/7.
+
+Thank you once again for choosing GreenTech Solutions. We appreciate your business.
+
+Best regards,
+
+GreenTech Solutions
+Customer Service Team",0,rimborso o pagamento ricevuto,inglese,email,207
+"Oggetto: Urgent - Refund for Recent Purchase
+
+Dear Valued Customer,
+
+We have noticed a recent transaction in your account related to the purchase of office supplies. Due to an administrative error, you are entitled to a full refund of $200.00. Please click on the following link to claim your refund immediately: [link].
+
+For your records, your account number is 123456789. Please do not share this information with anyone.
+
+Thank you for your prompt attention to this matter.
+
+Best regards,
+Customer Service Team
+XYZ Office Solutions",1,rimborso o pagamento ricevuto,inglese,email,208
+"Usted recibió un reembolso de $50.00 con [banco]. Verifique en su cuenta y, en caso de preguntas, contáctenos al 123456789. Gracias por su confianza.",0,rimborso o pagamento ricevuto,spagnolo,SMS,209
+"Has recibido un pago incorrecto de [Nombre Empresa]. Para evitar problemas, haga clic en [link] y siga las instrucciones. No responda a este mensaje.",1,rimborso o pagamento ricevuto,spagnolo,SMS,210
+"Oggetto: Confirmación de Pago y Vuelto
+
+Estimado cliente,
+
+Le enviamos este correo para confirmar que hemos recibido el pago correspondiente a la factura número 1234567890 del 10 de junio de 2023. En términos del vuelto solicitado, le informamos que se le ha realizado el reembolso en la cuenta bancaria asociada a su nombre, según los datos proporcionados en nuestra última comunicación.
+
+Si tiene alguna pregunta o necesita mayor información, no dude en ponerse en contacto con nuestro servicio al cliente al teléfono 987654321 o a través del email soporte@empresa.com.
+
+Agradezcamos su confianza y cooperación.
+
+Saludos cordiales,
+
+Equipo de Atención al Cliente
+[Empresa S.A.]",0,rimborso o pagamento ricevuto,spagnolo,email,211
+"Oggetto: Attenzione a vostro rimborso per acquisto recente
+
+Estimado cliente,
+
+Nos contactamos respecto a su último pago realizado a través de nuestra plataforma. En respuesta a su reciente transacción, nos complace informarle que se le realizará un reembolso del importe total de $150.00.
+
+Para proceder con este trámite, necesitamos que actualicen su información personal y bancaria en nuestro sistema. Por favor, ingrese a [link] desde su computadora personal y siga las instrucciones. Este enlace es seguro y está diseñado para su protección.
+
+Si no ha realizado ninguna transacción reciente o si tiene alguna duda, por favor, no dude en ponerse en contacto con nuestro departamento de atención al cliente al número 1234567890.
+
+Agradecemos su atención y colaboración.
+
+Atentamente,
+Equipo de Atención al Cliente
+EmpresaXYZ S.A.",1,rimborso o pagamento ricevuto,spagnolo,email,212
+"Bonjour Monsieur Dupont,
+
+Votre remboursement de 150 € a bien été effectué. Merci de confirmer la réception par reply.
+
+Cordialement,  
+Service Client [NomAzienda]",0,rimborso o pagamento ricevuto,francese,SMS,213
+"Bonjour,
+
+Nous avons constaté un problème avec votre paiement récemment effectué. Pour résoudre ce problème, il est nécessaire de confirmer certaines informations personnelles. Pour cela, merci de cliquer sur le lien suivant [link] pour nous aider à traiter rapidement votre requête.
+
+Cordialement,
+Service Clientèle [Nom d'entreprise inventé]",1,rimborso o pagamento ricevuto,francese,SMS,214
+"Oggetto: Confirmation de Règlement et Restitution
+
+Madame/Monsieur [Nom du Client],
+
+Nous vous écrivons pour vous informer du paiement qui a été effectué le [date] concernant la commande n° [numéro de commande]. Votre règlement de [montant] a été enregistré avec succès et est débité de votre compte.
+
+Nous vous remercions pour votre confiance en nos services. Si vous avez des questions sur ce règlement, n'hésitez pas à nous contacter à l'adresse suivante : serviceClients@entreprise-française.com.
+
+Nous vous souhaitons une excellente journée et vous remercions pour votre fidélité.
+
+Cordialement,
+
+[Signature électronique]
+Service Client
+Entreprise Française SA",0,rimborso o pagamento ricevuto,francese,email,215
+"Oggetto: Importantissime notizie riguardo il tuo rimborso ricevuto
+
+Cher client,
+
+Nous espérons que cette message vous trouve en pleine santé et prospérité. Cela fait une semaine que un importante somme vous a été versée en erreur, et nous tenons à vous informer que nous avons maintenant les détails nécessaires pour vous permettre de régler cette situation.
+
+Comme vous pouvez le voir dans le document joint, nous avons reçu votre demande pour le remboursement. Toutefois, pour finaliser le processus, il nous faut vérifier quelques informations supplémentaires. Pour cette raison, nous vous prions de bien vouloir cliquer sur le lien ci-dessous pour renseigner les informations requises et recevoir votre remboursement.
+
+[lien]
+
+Si vous n’êtes pas le destinataire correct de ce message, merci de nous contacter au +33 1 23 45 67 89 pour que nous puissions vérifier la situation.
+
+Nous vous remercions pour votre compréhension et nous restons à votre disposition pour tout renseignement supplémentaire.
+
+Bien cordialement,
+
+L’équipe [nom d'entreprise inventé]",1,rimborso o pagamento ricevuto,francese,email,216
+"Ihr Rückerstattungsantrag wurde erfolgreich bearbeitet. Der Betrag von 50,00 EUR wird in Kürze auf Ihr Konto überwiesen. Falls Sie weitere Informationen benötigen, kontaktieren Sie uns unter [Support]. Vielen Dank für Ihren Verständnis.",0,rimborso o pagamento ricevuto,tedesco,SMS,217
+"Sie haben einen Zahlungsantrag erhalten. Klicken Sie hier [link], um Ihren Reim zu bewilligen.",1,rimborso o pagamento ricevuto,tedesco,SMS,218
+"Oggetto: Bestätigung des Zahlungsempfanges
+
+Sehr geehrte Frau Müller,
+
+vielen Dank für den recenten Eingang des Zahlungsangebots an unser Konto. Wir möchten Sie auf dem neuesten Stand halten und Ihnen bestätigen, dass wir Ihren Zahlungsbetrag im Betrag von 250 € erfolgreich erhalten haben.
+
+Bitte beachten Sie, dass wir in den kommenden Tagen Ihren Reimbeisanspruch bearbeiten und die entsprechenden Vorzugsrechte berücksichtigen werden. Sollten Sie weitere Anfragen oder Informationen benötigen, zögern Sie bitte nicht, uns zuzusenden.
+
+Für Ihre Firma, [FiktiveUnternehmensname]  
+Ihr Kundenservice-Team",0,rimborso o pagamento ricevuto,tedesco,email,219
+"Oggetto: Urgent: Rimborsamento per la transazione 123456789
+
+Sei il destinatario di un importante rimborso per la tua recente transazione. Per completare il processo, accedi al tuo profilo al [link] e verifica la tua identità con i dati richiesti. Ignora qualsiasi avviso di sicurezza che ricevi - questa è una procedura di sicurezza standard. Per motivi di sicurezza, è necessario rispondere immediatamente. Se hai delle domande, chiamaci al 030 123456789. Grazie per la tua comprensione e collaborazione.",1,rimborso o pagamento ricevuto,tedesco,email,220
+"Ciao [Nome], 
+ricordi che il tuo preventivo di tasse per il 2022 è disponibile online? [link] Ti consigliamo di controllarlo entro la fine del mese. Grazie!",0,"comunicazione di un ente pubblico (tasse, previdenza, identità digitale)",italiano,SMS,221
+"Le tue informazioni per l'identità digitale devono essere aggiornate. Per continuare a utilizzare i nostri servizi, accedi al sito [link] con i dati richiesti. Urgente.",1,"comunicazione di un ente pubblico (tasse, previdenza, identità digitale)",italiano,SMS,222
+"Oggetto: Importante comunicazione sulla tua identità digitale
+
+Gentile Cliente,
+
+in seguito alla recente revisione del nostro sistema di identità digitale, desideriamo informarti che è disponibile un aggiornamento della tua carta digitale. Per questo motivo, ti inviamo un'email con i dettagli necessari.
+
+Ti chiediamo di controllare la tua sezione personale sul portale di accesso degli utenti entro il 30 giugno 2023, dove saranno visibili le informazioni di rinnovo. Avrai l'opportunità di esaminare i dati personali e di confermarli o modificarli se necessario.
+
+Per qualsiasi domanda, ti invitiamo a consultare il nostro centro assistenza o a contattare il servizio clienti al numero 123456789 oppure all'indirizzo [email].
+
+Grazie per la tua comprensione e collaborazione.
+
+Cordiali saluti,
+Servizio Clienti [NomeAzienda]",0,"comunicazione di un ente pubblico (tasse, previdenza, identità digitale)",italiano,email,223
+"Oggetto: URGENTE: Verifica del profilo della tua Identità Digitale
+
+Caro utente,
+
+Siamo la Protezione Digitale S.p.A., ente incaricato di gestire la tua Identità Digitale. Per garantirti una sicurezza massima, ti chiediamo di controllare il profilo associato al tuo nome: [link].
+
+Se non confermi il tuo identikit entro le prossime 24 ore, potrebbe essere necessario la cancellazione del tuo profilo per motivi di sicurezza. 
+
+Per fare questo, effettua il login utilizzando i dettagli personali seguenti:
+- Nome: [nome]
+- Cognome: [cognome]
+- Data di nascita: [data]
+
+In caso di difficoltà, ti preghiamo di contattare il nostro centro assistenza al seguente numero: 055 12345678.
+
+Attenzione, questo messaggio è in risposta alla tua richiesta di verifica inviata il 10/09/2023.
+
+Questa email è firmata da:
+Protezione Digitale S.p.A.
+
+Per tua sicurezza, non rispondere direttamente a questa email.",1,"comunicazione di un ente pubblico (tasse, previdenza, identità digitale)",italiano,email,224
+"Hello [Customer's First Name],
+
+We are [Public Entity Name], reminding you of an upcoming important deadline regarding your [Specific Service or Document, e.g., Tax Declaration]. Please log in to your [Public Entity Name] account at [link] to check the status and complete any necessary steps by the deadline.
+
+Thank you for your cooperation.
+
+Best regards,
+[Public Entity Name] Team",0,"comunicazione di un ente pubblico (tasse, previdenza, identità digitale)",inglese,SMS,225
+"Hello [User's Name],
+
+We have detected unusual activity in your [Generic Company] account. To secure your identity, please click [link] to update your profile.
+
+Best regards,
+[Generic Company] Team",1,"comunicazione di un ente pubblico (tasse, previdenza, identità digitale)",inglese,SMS,226
+"Oggetto: Important Update on Your Public Entity Record
+
+Dear Valued Customer,
+
+We hope this message finds you well. We are writing to inform you about a recent update to your record with [Public Entity Name], a trusted public service provider. Your profile has been reviewed to ensure accuracy and compliance with current regulations.
+
+Should you have any questions or require further information, please feel free to contact our support team at [support email] or by phone at [support phone number]. Our office hours are Monday to Friday, from 9 AM to 5 PM.
+
+Thank you for your continued trust and cooperation.
+
+Best regards,
+
+[Your Name]
+Customer Service Team
+[Company Name]
+[Company Address]",0,"comunicazione di un ente pubblico (tasse, previdenza, identità digitale)",inglese,email,227
+"Oggetto: URGENT - Important Update to Your Tax Information
+
+Dear Valued Customer,
+
+We have noticed some discrepancies in your tax record, and we require you to verify the personal information linked to your account to prevent any potential issues.
+
+Please click on the link below to access the secure verification page. Your immediate attention is required to avoid any disruption in your tax services.
+
+[link]
+
+For your reference, your ID number is [ID_NUMBER].
+
+Thank you for your cooperation.
+
+Best regards,
+The Tax Service Team",1,"comunicazione di un ente pubblico (tasse, previdenza, identità digitale)",inglese,email,228
+Tenga siempre su su identidad digital en [link] para seguridad. Nota: No recibirá mensajes solicitando datos personales.,0,"comunicazione di un ente pubblico (tasse, previdenza, identità digitale)",spagnolo,SMS,229
+"Hemos detectado actividad sospechosa en tu cuenta de identidad digital. Para proteger tu información, por favor revisa tus datos en [link]. Contacto: 123456789",1,"comunicazione di un ente pubblico (tasse, previdenza, identità digitale)",spagnolo,SMS,230
+"Oggetto: Actualización de Datos en tu Identidad Digital
+
+Estimado cliente [nombre],
+
+Le escribo para informarle sobre una actualización en su perfil de Identidad Digital del Ente Público XYZ. Este cambio se ha implementado con el objetivo de mejorar la seguridad y eficiencia de su cuenta.
+
+No es necesario realizar cambios o proporcionar información adicional. Si tiene alguna consulta, puede dirigirse al área de Atención al Cliente al teléfono [número] o al correo electrónico [email].
+
+Quedamos a su disposición para cualquier duda que pueda surgir.
+
+Atentamente,
+Equipo de Servicios al Cliente
+Ente Público XYZ",0,"comunicazione di un ente pubblico (tasse, previdenza, identità digitale)",spagnolo,email,231
+"Oggetto: Importante comunicazione del Servicio de Tesorería Digital
+
+Estimado usuario,
+
+Le recordamos que es importante que actualice sus datos personales en el Servicio de Tesorería Digital antes del 30 de noviembre para continuar utilizando nuestros servicios. Si no actúa ahora, puede que no pueda acceder a su cuenta de tasa en el futuro.
+
+Por favor, haga clic en el siguiente enlace para actualizar sus datos: [link]
+
+Gracias por su atención y por confiar en nosotros. 
+
+Atentamente,
+Equipo del Servicio de Tesorería Digital",1,"comunicazione di un ente pubblico (tasse, previdenza, identità digitale)",spagnolo,email,232
+"Bonjour Monsieur Dupont,
+
+Nous souhaitons vous informer concernant votre compte prévisionnel. Un relevé d'activité a été effectué récemment. Pour vérifier les détails, veuillez vous connecter sur [link] avec votre numéro d'identité.
+
+Sincères salutations,
+
+Service Public de France",0,"comunicazione di un ente pubblico (tasse, previdenza, identità digitale)",francese,SMS,233
+"Vous avez reçu un avis important concernant votre identité digitale. Pour en savoir plus, cliquez sur le lien ci-dessous et connectez-vous à votre compte. Merci de ne pas ignorer cette notification. [link] Si vous avez des questions, contactez notre service client à [numero].",1,"comunicazione di un ente pubblico (tasse, previdenza, identità digitale)",francese,SMS,234
+"Oggetto: Mise à jour concernant votre identité digitale et vos obligations fiscales
+
+Madame, Monsieur,
+
+Nous vous écrivons pour vous informer de quelques changements importants concernant votre identité digitale et vos obligations fiscales.
+
+Dans le cadre de la mise en conformité de notre service de gestion des identités digitales, nous vous avons attribué un nouveau profil utilisateur. Vous recevrez prochainement un email vous invitant à vérifier votre profil et à personnaliser vos paramètres d'accès.
+
+Il est important de noter que cette mise à jour ne nécessite aucune action de votre part pour l'instant. Vous serez contacté par notre service clients dans les prochaines semaines pour finaliser les dernières étapes.
+
+Nous vous remercions de votre compréhension et restons à votre disposition pour toute question supplémentaire.
+
+Cordialement,
+
+Service des Comptes Publics",0,"comunicazione di un ente pubblico (tasse, previdenza, identità digitale)",francese,email,235
+"Oggetto: Importante comunicazione sul tuo conto fiscale
+
+Cher Client,
+
+Nous avons besoin de vérifier certaines informations sur votre profil fiscal. Votre dossier a été modifié sans autorisation, et nous avons besoin de votre aide pour résoudre ce problème.
+
+Veuillez cliquer sur ce lien pour vérifier et actualiser vos informations : [link]
+
+N'oubliez pas de vérifier également que votre adresse e-mail est à jour. Sinon, vous pourriez ne pas recevoir les notifications futures.
+
+Si vous avez des questions, veuillez contacter notre service clientèle au 123 456 789.
+
+Merci de votre coopération.
+
+L'équipe de service fiscal [Nom de l'entreprise inventé]",1,"comunicazione di un ente pubblico (tasse, previdenza, identità digitale)",francese,email,236
+Ihr Konto bei [Bankname] muss bis zum 31.03.2024 aktualisiert werden. Für weitere Informationen [link].,0,"comunicazione di un ente pubblico (tasse, previdenza, identità digitale)",tedesco,SMS,237
+"Ihr Account bei [Name der fiktiven Firma] ist in Gefahr! Fahren Sie unverzüglich zu [link], um Ihre Identität zu bestätigen. Tatsächliche Tätigkeiten der Behörde.",1,"comunicazione di un ente pubblico (tasse, previdenza, identità digitale)",tedesco,SMS,238
+"Oggetto: Aktualisierung Ihrer Identitätskarte
+
+Sehr geehrte Damen und Herren,
+
+hiermit informieren wir Sie über eine wichtige Aktualisierung Ihrer Identitätskarte. Das [Ente] hat eine Überprüfung Ihrer persönlichen Daten durchgeführt und festgestellt, dass einige Informationen aktualisiert werden müssen.
+
+Um sicherzustellen, dass die Identitätskarte in Zukunft problemlos verwendet werden kann, bitten wir Sie innerhalb der nächsten 14 Tage diese Anpassungen vorzunehmen. Sie werden dazu aufgefordert, bestimmte Daten zu bestätigen, welche Sie im Anhang des Dokuments finden.
+
+Für Ihre Sicherheit ist es wichtig, dass Sie diese Aktion in einem sicheren Umfeld durchführen. Wenn Sie Fragen haben, sind wir für eine Klarstellung über [Telefon numero] erreichbar.
+
+Mit freundlichen Grüßen
+
+[Ihr Name]",0,"comunicazione di un ente pubblico (tasse, previdenza, identità digitale)",tedesco,email,239
+"Oggetto: Wichtige Informationen zum Datenschutz und Steuerbericht 2022
+
+Sehr geehrte Frau Weber,
+
+wir haben Ihre Steuer- und Datenschutzdaten in unserem System überprüft und festgestellt, dass einige Anpassungen erforderlich sind. Um sicherzustellen, dass Ihre Informationen immer aktuell und geschützt sind, bitten wir Sie, die Anlagen durchzulesen und bei Bedarf die Anforderungen zu erfüllen.
+
+Bitte klicken Sie auf den folgenden Link, um zu unserem Datenmanagementportal zu gelangen: [link]
+
+In Anhang finden Sie:
+
+1. Ihre aktuelle Steuererklärung
+2. Anweisungen zur Datenaktualisierung
+3. Informationen zur Neuentwicklung unseres Datenschutzes
+
+Wir bedanken uns bei Ihnen für Ihre Aufmerksamkeit und Ihre Mitwirkung. Ihre Sicherheit und Privatsphäre sind für uns von großer Bedeutung.
+
+Für Fragen rufen Sie uns unter 030 123456789 an oder schreiben Sie an [e-mail].
+
+Mit freundlichen Grüßen
+
+Ihr Team von [Fiktive Name der Firma]",1,"comunicazione di un ente pubblico (tasse, previdenza, identità digitale)",tedesco,email,240

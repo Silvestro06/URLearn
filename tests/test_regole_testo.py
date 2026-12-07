@@ -36,3 +36,12 @@ def test_posizioni_per_evidenziare():
 def test_estrazione_dei_link():
     testo = "Vai su https://www.poste.it/accesso. Oppure www.sito-strano.xyz/login, grazie!"
     assert estrai_link(testo) == ["https://www.poste.it/accesso", "www.sito-strano.xyz/login"]
+
+
+def test_la_descrizione_cita_le_parole_trovate():
+    # Prima la descrizione parlava di "password e carta" anche quando il messaggio non le nominava
+    segnali = segnali_testo("Your PayPal account has been limited. Confirm your identity within 24 hours.")
+    richiesta = [s for s in segnali if s["id"] == "richiesta_dati"][0]
+    assert "«confirm your identity»" in richiesta["descrizione"]
+    assert "password" not in richiesta["descrizione"].lower()
+    assert "carta" not in richiesta["descrizione"].lower()

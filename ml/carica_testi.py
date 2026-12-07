@@ -15,6 +15,7 @@ FILE_EMAIL = {
     "Nigerian_5.csv": "email truffa 'nigeriana' + email legittime",
 }
 FILE_SMS = "SMSSpamCollection"  # UCI SMS Spam Collection (id 228)
+FILE_SINTETICI = "testi_sintetici.csv"  # generati con Qwen da ml/genera_testi_sintetici.py
 
 
 def colonne_disponibili(nome_file: str) -> list[str]:
@@ -41,8 +42,18 @@ def carica_sms() -> pd.DataFrame:
     })
 
 
+def carica_sintetici() -> pd.DataFrame:
+    dati = pd.read_csv(CARTELLA / FILE_SINTETICI)
+    return pd.DataFrame({"testo": dati["testo"].astype(str), "phishing": dati["phishing"].astype(int),
+                         "fonte": "notifiche sintetiche (Qwen, 5 lingue)"})
+
+
 def carica_tutti() -> pd.DataFrame:
     parti = [carica_email(nome, fonte) for nome, fonte in FILE_EMAIL.items()] + [carica_sms()]
+    if (CARTELLA / FILE_SINTETICI).exists():
+        parti.append(carica_sintetici())
+    else:
+        print(f"ATTENZIONE: {FILE_SINTETICI} non trovato: il modello non conoscerà le notifiche legittime")
     dati = pd.concat(parti, ignore_index=True)
     dati = dati[dati["testo"].str.len() >= 10]                  # testi vuoti o quasi
     dati = dati.drop_duplicates(subset="testo").reset_index(drop=True)

@@ -1,7 +1,8 @@
 """Segnali di allarme nel TESTO di un'email o di un SMS (in italiano e in inglese).
 
 Ogni categoria corrisponde a una tecnica di manipolazione usata dai truffatori
-(urgenza, paura, avidità, richiesta di dati...). Le posizioni delle parole trovate
+(urgenza, paura, avidità, richiesta di dati...). La descrizione mostrata all'utente cita
+sempre le parole esatte trovate nel messaggio (fedeltà della spiegazione, RF-09). Le posizioni delle parole trovate
 serviranno alla Tappa 6 per EVIDENZIARLE nel testo (RF-08).
 """
 import re
@@ -17,7 +18,7 @@ CATEGORIE = {
     ),
     "minaccia": (
         12,
-        "Il messaggio minaccia conseguenze (blocco, sospensione, multe) per spaventarti",
+        "Il messaggio parla di blocchi, sospensioni o problemi di sicurezza, per spaventarti",
         [r"bloccat[oa]", r"sospes[oa]", r"disattivat[oa]", r"verrà (chiuso|chiusa|cancellat[oa])", r"limitat[oa]",
          r"accesso non autorizzato", r"attività sospett[ae]", r"sanzion[ei]",
          r"suspended", r"locked", r"deactivated", r"unauthori[sz]ed (access|activity)", r"unusual activity",
@@ -25,7 +26,7 @@ CATEGORIE = {
     ),
     "richiesta_dati": (
         15,
-        "Il messaggio chiede password, codici o dati della carta: un'azienda seria non lo fa mai",
+        "Il messaggio chiede di verificare, confermare o fornire dati personali o di accesso",
         [r"password", r"\bpin\b", r"codice (otp|di sicurezza|segreto)", r"credenziali", r"dati (della|della tua) carta",
          r"numero (della )?carta", r"\bcvv\b", r"verifica(re)? (il tuo|i tuoi|l'?) ?(account|conto|dati|identità)",
          r"aggiorna(re)? (i tuoi )?dati", r"conferma(re)? (i tuoi )?dati",
@@ -34,14 +35,14 @@ CATEGORIE = {
     ),
     "esca_denaro": (
         10,
-        "Il messaggio promette soldi, premi o rimborsi per attirarti",
+        "Il messaggio parla di soldi, premi o rimborsi per attirarti",
         [r"rimbors[oi]", r"hai vinto", r"vincitore", r"\bpremio\b", r"buono (regalo|sconto)", r"in omaggio", r"gratis",
          r"pacco in giacenza", r"spese di spedizione",
          r"refund", r"you (have )?won", r"\bwinner\b", r"\bprize\b", r"gift card", r"\bfree\b", r"claim (your|now)", r"lottery"],
     ),
     "invito_al_click": (
         8,
-        "Il messaggio insiste perché tu clicchi su un link o apra un allegato",
+        "Il messaggio ti invita a cliccare un link o ad aprire un allegato",
         [r"clicca (qui|sul link|il link)", r"accedi (qui|al link|tramite il link)", r"apri (il link|l'allegato)",
          r"segui il link", r"tocca il link",
          r"click (here|the link|below)", r"log ?in (here|now)", r"open the attachment", r"follow the link"],
@@ -73,11 +74,13 @@ def segnali_testo(testo: str) -> list[dict]:
     for codice, (punti, descrizione, _) in CATEGORIE.items():
         trovate = list(_COMPILATE[codice].finditer(testo))
         if trovate:
+            parole = sorted({m.group(0).lower() for m in trovate})
             segnali.append({
                 "id": codice,
                 "punti": punti,
-                "descrizione": descrizione,
-                "parole": sorted({m.group(0).lower() for m in trovate}),
+                # La descrizione cita SEMPRE le parole trovate: così non può dire cose non vere (RF-09)
+                "descrizione": f"{descrizione}: " + ", ".join(f"«{p}»" for p in parole),
+                "parole": parole,
                 "posizioni": [[m.start(), m.end()] for m in trovate],
             })
     return segnali

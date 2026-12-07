@@ -43,7 +43,10 @@ NOME_MODELLO_EMBEDDING = "sentence-transformers/paraphrase-multilingual-MiniLM-L
 
 CARTELLA_MODELLI = Path("ml/models")
 FILE_CACHE = Path("ml/datasets/cache_embedding_testi.joblib")
-FILE_TEST_ITALIANO = Path("ml/dati_test/testi_italiani.csv")
+# Test in italiano: v1 scritto a mano (già usato per decidere le correzioni della versione 2),
+# v2 raccolto da messaggi REALI (se presente: è il test davvero indipendente della versione 2).
+FILE_TEST_ITALIANI = [Path("ml/dati_test/testi_italiani.csv"), Path("ml/dati_test/testi_italiani_v2.csv")]
+SOMIGLIANZA_SOSPETTA = 0.90  # se un testo di addestramento è così simile a uno di test, lo segnaliamo
 
 
 def titolo(testo):
@@ -89,6 +92,58 @@ def pesi_bilanciati(parte: pd.DataFrame) -> np.ndarray:
     conteggi = gruppi.map(gruppi.value_counts())
     pesi = 1.0 / conteggi.to_numpy()
     return pesi * len(pesi) / pesi.sum()
+
+
+# ------------------------------------------------------------------ Prova sui testi italiani
+def prova_italiano(numero, file_test, codificatore, classificatore, confronto,
+                   soglia_sospetto, soglia_pericoloso, soglia_confronto, dati, tutti_vettori):
+    titolo(f"{numero}. PROVA IN ITALIANO: {file_test.name} (messaggi mai visti)")
+    # sep=None: riconosce da solo virgola o punto e virgola (Excel in italiano usa il ";")
+    italiano = pd.read_csv(file_test, sep=None, engine="python", encoding="utf-8-sig")
+    italiano.columns = [c.strip().lower() for c in italiano.columns]
+    italiano = italiano.dropna(subset=["testo", "phishing"])
+    if italiano.empty:
+        print("  File vuoto: nessuna prova.")
+        return {}
+    italiano["phishing"] = italiano["phishing"].astype(int)
+    italiano["pulito"] = italiano["testo"].astype(str).map(pulisci_testo)
+    y_ita = italiano["phishing"].to_numpy()
+    vettori_ita = codificatore.encode(italiano["pulito"].tolist(), normalize_embeddings=True, convert_to_numpy=True)
+
+    # Controllo anti-contaminazione: nessun testo di addestramento deve essere quasi identico a uno di test
+    somiglianze = vettori_ita @ tutti_vettori.T
+    massime = somiglianze.max(axis=1)
+    sospetti = np.where(massime >= SOMIGLIANZA_SOSPETTA)[0]
+    print(f"  Controllo contaminazione: {len(sospetti)} messaggi di test con un 'quasi gemello' nei dati "
+          f"di addestramento (somiglianza >= {SOMIGLIANZA_SOSPETTA})")
+    for i in sospetti:
+        gemello = dati["pulito"].iloc[int(somiglianze[i].argmax())]
+        print(f"    {massime[i]:.2f}  TEST: {italiano['testo'].iloc[i][:45]!r}  ~  ADDESTR.: {gemello[:45]!r}")
+
+    prob_ita = classificatore.predict_proba(vettori_ita)[:, 1]
+    prob_ita_tfidf = confronto.predict_proba(italiano["pulito"])[:, 1]
+    punteggi_modello = [probabilita_a_punteggio(p, soglia_sospetto, soglia_pericoloso) for p in prob_ita]
+    punteggi_completi = [punteggio_con_regole(pm, segnali_testo(t)) for pm, t in zip(punteggi_modello, italiano["testo"])]
+    segnalato_modello = np.array([p >= SOGLIA_SOSPETTO for p in punteggi_modello]).astype(float)
+    segnalato_completo = np.array([p >= SOGLIA_SOSPETTO for p in punteggi_completi]).astype(float)
+
+    risultati = {
+        "tfidf": misure(y_ita, prob_ita_tfidf, soglia_confronto),
+        "embedding": misure(y_ita, segnalato_modello, 0.5),
+        "embedding_piu_regole": misure(y_ita, segnalato_completo, 0.5),
+        "contaminazione_sospetta": int(len(sospetti)),
+    }
+    print()
+    print(riga("TF-IDF (confronto)", risultati["tfidf"]))
+    print(riga("Embedding (solo modello)", risultati["embedding"]))
+    print(riga("Embedding + regole sul testo", risultati["embedding_piu_regole"]))
+
+    print("\n  Dettaglio (P = phishing, L = legittimo; punteggio modello -> con regole):")
+    for etichetta, pm, pc, testo in zip(y_ita, punteggi_modello, punteggi_completi, italiano["testo"]):
+        errore = "  <-- ERRORE" if (pc >= SOGLIA_SOSPETTO) != bool(etichetta) else ""
+        print(f"  {'P' if etichetta else 'L'}  {round(pm):3d} -> {pc:3d} {verdetto_da_punteggio(pc):10s} "
+              f"{str(testo)[:60].replace(chr(10), ' ')}{errore}")
+    return risultati
 
 
 # ------------------------------------------------------------------ Programma principale
@@ -151,33 +206,14 @@ def main():
         risultati_fonti[fonte] = m
         print(riga(fonte[:34], m))
 
-    titolo("6. LA PROVA DECISIVA: 42 messaggi in ITALIANO, scritti a mano e mai visti")
-    italiano = pd.read_csv(FILE_TEST_ITALIANO)
-    italiano["pulito"] = italiano["testo"].map(pulisci_testo)
-    y_ita = italiano["phishing"].to_numpy()
-    vettori_ita = codificatore.encode(italiano["pulito"].tolist(), normalize_embeddings=True, convert_to_numpy=True)
-    prob_ita = classificatore.predict_proba(vettori_ita)[:, 1]
-    prob_ita_tfidf = confronto.predict_proba(italiano["pulito"])[:, 1]
+    risultati_italiano = {}
+    for numero, file_test in enumerate([f for f in FILE_TEST_ITALIANI if f.exists()], start=6):
+        risultati_italiano[file_test.name] = prova_italiano(
+            numero, file_test, codificatore, classificatore, confronto,
+            soglia_sospetto, soglia_pericoloso, soglia_confronto, dati, tutti_vettori,
+        )
 
-    punteggi_modello = [probabilita_a_punteggio(p, soglia_sospetto, soglia_pericoloso) for p in prob_ita]
-    punteggi_completi = [punteggio_con_regole(pm, segnali_testo(t)) for pm, t in zip(punteggi_modello, italiano["testo"])]
-    segnalato_modello = np.array([p >= SOGLIA_SOSPETTO for p in punteggi_modello]).astype(float)
-    segnalato_completo = np.array([p >= SOGLIA_SOSPETTO for p in punteggi_completi]).astype(float)
-
-    m_ita_tfidf = misure(y_ita, prob_ita_tfidf, soglia_confronto)
-    m_ita_modello = misure(y_ita, segnalato_modello, 0.5)
-    m_ita_completo = misure(y_ita, segnalato_completo, 0.5)
-    print(riga("TF-IDF (confronto)", m_ita_tfidf))
-    print(riga("Embedding (solo modello)", m_ita_modello))
-    print(riga("Embedding + regole sul testo", m_ita_completo))
-
-    print("\n  Dettaglio (E = etichetta vera: P phishing / L legittimo; punteggio modello -> con regole):")
-    for etichetta, pm, pc, testo in zip(y_ita, punteggi_modello, punteggi_completi, italiano["testo"]):
-        errore = "  <-- ERRORE" if (pc >= SOGLIA_SOSPETTO) != bool(etichetta) else ""
-        print(f"  {'P' if etichetta else 'L'}  {round(pm):3d} -> {pc:3d} {verdetto_da_punteggio(pc):10s} "
-              f"{testo[:60].replace(chr(10), ' ')}{errore}")
-
-    titolo("7. SALVATAGGIO")
+    titolo("SALVATAGGIO")
     CARTELLA_MODELLI.mkdir(parents=True, exist_ok=True)
     joblib.dump({"classificatore": classificatore, "nome_modello_embedding": NOME_MODELLO_EMBEDDING,
                  "soglia_sospetto": soglia_sospetto, "soglia_pericoloso": soglia_pericoloso},
@@ -187,7 +223,8 @@ def main():
         "dataset": {
             "email": "Zenodo 8339691 (Champa et al., 2024), file Nazario_5.csv e Nigerian_5.csv, CC BY 4.0",
             "sms": "UCI SMS Spam Collection (id 228)",
-            "test_italiano": str(FILE_TEST_ITALIANO),
+            "sintetici": "ml/datasets/testi_sintetici.csv, generati con qwen2.5:7b (ml/genera_testi_sintetici.py)",
+            "test_italiano": [str(f) for f in FILE_TEST_ITALIANI if f.exists()],
         },
         "testi_per_fonte": {
             f"{fonte} | {'phishing/spam' if classe else 'legittimi'}": int(quanti)
@@ -198,8 +235,7 @@ def main():
         "classificatore": "LogisticRegression(C=1.0), pesi bilanciati per fonte e classe",
         "soglie": {"sospetto": soglia_sospetto, "pericoloso": soglia_pericoloso},
         "risultati_test_inglese": {"embedding": m_test, "per_fonte": risultati_fonti, "tfidf": m_confronto},
-        "risultati_test_italiano": {"tfidf": m_ita_tfidf, "embedding": m_ita_modello,
-                                    "embedding_piu_regole": m_ita_completo},
+        "risultati_test_italiano": risultati_italiano,
         "versioni": {"python": platform.python_version(), "scikit-learn": sklearn.__version__,
                      "pandas": pd.__version__, "numpy": np.__version__},
     }
