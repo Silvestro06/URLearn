@@ -23,9 +23,24 @@ function mostraRisultato(dati) {
   listaSegnali.replaceChildren();
   for (const segnale of dati.segnali ?? []) {
     const voce = document.createElement("li");
-    voce.textContent = segnale.descrizione;
+    let testoVoce = segnale.descrizione;
+    if (segnale.parole && segnale.parole.length > 0) {
+      testoVoce += ` (parole: ${segnale.parole.join(", ")})`;
+    }
+    if (segnale.origine && segnale.origine.startsWith("link nel testo")) {
+      testoVoce += ` [${segnale.origine}]`;
+    }
+    voce.textContent = testoVoce;
     listaSegnali.append(voce);
   }
+
+  // Punteggi parziali, quando l'analisi ha riguardato sia link sia testo
+  const parziali = document.getElementById("risultato-parziali");
+  const pezzi = [];
+  if (dati.punteggio_url !== null && dati.punteggio_url !== undefined) pezzi.push(`link: ${dati.punteggio_url}/100`);
+  if (dati.punteggio_testo !== null && dati.punteggio_testo !== undefined) pezzi.push(`testo: ${dati.punteggio_testo}/100`);
+  parziali.textContent = pezzi.length > 1 ? `Dettaglio: ${pezzi.join(" · ")}` : "";
+  parziali.hidden = pezzi.length < 2;
   document.getElementById("titolo-segnali").hidden = listaSegnali.children.length === 0;
   boxErrore.hidden = true;
   boxRisultato.hidden = false;

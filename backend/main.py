@@ -8,7 +8,9 @@ from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 
 from backend import database as db
-from backend.ml.analizzatore_url import ModelloNonDisponibile, analizza_url, carica_modello
+from backend.ml import analisi_combinata
+from backend.ml.analizzatore_testo import carica_modello_testo
+from backend.ml.analizzatore_url import ModelloNonDisponibile, carica_modello
 from backend.schemas import RichiestaAnalisi, RisultatoAnalisi, VoceCronologia
 
 CARTELLA_FRONTEND = Path(__file__).parent.parent / "frontend"
@@ -21,17 +23,18 @@ COOKIE_SICURO = os.getenv("URLEARN_COOKIE_SECURE", "false").lower() == "true"
 @asynccontextmanager
 async def ciclo_di_vita(app: FastAPI):
     db.inizializza()  # all'avvio: crea il database se non esiste
-    try:
-        carica_modello()  # carichiamo subito il modello, così la prima analisi è veloce
-    except ModelloNonDisponibile as errore:
-        print(f"ATTENZIONE: {errore}")
+    for carica in (carica_modello, carica_modello_testo):
+        try:
+            carica()  # carichiamo subito i modelli, così la prima analisi è veloce come le altre
+        except ModelloNonDisponibile as errore:
+            print(f"ATTENZIONE: {errore}")
     yield             # qui il server resta acceso e risponde alle richieste
 
 
 app = FastAPI(
     title="URLearn API",
     description="API per l'analisi di URL e testi sospetti di phishing",
-    version="0.3.0",
+    version="0.5.0",
     lifespan=ciclo_di_vita,
 )
 
@@ -71,38 +74,26 @@ def health():
 
 @app.post("/api/analyses", response_model=RisultatoAnalisi)
 def analizza(richiesta: RichiestaAnalisi, id_sessione: str = Depends(sessione_corrente)):
-    """Analizza un URL e/o un testo e salva il risultato."""
-    segnali, avviso = [], None
-
-    if richiesta.url:
-        try:
-            esito = analizza_url(richiesta.url)
-        except ModelloNonDisponibile:
-            return JSONResponse(
-                status_code=503,
-                content={"errore": "Il servizio di analisi non è ancora pronto. Riprova più tardi."},
-            )
-        verdetto, punteggio, segnali = esito["verdetto"], esito["punteggio"], esito["segnali"]
-        if richiesta.testo:
-            avviso = "Per ora è stato analizzato solo l'indirizzo: l'analisi del testo arriverà presto."
-    else:
-        # Alla Tappa 5 qui arriverà il modello per i testi
-        verdetto, punteggio = "Sospetto", 50
-        avviso = "Risposta di prova: l'analisi del testo non è ancora disponibile."
+    """Analizza un URL e/o un testo (anche insieme, RF-05) e salva il risultato."""
+    try:
+        esito = analisi_combinata.analizza(richiesta.url, richiesta.testo)
+    except ModelloNonDisponibile:
+        return JSONResponse(
+            status_code=503,
+            content={"errore": "Il servizio di analisi non è ancora pronto. Riprova più tardi."},
+        )
 
     salvata = db.salva_analisi(
-        id_sessione, richiesta.url, richiesta.testo, verdetto, punteggio, fattori=segnali
+        id_sessione, richiesta.url, richiesta.testo, esito["verdetto"], esito["punteggio"],
+        fattori=esito["segnali"],
     )
 
     return RisultatoAnalisi(
         id=salvata["id"],
         creata_il=salvata["creata_il"],
-        verdetto=verdetto,
-        punteggio=punteggio,
         url=richiesta.url,
         testo=richiesta.testo,
-        segnali=segnali,
-        avviso=avviso,
+        **esito,
     )
 
 

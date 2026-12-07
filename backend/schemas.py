@@ -54,6 +54,9 @@ class Segnale(BaseModel):
     id: str
     punti: int
     descrizione: str
+    origine: str | None = None            # "indirizzo inserito", "testo", "link nel testo: ..."
+    parole: list[str] = []                # parole trovate nel testo (per i segnali del testo)
+    posizioni: list[list[int]] = []       # dove si trovano nel testo: [inizio, fine]
 
 
 class RisultatoAnalisi(BaseModel):
@@ -63,6 +66,8 @@ class RisultatoAnalisi(BaseModel):
     punteggio: int         # da 0 a 100
     url: str | None
     testo: str | None
+    punteggio_url: int | None = None      # punteggio dei link (il più alto), se ce ne sono
+    punteggio_testo: int | None = None    # punteggio del testo, se c'è
     segnali: list[Segnale] = []
     avviso: str | None = None
 

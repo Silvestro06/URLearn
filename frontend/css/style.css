@@ -116,3 +116,6 @@ input:focus-visible, textarea:focus-visible, button:focus-visible {
   flex-basis: 100%;
   overflow-wrap: anywhere; /* i link lunghi vanno a capo invece di uscire dallo schermo */
 }
+
+/* ---------- Punteggi parziali (Tappa 5) ---------- */
+.parziali { font-size: 0.95rem; margin-top: -0.5rem; }
