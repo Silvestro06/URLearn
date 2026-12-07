@@ -5,8 +5,13 @@ Il dataset di addestramento non permette di imparare in modo affidabile questi s
 Versione 1 (4 dicembre 2026): punti fissati PRIMA del primo test indipendente.
 Versione 2 (7 dicembre 2026): dopo il primo test, aggiunte le regole marchio_storpiato,
 hosting_gratuito e molti_sottodomini; marchio_imitato portato da 25 a 35 punti; la regola
-punycode scatta solo se il nome mescola alfabeti diversi. Va verificata su dati NUOVI.
+punycode scatta solo se il nome mescola alfabeti diversi.
+Versione 3 (7 dicembre 2026): corretti due errori (estensione .cloud scambiata per "icloud";
+marchi trovati dentro altre parole, es. "posted" -> "poste"); estensioni di marchio (.google);
+nuove regole email_nel_link e cartella_wordpress; altri servizi di hosting e accorciatori.
+Ogni versione va verificata su dati NUOVI.
 """
+import re
 from urllib.parse import urlparse
 
 from backend.ml.caratteristiche_url import PAROLE_SOSPETTE, estrai_caratteristiche
@@ -52,6 +57,10 @@ def segnali_resto_url(url: str) -> list[dict]:
          "L'indirizzo usa una porta di rete insolita"),
         ("senza_https", 1 - c["usa_https"], 10,
          "La connessione non è cifrata (manca HTTPS)"),
+        ("email_nel_link", int(bool(re.search(r"(e?mail=|[\w.+-]+@[\w-]+\.[a-z]{2,})", percorso_e_parametri))), 20,
+         "Il link contiene un indirizzo email: spesso serve a precompilare una finta pagina di accesso"),
+        ("cartella_wordpress", int(bool(re.search(r"/wp-(admin|content|includes)/", percorso_e_parametri))), 10,
+         "Il link punta dentro le cartelle tecniche di un sito WordPress, spesso violato per ospitare truffe"),
         ("percorso_complesso", int(c["lunghezza_percorso"] > 100 or c["num_parametri"] > 4), 5,
          "L'indirizzo è molto lungo o pieno di parametri"),
     ]

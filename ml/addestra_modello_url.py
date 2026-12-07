@@ -36,6 +36,11 @@ FPR_SOSPETTO = 0.05          # al massimo 5% di falsi allarmi per il verdetto "S
 FPR_PERICOLOSO = 0.01        # al massimo 1% di falsi allarmi per il verdetto "Pericoloso"
 
 FILE_DATASET = Path("ml/datasets/PhiUSIIL_Phishing_URL_Dataset.csv")
+
+# Siti legittimi aggiuntivi dalla classifica Tranco. Usiamo SOLO le posizioni da 100.001 a 300.000:
+# il test indipendente usa le prime 100.000, quindi i due insiemi non si sovrappongono mai.
+FILE_TRANCO = Path("ml/datasets/tranco_domini.csv")
+TRANCO_DA, TRANCO_A = 100_001, 300_000
 CARTELLA_MODELLI = Path("ml/models")
 
 
@@ -48,6 +53,19 @@ def carica_dati():
     dati = pd.read_csv(FILE_DATASET, usecols=["URL", "label"])
     righe_iniziali = len(dati)
     dati["phishing"] = 1 - dati["label"]          # nel dataset 1 = legittimo: invertiamo
+    dati["fonte"] = "PhiUSIIL"
+
+    righe_tranco = 0
+    if FILE_TRANCO.exists():
+        tranco = pd.read_csv(FILE_TRANCO, header=None, names=["posizione", "dominio"])
+        tranco = tranco[tranco["posizione"].between(TRANCO_DA, TRANCO_A)]
+        righe_tranco = len(tranco)
+        dati = pd.concat([dati, pd.DataFrame(
+            {"URL": tranco["dominio"].astype(str), "phishing": 0, "fonte": "Tranco 100k-300k"}
+        )], ignore_index=True)
+    else:
+        print(f"ATTENZIONE: {FILE_TRANCO} non trovato, uso solo PhiUSIIL")
+
     dati["host"] = dati["URL"].map(dominio_registrato_di)   # es. "mail.google.com" -> "google.com"
     dati = dati[dati["host"] != ""]
 
@@ -60,11 +78,14 @@ def carica_dati():
     dati = dati.drop_duplicates(subset="host").reset_index(drop=True)
     dati["gruppo"] = dati["host"]
 
-    print(f"Righe nel file:                    {righe_iniziali:,}")
+    print(f"Righe nel file PhiUSIIL:           {righe_iniziali:,}")
+    print(f"Siti legittimi aggiunti da Tranco: {righe_tranco:,}")
     print(f"Domini con etichette in conflitto: {len(ambigui):,} (rimossi)")
     print(f"Domini registrati unici usati:     {len(dati):,}")
     print(dati["phishing"].value_counts().rename({0: "  legittimi", 1: "  phishing"}).to_string())
-    return dati, {"righe_file": righe_iniziali, "siti_ambigui_rimossi": len(ambigui), "siti_unici": len(dati)}
+    print(dati.groupby(["fonte", "phishing"]).size().rename("domini").to_string())
+    return dati, {"righe_file": righe_iniziali, "siti_tranco_aggiunti": righe_tranco,
+                  "siti_ambigui_rimossi": len(ambigui), "siti_unici": len(dati)}
 
 
 def dividi(dati):
@@ -182,8 +203,8 @@ def main():
     )
     info = {
         "creato_il": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-        "dataset": "PhiUSIIL Phishing URL Dataset (UCI id 967)",
-        "versione": "2 - solo dominio registrato (7 dicembre 2026)",
+        "dataset": "PhiUSIIL Phishing URL Dataset (UCI id 967) + Tranco (posizioni 100.001-300.000)",
+        "versione": "3 - solo dominio registrato + legittimi Tranco 100k-300k (7 dicembre 2026)",
         "dati": info_dati,
         "divisione": "70/15/15 per gruppi di dominio registrato (GroupShuffleSplit)",
         "seed": SEED,

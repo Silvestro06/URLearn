@@ -23,6 +23,7 @@ TLD_SOSPETTI = {
 ACCORCIATORI = {
     "bit.ly", "tinyurl.com", "t.co", "goo.gl", "is.gd", "cutt.ly", "ow.ly",
     "rebrand.ly", "shorturl.at", "tiny.cc", "rb.gy", "s.id",
+    "goo.su", "t.ly", "v.gd", "clck.ru", "u.to", "cutt.us",
 }
 
 # Parole tipiche dei siti truffa (in inglese e in italiano)
@@ -46,7 +47,7 @@ MARCHI = {
     "amazon": {"amazon", "amazonaws"},
     "apple": {"apple"},
     "icloud": {"icloud", "apple"},
-    "microsoft": {"microsoft", "microsoftonline", "live", "office", "windows"},
+    "microsoft": {"microsoft", "microsoft365", "microsoftonline", "live", "office", "windows"},
     "outlook": {"outlook", "live", "microsoft", "office"},
     "office365": {"office", "microsoft"},
     "google": {"google", "googleapis", "gstatic", "googleusercontent", "youtube", "gmail"},
@@ -76,13 +77,20 @@ MARCHI = {
     "fedex": {"fedex"},
 }
 
+# Estensioni che appartengono a un'azienda (es. research.google): solo lei può usarle
+ESTENSIONI_DI_MARCHIO = {
+    "google", "youtube", "gmail", "android", "microsoft", "office", "xbox", "windows", "bing",
+    "azure", "amazon", "aws", "prime", "kindle", "apple", "netflix", "paypal",
+}
+
 ESTENSIONI_UFFICIALI = {
     "com", "it", "net", "org", "eu", "de", "fr", "es", "nl", "be", "ch", "at", "pt", "ie",
     "se", "pl", "ca", "co.uk", "com.br", "com.au", "co.jp", "gov.it", "io", "app", "tv", "me",
 }
 
 # Per scoprire i nomi "storpiati" (es. paypa1, robiox) usiamo solo i marchi lunghi almeno
-# 6 lettere: con quelli più corti ci sarebbero troppi falsi allarmi (poste -> posta, apple -> apply).
+# 6 lettere, e confrontiamo solo pezzi di nome lunghi almeno 6 lettere: con quelli più corti
+# ci sarebbero troppi falsi allarmi (poste -> posta, apple -> apply, icloud -> cloud).
 MARCHI_DA_CONFRONTARE = [m for m in MARCHI if len(m) >= 6]
 
 # Suffissi composti da due parti (es. "co.uk"): servono per trovare il dominio registrato
@@ -97,6 +105,8 @@ HOSTING_GRATUITI = {
     "github.io", "blogspot.com", "netlify.app", "vercel.app", "pages.dev", "glitch.me",
     "ngrok.io", "ngrok-free.app", "herokuapp.com", "godaddysites.com", "webflow.io",
     "square.site", "duckdns.org", "replit.app", "workers.dev", "r2.dev", "framer.app",
+    "gitbook.io", "trycloudflare.com", "contaboserver.net", "notion.site", "jimdosite.com",
+    "mystrikingly.com", "carrd.co", "ipfs.io", "dweb.link",
 }
 
 ESTENSIONI_PERICOLOSE = (".exe", ".apk", ".scr", ".zip", ".rar", ".msi", ".bat", ".js", ".jar")
@@ -178,8 +188,13 @@ def _sostituisci_sosia(testo: str) -> str:
 
 
 def marchio_storpiato(host: str) -> bool:
-    """True se una parte del nome è QUASI uguale a un marchio noto (ma non uguale)."""
-    pezzi = [p for etichetta in host.split(".") for p in etichetta.split("-") if len(p) >= 5]
+    """True se una parte del nome è QUASI uguale a un marchio noto (ma non uguale).
+
+    L'estensione (.com, .cloud, .co.uk...) NON viene confrontata: è scelta da un elenco fisso.
+    """
+    dominio = dominio_registrato(host)
+    senza_estensione = host[: len(host) - len(dominio)] + dominio.split(".")[0]
+    pezzi = [p for etichetta in senza_estensione.split(".") for p in etichetta.split("-") if len(p) >= 6]
     for pezzo in pezzi:
         for marchio in MARCHI_DA_CONFRONTARE:
             if pezzo == marchio:
@@ -188,6 +203,18 @@ def marchio_storpiato(host: str) -> bool:
                 abs(len(pezzo) - len(marchio)) <= 1 and _distanza(pezzo, marchio) == 1
             ):
                 return True
+    return False
+
+
+def _marchio_presente(marchio: str, parole: list[str]) -> bool:
+    """Il marchio compare come parola o come INIZIO di parola ('posteitaliane', 'paypal-verifica').
+
+    Per i marchi lunghi (6+ lettere) basta che compaia dentro una parola ('mypaypal').
+    Così 'posted' non viene scambiato per 'poste' e 'pineapple' per 'apple'.
+    """
+    for parola in parole:
+        if parola.startswith(marchio) or (len(marchio) >= 6 and marchio in parola):
+            return True
     return False
 
 
@@ -256,9 +283,14 @@ def estrai_caratteristiche(url: str) -> dict:
     nome_sito = dominio.split(".")[0] if dominio else ""  # "sito-falso.xyz" -> "sito-falso"
     estensione = dominio.split(".", 1)[1] if "." in dominio else ""  # "bbc.co.uk" -> "co.uk"
     marchio_fuori_posto = 0
+    parole_url = re.findall(r"[a-z0-9]+", url_minuscolo.split("://", 1)[-1])
     for marchio, nomi_ufficiali in MARCHI.items():
-        ufficiale = nome_sito in nomi_ufficiali and estensione in ESTENSIONI_UFFICIALI
-        if marchio in url_minuscolo and not ufficiale:
+        if not _marchio_presente(marchio, parole_url):
+            continue
+        ufficiale = tld in ESTENSIONI_DI_MARCHIO or (
+            nome_sito in nomi_ufficiali and estensione in ESTENSIONI_UFFICIALI
+        )
+        if not ufficiale:
             marchio_fuori_posto = 1
             break
 

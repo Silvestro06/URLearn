@@ -122,3 +122,22 @@ def test_punycode_misto_e_alfabeti_stranieri():
 def test_il_modello_vede_solo_il_dominio_registrato():
     from backend.ml.caratteristiche_url import caratteristiche_dominio
     assert caratteristiche_dominio("https://servizi.inps.it/a/b") == caratteristiche_dominio("https://www.inps.it")
+
+
+# ---------- Correzioni dopo il secondo test indipendente (7 dicembre) ----------
+
+def test_estensione_cloud_non_e_icloud_storpiato():
+    assert estrai_caratteristiche("https://adaptiva.cloud/")["marchio_storpiato"] == 0
+    assert estrai_caratteristiche("https://timeweb.cloud/")["marchio_storpiato"] == 0
+
+
+def test_marchio_non_trovato_dentro_altre_parole():
+    assert estrai_caratteristiche("https://badnessgimmickposted.com/")["marchio_fuori_posto"] == 0
+    assert estrai_caratteristiche("https://pineapple.com/")["marchio_fuori_posto"] == 0
+    assert estrai_caratteristiche("https://posteitaliane-verifica.com/")["marchio_fuori_posto"] == 1
+    assert estrai_caratteristiche("https://mypaypal-login.xyz/")["marchio_fuori_posto"] == 1
+
+
+def test_estensioni_di_proprieta_dei_marchi():
+    assert estrai_caratteristiche("https://research.google/")["marchio_fuori_posto"] == 0
+    assert estrai_caratteristiche("https://microsoft365.com/")["marchio_fuori_posto"] == 0

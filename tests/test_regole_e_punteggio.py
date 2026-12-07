@@ -48,3 +48,10 @@ def test_nuove_regole():
     assert "molti_sottodomini" in codici("https://login.secure.paypal.com.verifica.sito.xyz/")
     assert "molti_sottodomini" not in codici("https://www.didattica.unibo.it/")
     assert "punycode" not in codici("https://xn--80ahmohdapg.xn--80asehdb/")
+
+
+def test_regole_versione_3():
+    assert "email_nel_link" in codici("https://sito.com/index.php?email=mario@esempio.it")
+    assert "cartella_wordpress" in codici("https://sito.com/wp-content/plugins/x/login.html")
+    assert "hosting_gratuito" in codici("https://pagina123.gitbook.io/us")
+    assert "accorciatore" in codici("https://goo.su/abc")

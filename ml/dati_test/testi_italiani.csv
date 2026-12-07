@@ -1,0 +1,61 @@
+testo,phishing,tipo
+"Gentile cliente, il suo conto è stato sospeso per attività sospette. Verifica i tuoi dati entro 24 ore: http://pst-verifica-conto.info/a1",1,sms
+"Il tuo pacco è in giacenza presso il nostro deposito. Paga 1,99 EUR di spese di spedizione per la riconsegna: https://brt-consegne-it.com/pay",1,sms
+"INPS: hai diritto a un rimborso di 312,50 euro. Inserisci i dati della carta per riceverlo: https://inps-rimborsi.online/modulo",1,sms
+"Ciao mamma, ho rotto il telefono, questo è il mio nuovo numero. Mi puoi fare un bonifico urgente? Ti spiego dopo",1,sms
+Banca: accesso non autorizzato rilevato sul tuo conto. Se non sei stato tu blocca subito l'operazione qui: http://sicurezza-banca-it.xyz,1,sms
+Agenzia delle Entrate: risulta un rimborso IRPEF a tuo favore. Conferma i tuoi dati al link www.agenzia-rimborso-it.com,1,sms
+Il tuo abbonamento Netflix è stato sospeso. Aggiorna il metodo di pagamento entro oggi: https://netflix-pagamenti.help/it,1,sms
+Hai vinto un buono regalo da 500 euro! Riscattalo ora prima che scada: http://premi-italia.top/riscatta,1,sms
+Poste Italiane: la tua carta verrà disattivata. Per evitarlo inserisci il codice OTP ricevuto al seguente link: https://poste-sicurezza.cc/otp,1,sms
+Multa non pagata: per evitare sanzioni aggiuntive regolarizza subito il pagamento a questo indirizzo https://pagamento-multe.site,1,sms
+Il tuo SPID scade oggi. Rinnovalo immediatamente per non perdere l'accesso ai servizi: http://spid-rinnovo.info,1,sms
+Amazon: abbiamo rilevato un ordine sospetto di 899 euro. Se non lo riconosci annullalo qui: https://amazon-annulla-ordine.net,1,sms
+"Oggetto: Avviso di sicurezza
+Gentile utente, abbiamo rilevato attività sospette sul suo account. Per motivi di sicurezza l'account è stato limitato. Clicca qui per verificare la tua identità e ripristinare l'accesso. Se non lo farà entro 48 ore l'account verrà chiuso definitivamente.",1,email
+"Oggetto: Fattura n. 4471 in sospeso
+Buongiorno, in allegato trova la fattura non pagata. La preghiamo di aprire l'allegato e procedere al pagamento al più presto per evitare il blocco della fornitura.",1,email
+"Oggetto: La tua casella di posta è piena
+Gentile utente, la tua casella ha superato il limite di spazio. Accedi tramite il link e inserisci la tua password per aumentare lo spazio gratuitamente, altrimenti i nuovi messaggi verranno rifiutati.",1,email
+"Oggetto: Aggiornamento obbligatorio
+Caro cliente, a causa delle nuove norme europee è necessario aggiornare i tuoi dati entro 24 ore. Segui il link e inserisci numero della carta, scadenza e CVV.",1,email
+"Oggetto: Bonifico ricevuto
+Gentile cliente, ha ricevuto un bonifico di 1.250,00 euro che è stato trattenuto. Per sbloccarlo è necessario confermare le credenziali di accesso all'home banking tramite il modulo allegato.",1,email
+"Oggetto: Pagamento urgente
+Ciao, sono il direttore. Sono in riunione e non posso telefonare. Ho bisogno che tu faccia subito un bonifico a un fornitore, è urgente e riservato. Ti mando le coordinate.",1,email
+"Oggetto: Premio fedeltà
+Congratulazioni! Sei stato selezionato tra i nostri clienti per ricevere uno smartphone in omaggio. Paga solo le spese di spedizione di 2 euro cliccando sul link qui sotto.",1,email
+"Oggetto: Documento condiviso con te
+Ti è stato condiviso un documento importante. Per visualizzarlo accedi con le credenziali della tua email aziendale al seguente indirizzo.",1,email
+"Il tuo codice di verifica è 482913. Non condividerlo con nessuno, nemmeno con chi dice di essere un operatore della banca.",0,sms
+Promemoria: domani 5 dicembre alle 9:30 hai l'appuntamento dal dentista. Per disdire rispondi NO a questo messaggio.,0,sms
+"Ciao! Arrivo tra 10 minuti, mi aspetti davanti all'università?",0,sms
+Il tuo ordine è stato spedito e arriverà giovedì. Puoi seguire la spedizione dall'app.,0,sms
+Farmacia Centrale: la tua ricetta è pronta per il ritiro.,0,sms
+"Ricarica di 10 euro effettuata con successo. Credito residuo: 14,30 euro.",0,sms
+"Hai fatto un acquisto di 23,40 euro presso SUPERMERCATO con la carta che termina con 1234. Se non riconosci l'operazione chiama il numero sul retro della carta.",0,sms
+Ci vediamo stasera per la cena? Porto io il dolce.,0,sms
+Il tuo appuntamento per il rinnovo della carta d'identità è confermato per lunedì alle 11:00 presso l'ufficio anagrafe.,0,sms
+Trenitalia: il tuo treno delle 17:05 per Roma è in ritardo di circa 15 minuti. Ci scusiamo per il disagio.,0,sms
+"Mamma ho finito l'esame, è andato bene! Ti chiamo dopo",0,sms
+La tua prenotazione al ristorante per 4 persone sabato alle 20:30 è confermata.,0,sms
+"Oggetto: Riunione di progetto
+Ciao a tutti, vi ricordo che la riunione per il progetto URLearn è spostata a giovedì alle 15 in aula 3. Portate i vostri appunti sui requisiti. A presto, Francesco",0,email
+"Oggetto: Iscrizione esame
+Gentile studente, la tua iscrizione all'appello di Ingegneria del Software del 20 gennaio è stata registrata correttamente.",0,email
+"Oggetto: Il tuo estratto conto di novembre
+Il tuo estratto conto è disponibile nell'area riservata dell'app. Ti ricordiamo che non ti chiederemo mai password o codici via email o SMS.",0,email
+"Oggetto: Conferma ordine n. 102-5543
+Grazie per il tuo ordine. Riceverai un'email quando l'articolo sarà spedito. Puoi controllare lo stato dell'ordine nella sezione I miei ordini del tuo account.",0,email
+"Oggetto: Newsletter di dicembre
+In questo numero: i consigli per gli acquisti natalizi, le novità della biblioteca comunale e il programma dei concerti in piazza. Buona lettura!",0,email
+"Oggetto: Modifica della password effettuata
+Ti confermiamo che la password del tuo account è stata modificata il 3 dicembre alle 18:42. Se sei stato tu, non devi fare nulla.",0,email
+"Oggetto: Materiale della lezione
+Buongiorno, ho caricato sulla piattaforma le slide della lezione di oggi e gli esercizi per la prossima settimana. Cordiali saluti, Prof. Rossi",0,email
+"Oggetto: Invito al compleanno
+Ciao! Sabato festeggio il mio compleanno a casa, dalle 20 in poi. Mi fai sapere se vieni? Un abbraccio, Giulia",0,email
+"Oggetto: Rinnovo assicurazione auto
+Gentile cliente, la sua polizza scade il 31 dicembre. Può rinnovarla presso la nostra agenzia o chiamando il numero verde indicato sul contratto.",0,email
+"Oggetto: Bolletta disponibile
+La bolletta del periodo ottobre-novembre è disponibile nella tua area clienti. L'importo verrà addebitato sul conto il 15 dicembre come da domiciliazione.",0,email

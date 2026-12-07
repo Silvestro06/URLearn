@@ -1,11 +1,12 @@
 {
-  "creato_il": "2026-12-07T15:39:53+00:00",
-  "dataset": "PhiUSIIL Phishing URL Dataset (UCI id 967)",
-  "versione": "2 - solo dominio registrato (7 dicembre 2026)",
+  "creato_il": "2026-12-07T15:54:09+00:00",
+  "dataset": "PhiUSIIL Phishing URL Dataset (UCI id 967) + Tranco (posizioni 100.001-300.000)",
+  "versione": "3 - solo dominio registrato + legittimi Tranco 100k-300k (7 dicembre 2026)",
   "dati": {
     "righe_file": 235795,
-    "siti_ambigui_rimossi": 154,
-    "siti_unici": 173809
+    "siti_tranco_aggiunti": 200000,
+    "siti_ambigui_rimossi": 646,
+    "siti_unici": 358693
   },
   "divisione": "70/15/15 per gruppi di dominio registrato (GroupShuffleSplit)",
   "seed": 42,
@@ -45,39 +46,39 @@
     "deterministic": true,
     "verbose": -1
   },
-  "alberi_usati": 184,
+  "alberi_usati": 294,
   "soglie": {
-    "sospetto": 0.35459092464410624,
-    "pericoloso": 0.6036944261434763
+    "sospetto": 0.18127997722635641,
+    "pericoloso": 0.382035470365637
   },
   "risultati_test": {
-    "auc": 0.7095820068902021,
+    "auc": 0.6801314986119191,
     "soglia_sospetto": {
-      "recall": 0.3675805965652305,
-      "fpr": 0.05109601728928682,
-      "precisione": 0.7107486163705214,
-      "veri_positivi": 2440,
-      "falsi_negativi": 4198,
-      "falsi_positivi": 993,
-      "veri_negativi": 18441
+      "recall": 0.29251913165703575,
+      "fpr": 0.05174996308094766,
+      "precisione": 0.43296347665279705,
+      "veri_positivi": 1873,
+      "falsi_negativi": 4530,
+      "falsi_positivi": 2453,
+      "veri_negativi": 44948
     },
     "soglia_pericoloso": {
-      "recall": 0.2749322084965351,
-      "fpr": 0.010805804260574252,
-      "precisione": 0.8968058968058968,
-      "veri_positivi": 1825,
-      "falsi_negativi": 4813,
-      "falsi_positivi": 210,
-      "veri_negativi": 19224
+      "recall": 0.19444010620021865,
+      "fpr": 0.009261407987173266,
+      "precisione": 0.7393111638954869,
+      "veri_positivi": 1245,
+      "falsi_negativi": 5158,
+      "falsi_positivi": 439,
+      "veri_negativi": 46962
     },
     "confronto_regressione_logistica": {
-      "recall": 0.34498342874359744,
-      "fpr": 0.04975815580940619,
-      "precisione": 0.7031010132023334,
-      "veri_positivi": 2290,
-      "falsi_negativi": 4348,
-      "falsi_positivi": 967,
-      "veri_negativi": 18467
+      "recall": 0.2683117288770889,
+      "fpr": 0.05096938883145925,
+      "precisione": 0.4155781325592646,
+      "veri_positivi": 1718,
+      "falsi_negativi": 4685,
+      "falsi_positivi": 2416,
+      "veri_negativi": 44985
     }
   },
   "versioni": {
