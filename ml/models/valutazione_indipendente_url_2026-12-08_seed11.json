@@ -1,0 +1,43 @@
+{
+  "creato_il": "2026-12-08T08:40:02+00:00",
+  "seed": 11,
+  "tranco_id": "8PN5V",
+  "file_phishing": [
+    "openphish_2026-12-08.txt"
+  ],
+  "siti_rimossi_perche_gia_visti": 697,
+  "gruppi": {
+    "legittimi: con percorso": {
+      "quanti": 2664,
+      "segnalati_solo_modello": 0.05593093093093093,
+      "segnalati_completo": 0.06644144144144144,
+      "pericolosi": 0.013138138138138139
+    },
+    "legittimi: con sottodominio": {
+      "quanti": 1180,
+      "segnalati_solo_modello": 0.046610169491525424,
+      "segnalati_completo": 0.05084745762711865,
+      "pericolosi": 0.01694915254237288
+    },
+    "legittimi: home page": {
+      "quanti": 2665,
+      "segnalati_solo_modello": 0.06454033771106941,
+      "segnalati_completo": 0.06491557223264541,
+      "pericolosi": 0.013133208255159476
+    },
+    "legittimi: scritti a mano": {
+      "quanti": 60,
+      "segnalati_solo_modello": 0.0,
+      "segnalati_completo": 0.0,
+      "pericolosi": 0.0
+    },
+    "phishing OpenPhish": {
+      "quanti": 271,
+      "segnalati_solo_modello": 0.12177121771217712,
+      "segnalati_completo": 0.5313653136531366,
+      "pericolosi": 0.12177121771217712
+    }
+  },
+  "recall_complessiva": 0.5313653136531366,
+  "falsi_allarmi_complessivi": 0.0624143705282387
+}
