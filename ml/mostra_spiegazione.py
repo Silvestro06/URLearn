@@ -18,11 +18,11 @@ def disegna(segmenti: list[dict]) -> tuple[str, list[str]]:
             pezzi.append(segmento["testo"])
             continue
         etichette = []
-        for motivo, descrizione in zip(segmento["motivi"], segmento["descrizioni"]):
-            if motivo not in numeri:
-                numeri[motivo] = len(numeri) + 1
-                legenda.append(f"   [{numeri[motivo]}] {descrizione}")
-            etichette.append(str(numeri[motivo]))
+        for descrizione in segmento["descrizioni"]:
+            if descrizione not in numeri:
+                numeri[descrizione] = len(numeri) + 1
+                legenda.append(f"   [{numeri[descrizione]}] {descrizione}")
+            etichette.append(str(numeri[descrizione]))
         pezzi.append(f"⟦{segmento['testo']}⟧{','.join(etichette)}")
     return "".join(pezzi), legenda
 
@@ -43,7 +43,7 @@ def main():
 
     for scheda in spiegazione["url"]:
         print(f"\n--- LINK ({scheda['origine']}): {scheda['punteggio']}/100 = "
-              f"modello {scheda['punteggio_modello']} + regole {scheda['punti_regole']} ---")
+              f"modello {scheda['punteggio_modello']} + regole {scheda['punti_regole']} (massimo 100) ---")
         disegno, legenda = disegna(scheda["segmenti"])
         print("  " + disegno)
         print("\n".join(legenda))
@@ -55,7 +55,7 @@ def main():
     testo = spiegazione["testo"]
     if testo:
         print(f"\n--- TESTO: {testo['punteggio']}/100 = modello {testo['punteggio_modello']} "
-              f"+ regole {testo['punti_regole']} ---")
+              f"+ regole {testo['punti_regole']} (massimo 100) ---")
         disegno, legenda = disegna(testo["segmenti"])
         print("  " + disegno.replace("\n", "\n  "))
         print("\n".join(legenda))

@@ -29,13 +29,16 @@
 
     <section id="risultato" class="risultato" aria-live="polite" hidden>
       <h2>Risultato</h2>
-      <p class="verdetto">Verdetto: <strong id="risultato-verdetto"></strong></p>
-      <p>Punteggio di rischio: <strong id="risultato-punteggio"></strong> su 100</p>
-      <p id="risultato-parziali" class="parziali" hidden></p>
-      <h3 id="titolo-segnali" hidden>Segnali di allarme trovati</h3>
-      <ul id="risultato-segnali"></ul>
+      <p class="riga-verdetto">
+        <span id="risultato-badge" class="badge"></span>
+        <span>Punteggio di rischio: <strong id="risultato-punteggio"></strong> su 100</span>
+      </p>
+      <div class="barra" aria-hidden="true"><div id="risultato-barra" class="barra-riempimento"></div></div>
+      <p id="risultato-composizione" class="composizione"></p>
+      <div id="risultato-spiegazione"></div>
       <p id="risultato-avviso" class="avviso"></p>
-      <p class="nota">Il verdetto è una stima probabilistica e può contenere errori.</p>
+      <p class="nota">Il verdetto è una stima probabilistica e può contenere errori:
+        nel dubbio, non cliccare e contatta l'azienda o l'ente usando i recapiti ufficiali.</p>
     </section>
 
     <section class="cronologia">
@@ -45,6 +48,7 @@
     </section>
   </main>
 
+  <script src="js/spiegazione.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

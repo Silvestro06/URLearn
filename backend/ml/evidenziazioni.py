@@ -22,8 +22,10 @@ def segmenta(testo: str, evidenziazioni: list[dict]) -> list[dict]:
         motivi = list(dict.fromkeys(e["id"] for e in coprono))
         descrizioni = list(dict.fromkeys(e["descrizione"] for e in coprono))
         pezzo = testo[inizio:fine]
-        # Se il pezzo ha gli stessi motivi del precedente, li uniamo (meno pezzi da disegnare)
-        if segmenti and segmenti[-1]["motivi"] == motivi:
+        # Se il pezzo ha gli stessi motivi E le stesse descrizioni del precedente, li uniamo.
+        # (Controllare anche le descrizioni è necessario: due frasi sospette hanno lo stesso motivo
+        # ma pesi diversi, e unirle farebbe sparire il peso della seconda.)
+        if segmenti and segmenti[-1]["motivi"] == motivi and segmenti[-1]["descrizioni"] == descrizioni:
             segmenti[-1]["testo"] += pezzo
         else:
             segmenti.append({"testo": pezzo, "motivi": motivi, "descrizioni": descrizioni})

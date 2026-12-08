@@ -97,14 +97,33 @@ def _posizioni_regola(id_regola: str, p: PartiUrl) -> list[tuple[int, int]]:
     return []  # es. percorso_complesso: riguarda tutto l'indirizzo, non una parte
 
 
-# Per i fattori del MODELLO: quale parte del nome del sito mostrare
-_PARTE_DEL_MODELLO = {
-    "tld_sospetto": "estensione", "lunghezza_tld": "estensione",
-    "lunghezza_nome_sito": "nome_sito", "num_trattini_nome": "nome_sito", "num_cifre_nome": "nome_sito",
-    "entropia_dominio": "nome_sito", "max_consonanti_consecutive": "nome_sito",
-    "num_parole_sospette": "nome_sito", "marchio_fuori_posto": "nome_sito",
-    "dominio_e_ip": "host", "ha_punycode": "host",
-}
+def _dentro_nome_sito(p: PartiUrl, espressione: str) -> list[tuple[int, int]]:
+    """Posizioni dell'espressione, ma solo dentro il nome registrato del sito."""
+    if not p.nome_sito:
+        return []
+    inizio, fine = p.nome_sito
+    return [(inizio + m.start(), inizio + m.end()) for m in re.finditer(espressione, p.minuscolo[inizio:fine])]
+
+
+def _posizioni_fattore(caratteristica: str, p: PartiUrl) -> list[tuple[int, int]]:
+    """Per ogni caratteristica del MODELLO, la parte più precisa possibile da evidenziare."""
+    if caratteristica in ("tld_sospetto", "lunghezza_tld"):
+        return [p.estensione] if p.estensione else []
+    if caratteristica in ("lunghezza_nome_sito", "entropia_dominio"):
+        return [p.nome_sito] if p.nome_sito else []
+    if caratteristica == "num_trattini_nome":
+        return _dentro_nome_sito(p, r"-")
+    if caratteristica == "num_cifre_nome":
+        return _dentro_nome_sito(p, r"\d+")
+    if caratteristica == "num_parole_sospette":
+        return [pos for parola in PAROLE_SOSPETTE for pos in _dentro_nome_sito(p, re.escape(parola))]
+    if caratteristica == "max_consonanti_consecutive":
+        gruppi = _dentro_nome_sito(p, r"[bcdfghjklmnpqrstvwxyz]+")
+        return [max(gruppi, key=lambda g: g[1] - g[0])] if gruppi else []
+    if caratteristica == "ha_punycode":
+        return p.cerca(r"xn--[a-z0-9-]+")
+    # marchio_fuori_posto e dominio_e_ip: li evidenziano già le regole corrispondenti
+    return []
 
 
 def evidenziazioni_url(url: str, segnali: list[dict], fattori_modello: list[dict]) -> list[dict]:
@@ -115,10 +134,11 @@ def evidenziazioni_url(url: str, segnali: list[dict], fattori_modello: list[dict
             risultato.append({"inizio": inizio, "fine": fine, "id": segnale["id"],
                               "descrizione": segnale["descrizione"]})
     for fattore in fattori_modello:
-        parte = getattr(p, _PARTE_DEL_MODELLO.get(fattore["caratteristica"], ""), None)
-        if fattore["effetto"] == "aumenta il rischio" and parte:
+        if fattore["effetto"] != "aumenta il rischio":
+            continue
+        for inizio, fine in _posizioni_fattore(fattore["caratteristica"], p):
             risultato.append({
-                "inizio": parte[0], "fine": parte[1], "id": f"modello:{fattore['caratteristica']}",
+                "inizio": inizio, "fine": fine, "id": f"modello:{fattore['caratteristica']}",
                 "descrizione": f"Il modello di IA lo considera sospetto: {DESCRIZIONI[fattore['caratteristica']].lower()}",
             })
     return risultato

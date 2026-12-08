@@ -14,31 +14,8 @@ function mostraErrore(testo) {
 }
 
 function mostraRisultato(dati) {
-  document.getElementById("risultato-verdetto").textContent = dati.verdetto;
-  document.getElementById("risultato-punteggio").textContent = dati.punteggio;
+  disegnaVerdetto(dati); // in spiegazione.js: badge, barra, schede con le parti evidenziate
   document.getElementById("risultato-avviso").textContent = dati.avviso ?? "";
-
-  // Elenco dei segnali di allarme (es. "Il link è accorciato...")
-  const listaSegnali = document.getElementById("risultato-segnali");
-  listaSegnali.replaceChildren();
-  for (const segnale of dati.segnali ?? []) {
-    const voce = document.createElement("li");
-    let testoVoce = segnale.descrizione; // per il testo, cita già le parole trovate
-    if (segnale.origine && segnale.origine.startsWith("link nel testo")) {
-      testoVoce += ` [${segnale.origine}]`;
-    }
-    voce.textContent = testoVoce;
-    listaSegnali.append(voce);
-  }
-
-  // Punteggi parziali, quando l'analisi ha riguardato sia link sia testo
-  const parziali = document.getElementById("risultato-parziali");
-  const pezzi = [];
-  if (dati.punteggio_url !== null && dati.punteggio_url !== undefined) pezzi.push(`link: ${dati.punteggio_url}/100`);
-  if (dati.punteggio_testo !== null && dati.punteggio_testo !== undefined) pezzi.push(`testo: ${dati.punteggio_testo}/100`);
-  parziali.textContent = pezzi.length > 1 ? `Dettaglio: ${pezzi.join(" · ")}` : "";
-  parziali.hidden = pezzi.length < 2;
-  document.getElementById("titolo-segnali").hidden = listaSegnali.children.length === 0;
   boxErrore.hidden = true;
   boxRisultato.hidden = false;
 }

@@ -74,3 +74,22 @@ def test_occlusione_trova_la_frase_responsabile():
     frasi = contributi_frasi(testo, finto, 90)
     assert [(f["testo"], f["punti"]) for f in frasi] == [("Il tuo conto è sospeso.", 70)]
     assert contributi_frasi("Una frase sola", finto, 90) == []
+
+
+def test_frasi_vicine_con_pesi_diversi_non_vengono_unite():
+    # Errore trovato l'8 dicembre: il peso della seconda frase spariva
+    segmenti = segmenta("AB", [
+        {"inizio": 0, "fine": 1, "id": "frase_sospetta", "descrizione": "72 punti"},
+        {"inizio": 1, "fine": 2, "id": "frase_sospetta", "descrizione": "15 punti"},
+    ])
+    assert [s["descrizioni"] for s in segmenti] == [["72 punti"], ["15 punti"]]
+
+
+def test_il_modello_evidenzia_solo_la_parte_precisa():
+    fattori = [{"caratteristica": c, "effetto": "aumenta il rischio"}
+               for c in ("num_trattini_nome", "num_parole_sospette", "marchio_fuori_posto", "num_cifre_nome")]
+    e = evidenziati("https://poste-italiane-verifica24.com/", fattori)
+    assert e["-"] == ["modello:num_trattini_nome"]
+    assert e["verifica"] == ["modello:num_parole_sospette"]
+    assert e["24"] == ["modello:num_cifre_nome"]
+    assert e["poste"] == ["marchio_imitato"]  # il marchio lo evidenzia solo la regola, non anche il modello

@@ -117,5 +117,80 @@ input:focus-visible, textarea:focus-visible, button:focus-visible {
   overflow-wrap: anywhere; /* i link lunghi vanno a capo invece di uscire dallo schermo */
 }
 
-/* ---------- Punteggi parziali (Tappa 5) ---------- */
-.parziali { font-size: 0.95rem; margin-top: -0.5rem; }
+/* ---------- Verdetto e spiegazione (Tappa 6) ---------- */
+.riga-verdetto {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+}
+.badge {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  font-weight: 700;
+  color: var(--bianco);
+}
+.badge-sicuro { background: #1e6b3a; }
+.badge-sospetto { background: #8a5a00; }
+.badge-pericoloso { background: #a4161a; }
+
+.barra {
+  height: 0.75rem;
+  background: #e3e7ed;
+  border-radius: 999px;
+  overflow: hidden;
+}
+.barra-riempimento { height: 100%; width: 0; }
+.barra-sicuro { background: #1e6b3a; }
+.barra-sospetto { background: #c98a00; }
+.barra-pericoloso { background: #a4161a; }
+
+.composizione { font-size: 0.95rem; }
+
+.scheda {
+  border: 1px solid #d5dbe3;
+  border-radius: 0.5rem;
+  padding: 1rem;
+  margin-top: 1rem;
+}
+.scheda h3 { margin: 0 0 0.25rem; font-size: 1.1rem; }
+.punteggio-parziale { margin: 0 0 0.75rem; font-weight: 600; }
+.punteggio-dettaglio { font-weight: 400; font-size: 0.9rem; }
+
+.evidenziato {
+  background: #f6f7f9;
+  padding: 0.75rem;
+  border-radius: 0.375rem;
+  line-height: 2;
+  overflow-wrap: anywhere;   /* i link lunghi vanno a capo invece di uscire dallo schermo */
+}
+.evidenziato-url { font-family: ui-monospace, Consolas, "Courier New", monospace; font-size: 1rem; }
+.evidenziato-testo { white-space: pre-wrap; } /* mantiene gli "a capo" del messaggio */
+
+/* Le parti evidenziate: colore + stile di sottolineatura diverso + numero (non solo il colore) */
+mark.ev {
+  color: var(--testo);
+  padding: 0.1rem 0.1rem;
+  border-radius: 0.2rem;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+.ev-regola  { background: #ffe08a; text-decoration: underline solid #8a5a00; }
+.ev-modello { background: #dbe9ff; text-decoration: underline dotted #0b5c8a; }
+.ev-frase   { background: #fff3cf; text-decoration: underline dashed #9a6b00; }
+.ev-link    { background: #ffd9d9; text-decoration: underline solid #a4161a; }
+.ev-numero  { font-weight: 700; font-size: 0.75em; margin-left: 0.1rem; color: #3b2f00; }
+
+.titolo-legenda { margin: 0.75rem 0 0.25rem; font-weight: 600; }
+.legenda { margin: 0; padding-left: 1.75rem; }
+.legenda li { margin-bottom: 0.25rem; }
+.nessun-segnale { color: #1e6b3a; font-weight: 600; }
+
+details { margin-top: 0.75rem; }
+summary { cursor: pointer; font-weight: 600; color: var(--primario); }
+summary:focus-visible { outline: 3px solid #f2a900; outline-offset: 2px; }
+.fattori { padding-left: 1.25rem; list-style: none; }
+.fattori li { margin-bottom: 0.25rem; }
+.fattore-aumenta { color: #8b1014; }
+.fattore-riduce  { color: #1e6b3a; }
