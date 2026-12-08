@@ -34,7 +34,7 @@ from backend.ml.punteggio import (
     SOGLIA_SOSPETTO, probabilita_a_punteggio, punteggio_con_regole, verdetto_da_punteggio,
 )
 from backend.ml.regole_testo import segnali_testo
-from ml.carica_testi import carica_tutti
+from ml.carica_testi import carica_test_italiano, carica_tutti
 
 SEED = 42
 FPR_SOSPETTO = 0.05
@@ -98,14 +98,10 @@ def pesi_bilanciati(parte: pd.DataFrame) -> np.ndarray:
 def prova_italiano(numero, file_test, codificatore, classificatore, confronto,
                    soglia_sospetto, soglia_pericoloso, soglia_confronto, dati, tutti_vettori):
     titolo(f"{numero}. PROVA IN ITALIANO: {file_test.name} (messaggi mai visti)")
-    # sep=None: riconosce da solo virgola o punto e virgola (Excel in italiano usa il ";")
-    italiano = pd.read_csv(file_test, sep=None, engine="python", encoding="utf-8-sig")
-    italiano.columns = [c.strip().lower() for c in italiano.columns]
-    italiano = italiano.dropna(subset=["testo", "phishing"])
+    italiano = carica_test_italiano(file_test)  # accetta anche i CSV di Excel con ";"
     if italiano.empty:
         print("  File vuoto: nessuna prova.")
         return {}
-    italiano["phishing"] = italiano["phishing"].astype(int)
     italiano["pulito"] = italiano["testo"].astype(str).map(pulisci_testo)
     y_ita = italiano["phishing"].to_numpy()
     vettori_ita = codificatore.encode(italiano["pulito"].tolist(), normalize_embeddings=True, convert_to_numpy=True)

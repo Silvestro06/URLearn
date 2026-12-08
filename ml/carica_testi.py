@@ -58,3 +58,15 @@ def carica_tutti() -> pd.DataFrame:
     dati = dati[dati["testo"].str.len() >= 10]                  # testi vuoti o quasi
     dati = dati.drop_duplicates(subset="testo").reset_index(drop=True)
     return dati
+
+
+def carica_test_italiano(percorso: Path) -> pd.DataFrame:
+    """Legge un file di test (colonne: testo, phishing, tipo). Accetta virgola o punto e virgola (Excel)."""
+    dati = pd.read_csv(percorso, sep=None, engine="python", encoding="utf-8-sig")
+    dati.columns = [c.strip().lower() for c in dati.columns]
+    dati = dati.dropna(subset=["testo", "phishing"]).reset_index(drop=True)
+    dati["testo"] = dati["testo"].astype(str)
+    dati["phishing"] = dati["phishing"].astype(int)
+    if "tipo" not in dati.columns:
+        dati["tipo"] = "?"
+    return dati
