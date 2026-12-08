@@ -19,15 +19,18 @@ def test_combinazione_dei_punteggi():
 
 def _url_finto(url):
     punteggio = 80 if "truffa" in url else 10
-    return {"punteggio": punteggio, "punteggio_dominio": punteggio,
-            "segnali": [{"id": "prova_url", "punti": 5, "descrizione": "segnale url"}]}
+    return {"punteggio": punteggio, "punteggio_dominio": punteggio, "punti_regole": 5,
+            "segnali": [{"id": "prova_url", "punti": 5, "descrizione": "segnale url"}],
+            "fattori_modello": [], "evidenziazioni": [{"inizio": 0, "fine": 4, "id": "prova_url",
+                                                        "descrizione": "segnale url"}]}
 
 
 def _testo_finto(testo):
     from backend.ml.regole_testo import estrai_link
-    return {"punteggio": 50, "punteggio_modello": 45, "link": estrai_link(testo),
+    return {"punteggio": 50, "punteggio_modello": 45, "punti_regole": 10, "link": estrai_link(testo),
             "segnali": [{"id": "urgenza", "punti": 10, "descrizione": "fretta", "parole": ["subito"],
-                         "posizioni": [[0, 6]]}]}
+                         "posizioni": [[0, 6]]}],
+            "frasi": [], "segmenti": [{"testo": testo, "motivi": [], "descrizioni": []}]}
 
 
 def test_i_link_nel_testo_vengono_analizzati(monkeypatch):
@@ -50,3 +53,20 @@ def test_link_uguale_all_url_inserito_non_viene_ripetuto(monkeypatch):
     monkeypatch.setattr(analisi_combinata.analizzatore_testo, "analizza_testo", _testo_finto)
     analisi_combinata.analizza("https://www.unibo.it", "Guarda https://unibo.it/pagina")
     assert chiamate == ["https://www.unibo.it"]
+
+
+def test_la_spiegazione_ha_una_scheda_per_ogni_link(monkeypatch):
+    monkeypatch.setattr(analisi_combinata.analizzatore_url, "analizza_url", _url_finto)
+    monkeypatch.setattr(analisi_combinata.analizzatore_testo, "analizza_testo", _testo_finto)
+    esito = analisi_combinata.analizza("https://www.unibo.it", "Subito! Vai su http://truffa.xyz/login")
+    schede = esito["spiegazione"]["url"]
+    assert [s["indirizzo"] for s in schede] == ["https://www.unibo.it", "http://truffa.xyz/login"]
+    assert schede[1]["segmenti"][0] == {"testo": "http", "motivi": ["prova_url"], "descrizioni": ["segnale url"]}
+    assert esito["spiegazione"]["testo"]["punteggio"] == 50
+    assert esito["spiegazione"]["bonus_concordanza"] is True
+    # il link pericoloso è evidenziato anche dentro il testo
+    evidenziati = {x["testo"]: x["motivi"] for x in esito["spiegazione"]["testo"]["segmenti"] if x["motivi"]}
+    assert evidenziati["http://truffa.xyz/login"] == ["link_sospetto"]
+    # La risposta deve rispettare lo schema delle API
+    from backend.schemas import RisultatoAnalisi
+    RisultatoAnalisi(id=1, creata_il="x", url="u", testo="t", **esito)

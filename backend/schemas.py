@@ -59,6 +59,50 @@ class Segnale(BaseModel):
     posizioni: list[list[int]] = []       # dove si trovano nel testo: [inizio, fine]
 
 
+class Segmento(BaseModel):
+    testo: str                 # un pezzo di testo o di indirizzo
+    motivi: list[str] = []     # perché è evidenziato (vuoto = testo normale)
+    descrizioni: list[str] = []
+
+
+class FattoreModello(BaseModel):
+    caratteristica: str
+    descrizione: str
+    valore: str
+    effetto: str               # "aumenta il rischio" o "riduce il rischio"
+    forza: str                 # "forte", "medio" o "debole"
+    contributo: float          # valore SHAP
+
+
+class FraseSospetta(BaseModel):
+    testo: str
+    punti: int                 # di quanto la frase fa salire il punteggio del modello
+
+
+class SpiegazioneUrl(BaseModel):
+    origine: str
+    indirizzo: str
+    punteggio: int
+    punteggio_modello: int
+    punti_regole: int
+    fattori_modello: list[FattoreModello] = []
+    segmenti: list[Segmento] = []
+
+
+class SpiegazioneTesto(BaseModel):
+    punteggio: int
+    punteggio_modello: int
+    punti_regole: int
+    frasi: list[FraseSospetta] = []
+    segmenti: list[Segmento] = []
+
+
+class Spiegazione(BaseModel):
+    url: list[SpiegazioneUrl] = []
+    testo: SpiegazioneTesto | None = None
+    bonus_concordanza: bool = False
+
+
 class RisultatoAnalisi(BaseModel):
     id: int                # numero dell'analisi nel database
     creata_il: str         # data e ora del salvataggio
@@ -69,6 +113,7 @@ class RisultatoAnalisi(BaseModel):
     punteggio_url: int | None = None      # punteggio dei link (il più alto), se ce ne sono
     punteggio_testo: int | None = None    # punteggio del testo, se c'è
     segnali: list[Segnale] = []
+    spiegazione: Spiegazione | None = None
     avviso: str | None = None
 
 

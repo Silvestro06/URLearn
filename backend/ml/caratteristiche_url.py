@@ -44,26 +44,27 @@ MARCHI = {
     "posteitaliane": {"poste", "posteitaliane"},
     "intesa": {"intesasanpaolo"},
     "unicredit": {"unicredit"},
-    "amazon": {"amazon", "amazonaws"},
+    "amazon": {"amazon", "amazonaws", "media-amazon", "ssl-images-amazon", "amazon-adsystem"},
     "apple": {"apple"},
     "icloud": {"icloud", "apple"},
-    "microsoft": {"microsoft", "microsoft365", "microsoftonline", "live", "office", "windows"},
-    "outlook": {"outlook", "live", "microsoft", "office"},
-    "office365": {"office", "microsoft"},
+    "microsoft": {"microsoft", "microsoft365", "microsoftonline", "onmicrosoft", "microsoftpersonalcontent",
+                  "sharepoint", "live", "office", "windows"},
+    "outlook": {"outlook", "live", "microsoft", "office", "onmicrosoft"},
+    "office365": {"office", "microsoft", "onmicrosoft"},
     "google": {"google", "googleapis", "gstatic", "googleusercontent", "youtube", "gmail"},
     "netflix": {"netflix"},
-    "facebook": {"facebook", "fb", "fbcdn"},
+    "facebook": {"facebook", "fb", "fbcdn", "fbsbx"},
     "instagram": {"instagram"},
     "whatsapp": {"whatsapp"},
     "inps": {"inps"},
-    "agenziaentrate": {"agenziaentrate"},
+    "agenziaentrate": {"agenziaentrate", "agenziaentrateriscossione"},
     "nexi": {"nexi"},
     "dhl": {"dhl"},
     "brt": {"brt"},
     "roblox": {"roblox", "rbxcdn"},
     "steamcommunity": {"steamcommunity"},
     "steampowered": {"steampowered"},
-    "discord": {"discord", "discordapp"},
+    "discord": {"discord", "discordapp", "discordsays"},
     "binance": {"binance"},
     "coinbase": {"coinbase"},
     "metamask": {"metamask"},
@@ -85,8 +86,12 @@ ESTENSIONI_DI_MARCHIO = {
 
 ESTENSIONI_UFFICIALI = {
     "com", "it", "net", "org", "eu", "de", "fr", "es", "nl", "be", "ch", "at", "pt", "ie",
-    "se", "pl", "ca", "co.uk", "com.br", "com.au", "co.jp", "gov.it", "io", "app", "tv", "me",
+    "se", "pl", "ca", "co.uk", "com.br", "com.au", "co.jp", "gov.it", "io", "app", "tv", "me", "us",
 }
+
+# Estensioni RISERVATE a enti pubblici e università: un privato non può registrarle,
+# quindi un marchio che compare in un sito con queste estensioni non è un'imitazione.
+ESTENSIONI_RISERVATE = {"gov.it", "edu.it", "gov", "edu", "mil", "gov.uk", "ac.uk", "gouv.fr", "gob.es"}
 
 # Per scoprire i nomi "storpiati" (es. paypa1, robiox) usiamo solo i marchi lunghi almeno
 # 6 lettere, e confrontiamo solo pezzi di nome lunghi almeno 6 lettere: con quelli più corti
@@ -97,7 +102,7 @@ MARCHI_DA_CONFRONTARE = [m for m in MARCHI if len(m) >= 6]
 SUFFISSI_DOPPI = {"co.uk", "com.br", "com.au", "co.jp", "co.in", "gov.it", "edu.it", "com.cn", "org.uk"}
 
 # Secondi livelli "generici": in roblox.com.ss il nome registrato è "roblox", non "com"
-SECONDI_LIVELLI_GENERICI = {"com", "co", "net", "org", "gov", "edu", "ac", "or", "ne", "go"}
+SECONDI_LIVELLI_GENERICI = {"com", "co", "net", "org", "gov", "edu", "ac", "or", "ne", "go", "gouv", "gob"}
 
 # Servizi di hosting gratuito: chiunque può aprire un sito in pochi minuti, senza verifiche
 HOSTING_GRATUITI = {
@@ -147,6 +152,13 @@ DESCRIZIONI = {
 }
 NOMI_CARATTERISTICHE = list(DESCRIZIONI)
 
+# Caratteristiche che valgono solo 0 (no) o 1 (sì): servono per mostrarle in modo leggibile
+CARATTERISTICHE_SI_NO = {
+    "dominio_e_ip", "usa_https", "ha_porta", "ha_chiocciola", "ha_doppio_slash", "tld_sospetto",
+    "ha_punycode", "punycode_misto", "marchio_fuori_posto", "marchio_storpiato", "e_accorciatore",
+    "hosting_gratuito", "file_pericoloso",
+}
+
 # Le caratteristiche usate dal modello di Machine Learning. Riguardano SOLO il dominio
 # registrato (es. "unibo.it"): niente sottodomini, percorso, www o http/https, perché nel
 # dataset di addestramento quelle parti contengono "scorciatoie" (vedi Tappa 4, parti 2 e 4).
@@ -187,14 +199,15 @@ def _sostituisci_sosia(testo: str) -> str:
     return testo.replace("0", "o").replace("1", "l").replace("rn", "m").replace("vv", "w")
 
 
-def marchio_storpiato(host: str) -> bool:
-    """True se una parte del nome è QUASI uguale a un marchio noto (ma non uguale).
+def pezzi_storpiati(host: str) -> list[str]:
+    """Le parti del nome QUASI uguali a un marchio noto (ma non uguali). Es. 'robiox' per 'roblox'.
 
     L'estensione (.com, .cloud, .co.uk...) NON viene confrontata: è scelta da un elenco fisso.
     """
     dominio = dominio_registrato(host)
     senza_estensione = host[: len(host) - len(dominio)] + dominio.split(".")[0]
     pezzi = [p for etichetta in senza_estensione.split(".") for p in etichetta.split("-") if len(p) >= 6]
+    trovati = []
     for pezzo in pezzi:
         for marchio in MARCHI_DA_CONFRONTARE:
             if pezzo == marchio:
@@ -202,8 +215,13 @@ def marchio_storpiato(host: str) -> bool:
             if _sostituisci_sosia(pezzo) == marchio or (
                 abs(len(pezzo) - len(marchio)) <= 1 and _distanza(pezzo, marchio) == 1
             ):
-                return True
-    return False
+                trovati.append(pezzo)
+                break
+    return trovati
+
+
+def marchio_storpiato(host: str) -> bool:
+    return bool(pezzi_storpiati(host))
 
 
 def _marchio_presente(marchio: str, parole: list[str]) -> bool:
@@ -287,7 +305,7 @@ def estrai_caratteristiche(url: str) -> dict:
     for marchio, nomi_ufficiali in MARCHI.items():
         if not _marchio_presente(marchio, parole_url):
             continue
-        ufficiale = tld in ESTENSIONI_DI_MARCHIO or (
+        ufficiale = tld in ESTENSIONI_DI_MARCHIO or estensione in ESTENSIONI_RISERVATE or (
             nome_sito in nomi_ufficiali and estensione in ESTENSIONI_UFFICIALI
         )
         if not ufficiale:

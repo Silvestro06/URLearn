@@ -32,7 +32,10 @@ from backend.ml.caratteristiche_url import (
 )
 
 SEED = 42                    # "seme" dei numeri casuali: stesso seme = stessi risultati (RNF-23)
-FPR_SOSPETTO = 0.05          # al massimo 5% di falsi allarmi per il verdetto "Sospetto" (RNF-04)
+# RNF-04 consente al massimo il 5% di falsi allarmi per il SISTEMA INTERO. È un "budget" da
+# dividere: 4% al modello, così resta circa l'1% per le regole (versione 3.1). Con il 5% tutto
+# al modello, le regole portavano il totale oltre il limite (6,2% nella verifica dell'8 dicembre).
+FPR_SOSPETTO = 0.04
 FPR_PERICOLOSO = 0.01        # al massimo 1% di falsi allarmi per il verdetto "Pericoloso"
 
 FILE_DATASET = Path("ml/datasets/PhiUSIIL_Phishing_URL_Dataset.csv")
@@ -204,7 +207,7 @@ def main():
     info = {
         "creato_il": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "dataset": "PhiUSIIL Phishing URL Dataset (UCI id 967) + Tranco (posizioni 100.001-300.000)",
-        "versione": "3 - solo dominio registrato + legittimi Tranco 100k-300k (7 dicembre 2026)",
+        "versione": "3.1 - dominio registrato + legittimi Tranco 100k-300k, soglia Sospetto al 4% (8 dicembre 2026)",
         "dati": info_dati,
         "divisione": "70/15/15 per gruppi di dominio registrato (GroupShuffleSplit)",
         "seed": SEED,

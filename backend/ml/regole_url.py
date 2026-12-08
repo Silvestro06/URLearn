@@ -9,6 +9,10 @@ punycode scatta solo se il nome mescola alfabeti diversi.
 Versione 3 (7 dicembre 2026): corretti due errori (estensione .cloud scambiata per "icloud";
 marchi trovati dentro altre parole, es. "posted" -> "poste"); estensioni di marchio (.google);
 nuove regole email_nel_link e cartella_wordpress; altri servizi di hosting e accorciatori.
+Versione 3.1 (8 dicembre 2026): solo correzioni di FATTI, nessuna regola nuova: altri domini
+ufficiali dei marchi (es. media-amazon.com, onmicrosoft.com) ed estensioni riservate agli enti
+pubblici (.gov.it, .edu...). Nel modello, soglia "Sospetto" al 4% di falsi allarmi (vedi
+ml/addestra_modello_url.py).
 Ogni versione va verificata su dati NUOVI.
 """
 import re

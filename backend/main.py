@@ -85,7 +85,7 @@ def analizza(richiesta: RichiestaAnalisi, id_sessione: str = Depends(sessione_co
 
     salvata = db.salva_analisi(
         id_sessione, richiesta.url, richiesta.testo, esito["verdetto"], esito["punteggio"],
-        fattori=esito["segnali"],
+        fattori={"segnali": esito["segnali"], "spiegazione": esito["spiegazione"]},
     )
 
     return RisultatoAnalisi(

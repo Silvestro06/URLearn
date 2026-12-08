@@ -141,3 +141,21 @@ def test_marchio_non_trovato_dentro_altre_parole():
 def test_estensioni_di_proprieta_dei_marchi():
     assert estrai_caratteristiche("https://research.google/")["marchio_fuori_posto"] == 0
     assert estrai_caratteristiche("https://microsoft365.com/")["marchio_fuori_posto"] == 0
+
+
+# ---------- Versione 3.1: domini ufficiali ed estensioni riservate (8 dicembre) ----------
+
+def test_estensioni_riservate_agli_enti_pubblici():
+    assert estrai_caratteristiche("https://servizi.agenziaentrateriscossione.gov.it/")["marchio_fuori_posto"] == 0
+    assert estrai_caratteristiche("https://www.service-public.gouv.fr/")["marchio_fuori_posto"] == 0
+    # ma un sito qualsiasi con il nome dell'ente resta sospetto
+    assert estrai_caratteristiche("https://agenziaentrate-rimborsi.com/")["marchio_fuori_posto"] == 1
+
+
+def test_altri_domini_ufficiali_dei_marchi():
+    for url in ["https://m.media-amazon.com/", "https://mail.onmicrosoft.com/",
+                "https://login.microsoftonline.us/", "https://discordsays.com/"]:
+        assert estrai_caratteristiche(url)["marchio_fuori_posto"] == 0, url
+    # le imitazioni restano imitazioni
+    assert estrai_caratteristiche("https://facebook-hardware.com/")["marchio_fuori_posto"] == 1
+    assert estrai_caratteristiche("https://whatsapp-plus.info/")["marchio_fuori_posto"] == 1
