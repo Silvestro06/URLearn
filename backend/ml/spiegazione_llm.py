@@ -2,20 +2,24 @@
 
 COME GARANTIAMO CHE L'LLM NON INVENTI (RF-09):
   1. L'LLM non vede il messaggio: riceve solo un elenco di FATTI numerati (F0, F1...) presi
-     dall'analisi già fatta, più alcuni CONSIGLI (C1, C2...).
-  2. Per ogni frase deve dire su quali fatti si basa.
+     dall'analisi già fatta, in ordine di importanza, più alcuni CONSIGLI (C1, C2...).
+  2. Deve rispondere seguendo uno SCHEMA JSON obbligatorio: per ogni frase indica su quali fatti
+     si basa (può scegliere solo tra quelli esistenti) e sceglie un consiglio tra quelli dati.
   3. Un controllore automatico verifica ogni frase (verifica_frase): niente numeri, nomi,
      indirizzi o citazioni che non siano nei fatti; niente contraddizioni con il verdetto;
      la frase deve "parlare" dei fatti che cita. Le frasi che non passano vengono SCARTATE.
   4. Se non resta nessuna frase valida si riprova una volta; poi si usa un testo prefissato (RNF-18).
+  5. Il consiglio mostrato è sempre il testo ESATTO scritto da noi, mai una riformulazione.
 
-TEMPI (RNF-02): tutto deve concludersi entro TEMPO_MASSIMO secondi; poi si passa al testo prefissato.
+TEMPI (RNF-02): tutto si conclude entro TEMPO_MASSIMO secondi, qualunque cosa faccia l'LLM;
+poi si passa al testo prefissato.
 """
 import json
 import os
 import re
 import threading
 import time
+import urllib.error
 import urllib.request
 
 INDIRIZZO_OLLAMA = os.getenv("URLEARN_OLLAMA_URL", "http://localhost:11434")
@@ -28,6 +32,8 @@ FATTI_MASSIMI = 12
 # Quante richieste all'LLM possono essere in corso INSIEME: le altre aspettano il loro turno
 # (se l'attesa supera il tempo massimo, si usa il testo prefissato).
 _POSTI_LLM = threading.BoundedSemaphore(int(os.getenv("URLEARN_LLM_CONTEMPORANEI", "2")))
+# Le versioni molto vecchie di Ollama non accettano lo schema JSON: se succede, si passa a "json"
+_SCHEMA_SUPPORTATO = True
 
 FONTE_LLM = "assistente IA"
 FONTE_RISERVA = "testo automatico"
@@ -55,11 +61,13 @@ Devi spiegare il risultato di un'analisi GIÀ FATTA: non rifare l'analisi e non 
 
 Regole obbligatorie:
 1. Usa SOLO le informazioni scritte nei FATTI. Non aggiungere motivi, nomi, numeri, indirizzi o dettagli che non ci sono.
-2. Scrivi in italiano semplice, con frasi brevi, dando del tu al lettore. Evita i termini tecnici: se un fatto è tecnico, spiegalo con parole comuni.
-3. Scrivi da 2 a 4 frasi di spiegazione, partendo dai fatti più importanti. Poi scrivi 1 frase di consiglio, scelta tra i CONSIGLI.
-4. Per ogni frase indica in "fatti" gli identificativi dei fatti su cui si basa (es. ["F2"]). Per la frase di consiglio indica il consiglio usato (es. ["C1"]).
-5. Rispondi SOLO con un oggetto JSON in questo formato:
-{"frasi": [{"testo": "prima frase", "fatti": ["F0"]}, {"testo": "...", "fatti": ["F1", "F2"]}, {"testo": "frase di consiglio", "fatti": ["C1"]}]}"""
+2. I fatti sono in ordine di importanza: parti dai primi.
+3. Scrivi da 2 a 3 frasi brevi (al massimo 25 parole ciascuna), in un italiano corretto e semplice, dando del tu al lettore. Evita i termini tecnici: se un fatto è tecnico, spiegalo con parole comuni.
+4. Se riporti le parole del messaggio, mettile tra « ».
+5. Per ogni frase indica in "fatti" gli identificativi dei fatti su cui si basa (es. ["F1", "F3"]).
+6. In "consiglio" scegli l'identificativo del consiglio più adatto (es. "C2").
+Rispondi SOLO con un oggetto JSON in questo formato:
+{"spiegazione": [{"testo": "prima frase", "fatti": ["F0"]}, {"testo": "seconda frase", "fatti": ["F1", "F2"]}], "consiglio": "C1"}"""
 
 
 # ------------------------------------------------------------------ 1. I fatti
@@ -80,96 +88,184 @@ def _pezzi_evidenziati(segmenti: list[dict]) -> dict:
 
 
 def costruisci_fatti(esito: dict) -> tuple[list[dict], list[dict]]:
-    """Trasforma il risultato dell'analisi in un elenco di fatti numerati e di consigli."""
+    """Trasforma il risultato dell'analisi in un elenco di fatti numerati, IN ORDINE DI IMPORTANZA, e di consigli.
+
+    Ogni fatto riceve un "peso": per le regole sono i loro punti; per il modello di IA un valore fisso
+    in base alla forza del segnale. F0 (il verdetto) è sempre il primo.
+    """
     verdetto, punteggio = esito["verdetto"], esito["punteggio"]
     spiegazione = esito.get("spiegazione") or {"url": [], "testo": None, "bonus_concordanza": False}
-    fatti = [f"{APERTURE[verdetto]}: verdetto «{verdetto}», con un rischio di {punteggio} su 100."]
+    candidati = []  # coppie (peso, testo del fatto)
 
     for scheda in spiegazione["url"]:
         chi = "Il link che hai inserito" if scheda["origine"] == "indirizzo inserito" else "Un link contenuto nel messaggio"
-        fatti.append(f"{chi} è {scheda['indirizzo']} e ha un rischio di {scheda['punteggio']} su 100.")
+        candidati.append((3 + scheda["punteggio"] / 20,
+                          f"{chi} è {scheda['indirizzo']} e ha un rischio di {scheda['punteggio']} su 100."))
         pezzi = _pezzi_evidenziati(scheda["segmenti"])
         for segnale in esito["segnali"]:
             if segnale.get("origine") == scheda["origine"] and segnale["punti"] > 0:
                 dove = pezzi.get(segnale["descrizione"])
                 dettaglio = f" (nell'indirizzo: {', '.join('«' + p + '»' for p in dove)})" if dove else ""
-                fatti.append(f"Nel link: {_minuscola_iniziale(segnale['descrizione'])}{dettaglio}.")
+                candidati.append((segnale["punti"],
+                                  f"Nel link: {_minuscola_iniziale(segnale['descrizione'])}{dettaglio}."))
         if verdetto == "Sicuro":
             if scheda["punteggio_modello"] < 40:
-                fatti.append("Secondo il modello di IA, il nome del sito non ha caratteristiche tipiche dei siti truffa.")
+                candidati.append((5, "Secondo il modello di IA, il nome del sito non ha caratteristiche tipiche "
+                                     "dei siti truffa."))
         else:
             scelti = [f for f in scheda["fattori_modello"]
                       if f["effetto"] == "aumenta il rischio" and f["forza"] != "debole"]
             for fattore in scelti[:2]:
                 # per le caratteristiche sì/no il valore è sottinteso ("sì"); per i numeri lo mostriamo
                 valore = "" if fattore["valore"] in ("sì", "no") else f" ({fattore['valore']})"
-                fatti.append("Secondo il modello di IA, il nome del sito ha una caratteristica tipica dei siti truffa: "
-                             f"{_minuscola_iniziale(fattore['descrizione'])}{valore}.")
+                candidati.append((20 if fattore["forza"] == "forte" else 12,
+                                  "Secondo il modello di IA, il nome del sito ha una caratteristica tipica dei siti "
+                                  f"truffa: {_minuscola_iniziale(fattore['descrizione'])}{valore}."))
 
     testo = spiegazione.get("testo")
     if testo:
         if testo["punteggio_modello"] >= 40:
-            fatti.append("Secondo il modello di IA, il contenuto del messaggio somiglia a quello di messaggi truffa noti.")
+            candidati.append((25, "Secondo il modello di IA, il contenuto del messaggio somiglia a quello di "
+                                  "messaggi truffa noti."))
         for segnale in esito["segnali"]:
             if segnale.get("origine") == "testo" and segnale["punti"] > 0:
-                fatti.append(f"Nel testo: {_minuscola_iniziale(segnale['descrizione'])}.")
+                candidati.append((segnale["punti"], f"Nel testo: {_minuscola_iniziale(segnale['descrizione'])}."))
         for frase in testo["frasi"][:2]:
-            fatti.append(f"Secondo il modello di IA, la frase «{frase['testo'][:150].strip()}» è quella che più "
-                         "fa pensare a una truffa.")
+            candidati.append((min(frase["punti"], 30),
+                              f"Secondo il modello di IA, la frase «{frase['testo'][:150].strip()}» è quella che più "
+                              "fa pensare a una truffa."))
     if spiegazione.get("bonus_concordanza"):
-        fatti.append("Sia il link sia il testo del messaggio sono sospetti, e questo rafforza il verdetto.")
-    if len(fatti) == 1 + len(spiegazione["url"]) and verdetto == "Sicuro":
-        fatti.append("Non sono stati trovati segnali di allarme.")
+        candidati.append((8, "Sia il link sia il testo del messaggio sono sospetti, e questo rafforza il verdetto."))
+    if verdetto == "Sicuro" and not any(s["punti"] > 0 for s in esito["segnali"]):
+        candidati.append((4, "Non sono stati trovati segnali di allarme."))
 
-    fatti = fatti[:FATTI_MASSIMI]
+    candidati.sort(key=lambda candidato: candidato[0], reverse=True)  # i più importanti per primi
+    apertura = f"{APERTURE[verdetto]}: verdetto «{verdetto}», con un rischio di {punteggio} su 100."
+    testi = [apertura] + [testo_fatto for _, testo_fatto in candidati][: FATTI_MASSIMI - 1]
     consigli = CONSIGLI["sicuro" if verdetto == "Sicuro" else "a_rischio"]
-    return ([{"id": f"F{i}", "testo": t} for i, t in enumerate(fatti)],
+    return ([{"id": f"F{i}", "testo": t} for i, t in enumerate(testi)],
             [{"id": f"C{i + 1}", "testo": t} for i, t in enumerate(consigli)])
 
 
-def prepara_messaggi(fatti: list[dict], consigli: list[dict]) -> list[dict]:
+def schema_risposta(fatti: list[dict], consigli: list[dict]) -> dict:
+    """Lo SCHEMA JSON che la risposta dell'LLM deve rispettare (Ollama lo impone durante la scrittura).
+
+    "enum" = l'elenco dei soli valori ammessi: l'LLM non può citare fatti o consigli inesistenti.
+    """
+    return {
+        "type": "object",
+        "properties": {
+            "spiegazione": {
+                "type": "array", "minItems": 1, "maxItems": FRASI_MASSIME,
+                "items": {
+                    "type": "object",
+                    "properties": {
+                        "testo": {"type": "string"},
+                        "fatti": {"type": "array", "minItems": 1,
+                                  "items": {"type": "string", "enum": [f["id"] for f in fatti]}},
+                    },
+                    "required": ["testo", "fatti"],
+                },
+            },
+            "consiglio": {"type": "string", "enum": [c["id"] for c in consigli]},
+        },
+        "required": ["spiegazione", "consiglio"],
+    }
+
+
+def prepara_richiesta(fatti: list[dict], consigli: list[dict]) -> dict:
     elenco_fatti = "\n".join(f"{f['id']}: {f['testo']}" for f in fatti)
     elenco_consigli = "\n".join(f"{c['id']}: {c['testo']}" for c in consigli)
-    return [
-        {"role": "system", "content": ISTRUZIONI},
-        {"role": "user", "content": f"FATTI:\n{elenco_fatti}\n\nCONSIGLI:\n{elenco_consigli}"},
-    ]
+    return {
+        "messages": [
+            {"role": "system", "content": ISTRUZIONI},
+            {"role": "user", "content": f"FATTI (in ordine di importanza):\n{elenco_fatti}\n\nCONSIGLI:\n{elenco_consigli}"},
+        ],
+        "format": schema_risposta(fatti, consigli),
+    }
 
 
 # ------------------------------------------------------------------ 2. La chiamata all'LLM
 
-def chiedi_a_ollama(messaggi: list[dict], tempo_massimo: float) -> str:
+def chiedi_a_ollama(richiesta: dict, tempo_massimo: float) -> str:
+    """Manda la richiesta a Ollama e restituisce il testo della risposta."""
+    global _SCHEMA_SUPPORTATO
+    if not _SCHEMA_SUPPORTATO and isinstance(richiesta.get("format"), dict):
+        richiesta = {**richiesta, "format": "json"}
     corpo = json.dumps({
-        "model": MODELLO_LLM, "messages": messaggi, "stream": False, "format": "json",
+        "model": MODELLO_LLM, "stream": False, **richiesta,
         "keep_alive": "30m",  # tiene il modello caricato in memoria per 30 minuti: le risposte successive sono più rapide
-        "options": {"temperature": 0.2, "seed": 42, "num_predict": 400},
+        "options": {"temperature": 0.2, "seed": 42, "num_predict": 300},
     }).encode("utf-8")
-    richiesta = urllib.request.Request(f"{INDIRIZZO_OLLAMA}/api/chat", data=corpo,
-                                       headers={"Content-Type": "application/json"})
-    with urllib.request.urlopen(richiesta, timeout=tempo_massimo) as risposta:
-        return json.loads(risposta.read())["message"]["content"]
+    domanda = urllib.request.Request(f"{INDIRIZZO_OLLAMA}/api/chat", data=corpo,
+                                     headers={"Content-Type": "application/json"})
+    try:
+        with urllib.request.urlopen(domanda, timeout=tempo_massimo) as risposta:
+            return json.loads(risposta.read())["message"]["content"]
+    except urllib.error.HTTPError as errore:
+        if errore.code == 400 and isinstance(richiesta.get("format"), dict):
+            _SCHEMA_SUPPORTATO = False  # versione di Ollama senza schemi: riproviamo con il semplice "json"
+            return chiedi_a_ollama({**richiesta, "format": "json"}, tempo_massimo)
+        raise
+
+
+def _chiedi_con_scadenza(chiedi, richiesta: dict, secondi: float, posti: threading.BoundedSemaphore) -> str:
+    """Esegue la richiesta in un thread separato e smette di ASPETTARLA allo scadere dei secondi.
+
+    Così il tempo massimo è rispettato sempre, anche se la connessione si comporta in modo strano.
+    Il "posto" occupato presso l'LLM viene liberato solo quando la richiesta è davvero finita.
+    """
+    risultato = {}
+    finito = threading.Event()
+
+    def lavoro():
+        try:
+            risultato["risposta"] = chiedi(richiesta, secondi + 1)
+        except Exception as errore:  # noqa: BLE001 - l'errore viene riportato a chi aspetta
+            risultato["errore"] = errore
+        finally:
+            posti.release()
+            finito.set()
+
+    threading.Thread(target=lavoro, daemon=True).start()
+    if not finito.wait(secondi):
+        raise TimeoutError(f"nessuna risposta entro {secondi:.1f} secondi")
+    if "errore" in risultato:
+        raise risultato["errore"]
+    return risultato["risposta"]
 
 
 def riscalda_llm() -> None:
     """All'avvio del server carichiamo il modello nella scheda video, così la prima spiegazione è veloce."""
     try:
-        chiedi_a_ollama([{"role": "user", "content": "Rispondi solo: {}"}], tempo_massimo=120)
+        chiedi_a_ollama({"messages": [{"role": "user", "content": "Rispondi solo: ok"}]}, tempo_massimo=120)
         print(f"Assistente IA pronto ({MODELLO_LLM}).")
     except Exception as errore:  # noqa: BLE001 - non deve mai bloccare il server
         print(f"ATTENZIONE: assistente IA non disponibile ({errore}). Si useranno le spiegazioni automatiche.")
 
 
-def leggi_risposta(grezza: str) -> list[dict]:
-    """Dal JSON dell'LLM all'elenco [{testo, fatti}]. Tollera piccole imprecisioni di formato."""
+def _identificativo(valore) -> str:
+    return str(valore).strip("[] ").upper()
+
+
+def leggi_risposta(grezza: str) -> tuple[list[dict], str | None]:
+    """Dal JSON dell'LLM a (frasi [{testo, fatti}], identificativo del consiglio).
+
+    Tollera piccole imprecisioni e anche il formato precedente {"frasi": [...]}, in cui il consiglio
+    era una frase che citava solo un consiglio (C1, C2...).
+    """
     try:
         dati = json.loads(grezza)
     except (json.JSONDecodeError, TypeError):
-        return []
-    frasi = dati.get("frasi") if isinstance(dati, dict) else None
-    if not isinstance(frasi, list):
-        return []
-    risultato = []
-    for frase in frasi:
+        return [], None
+    if not isinstance(dati, dict):
+        return [], None
+    elenco = dati.get("spiegazione", dati.get("frasi"))
+    if not isinstance(elenco, list):
+        return [], None
+
+    frasi = []
+    for frase in elenco:
         if not isinstance(frase, dict) or not isinstance(frase.get("testo"), str):
             continue
         fatti = frase.get("fatti", [])
@@ -178,9 +274,16 @@ def leggi_risposta(grezza: str) -> list[dict]:
         testo = frase["testo"]
         fatti = list(fatti) + re.findall(r"\[([FC]\d+)\]", testo)  # identificativi scritti dentro il testo
         testo = re.sub(r"\s*\[[FC]\d+\]", "", testo).strip()
-        identificativi = [str(f).strip("[] ").upper() for f in fatti if str(f).strip("[] ")]
-        risultato.append({"testo": testo, "fatti": list(dict.fromkeys(identificativi))})
-    return risultato
+        if testo and testo[-1] not in ".!?…»\"":
+            testo += "."  # ogni frase deve finire con un segno di punteggiatura
+        identificativi = [_identificativo(f) for f in fatti if _identificativo(f)]
+        frasi.append({"testo": testo, "fatti": list(dict.fromkeys(identificativi))})
+
+    consiglio = _identificativo(dati["consiglio"]) if isinstance(dati.get("consiglio"), str) else None
+    solo_consigli = [f for f in frasi if f["fatti"] and all(i.startswith("C") for i in f["fatti"])]
+    if consiglio is None and solo_consigli:
+        consiglio = solo_consigli[0]["fatti"][0]
+    return [f for f in frasi if f not in solo_consigli], consiglio
 
 
 # ------------------------------------------------------------------ 3. Il controllore
@@ -277,7 +380,7 @@ def genera_spiegazione(esito: dict, chiedi=None, tempo_massimo: float | None = N
     scadenza = inizio + (tempo_massimo or TEMPO_MASSIMO)
     fatti, consigli = costruisci_fatti(esito)
     fatti_per_id = {f["id"]: f["testo"] for f in fatti + consigli}
-    messaggi = prepara_messaggi(fatti, consigli)
+    richiesta = prepara_richiesta(fatti, consigli)
     tentativi, proposte_totali, valide_totali = [], 0, 0
     risultato = None
 
@@ -287,19 +390,18 @@ def genera_spiegazione(esito: dict, chiedi=None, tempo_massimo: float | None = N
             break  # non c'è abbastanza tempo per (ri)provare
 
         # Aspettiamo il nostro turno: al massimo N richieste all'LLM nello stesso momento
-        if not _POSTI_LLM.acquire(timeout=max(rimasto - 0.5, 0.05)):
+        posti = _POSTI_LLM
+        if not posti.acquire(timeout=max(rimasto - 0.5, 0.05)):
             tentativi.append({"errore": "assistente occupato da altre richieste"})
             break
         try:
-            grezza = chiedi(messaggi, max(scadenza - time.monotonic(), 0.5))
+            grezza = _chiedi_con_scadenza(chiedi, richiesta, max(scadenza - time.monotonic(), 0.1), posti)
         except Exception as errore:  # noqa: BLE001 - qualsiasi problema -> testo di riserva
             tentativi.append({"errore": f"{type(errore).__name__}: {errore}"[:200]})
             break
-        finally:
-            _POSTI_LLM.release()  # liberiamo il posto in ogni caso
 
         # Controlliamo ogni frase proposta
-        proposte = leggi_risposta(grezza)
+        proposte, id_consiglio = leggi_risposta(grezza)
         valide, scartate = [], []
         for frase in proposte:
             motivo = verifica_frase(frase, fatti_per_id, esito["verdetto"])
@@ -309,22 +411,34 @@ def genera_spiegazione(esito: dict, chiedi=None, tempo_massimo: float | None = N
                 scartate.append({"testo": frase["testo"], "motivo": motivo})
         proposte_totali += len(proposte)
         valide_totali += len(valide)
-        tentativi.append({"proposte": len(proposte), "valide": len(valide), "scartate": scartate})
+        tentativo = {"proposte": len(proposte), "valide": len(valide), "scartate": scartate}
+        if not proposte:
+            tentativo["risposta"] = str(grezza)[:300]  # per capire cosa non andava
+        tentativi.append(tentativo)
 
         spiegazione = [f["testo"] for f in valide if any(i.startswith("F") for i in f["fatti"])][:FRASI_MASSIME]
         if spiegazione:  # almeno una frase valida basata sui fatti: va bene così
-            # Per il consiglio mostriamo il TESTO ESATTO del consiglio scelto dall'LLM (scritto da noi,
-            # quindi sempre corretto e adatto al verdetto), non una sua riformulazione.
-            scelto = next((f["fatti"][0] for f in valide if all(i.startswith("C") for i in f["fatti"])), "C1")
-            consiglio = fatti_per_id.get(scelto, consigli[0]["testo"])
+            # Il consiglio è il TESTO ESATTO scritto da noi (sempre corretto e adatto al verdetto)
+            consiglio = fatti_per_id[id_consiglio] if id_consiglio and id_consiglio.startswith("C") \
+                and id_consiglio in fatti_per_id else consigli[0]["testo"]
             risultato = {"fonte": FONTE_LLM, "frasi": spiegazione, "consiglio": consiglio}
             break
 
+    motivo_riserva = None
     if risultato is None:
+        if not tentativi:
+            motivo_riserva = "tempo insufficiente"
+        elif "errore" in tentativi[-1]:
+            motivo_riserva = tentativi[-1]["errore"]
+        elif tentativi[-1]["proposte"] == 0:
+            motivo_riserva = "risposta non leggibile"
+        else:
+            motivo_riserva = "nessuna frase valida"
         risultato = spiegazione_di_riserva(esito, fatti, consigli)
 
     return {
         **risultato,
+        "motivo_riserva": motivo_riserva,
         "frasi_scartate": proposte_totali - valide_totali,
         # FEDELTÀ (RNF-06): quota di frasi proposte dall'LLM che hanno superato il controllo
         "fedelta": round(valide_totali / proposte_totali, 3) if proposte_totali else None,

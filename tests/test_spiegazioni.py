@@ -93,3 +93,10 @@ def test_il_modello_evidenzia_solo_la_parte_precisa():
     assert e["verifica"] == ["modello:num_parole_sospette"]
     assert e["24"] == ["modello:num_cifre_nome"]
     assert e["poste"] == ["marchio_imitato"]  # il marchio lo evidenzia solo la regola, non anche il modello
+
+
+def test_le_abbreviazioni_non_spezzano_le_frasi():
+    # Trovato il 9 dicembre: "Conferma ordine n. 102-5543" veniva spezzata dopo "n."
+    testo = "Oggetto: Conferma ordine n. 102-5543. Gentile Sig. Rossi, grazie. A presto."
+    assert [testo[a:b] for a, b in dividi_in_frasi(testo)] == [
+        "Oggetto: Conferma ordine n. 102-5543.", "Gentile Sig. Rossi, grazie.", "A presto."]

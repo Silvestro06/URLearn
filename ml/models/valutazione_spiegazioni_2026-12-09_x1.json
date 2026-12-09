@@ -1,19 +1,24 @@
 {
-  "creato_il": "2026-12-09T16:56:38",
+  "creato_il": "2026-12-09T18:23:15",
   "modello_llm": "qwen2.5:7b",
   "tempo_massimo_s": 8.0,
   "contemporanei": 1,
-  "messaggi": 42,
-  "spiegazioni_assistente": 35,
+  "messaggi": 82,
+  "spiegazioni_assistente": 82,
   "tempi_s": {
-    "medio": 5.238484345240674,
-    "p95": 6.72851330001431,
-    "massimo": 6.931657000008272
+    "medio": 4.251831354877185,
+    "p95": 4.9032704199955335,
+    "massimo": 5.088906999997562
   },
   "entro_10_s": 1.0,
-  "fedelta": 1.0,
-  "frasi_proposte": 113,
-  "frasi_valide": 113,
-  "motivi_scarto": {},
-  "errori": {}
+  "fedelta": 0.9736842105263158,
+  "frasi_proposte": 152,
+  "frasi_valide": 148,
+  "motivi_scarto": {
+    "nomina qualcosa che non è nei fatti": 1,
+    "non parla dei fatti che cita": 2,
+    "allarma il lettore, ma il verdetto è «Sicuro»": 1
+  },
+  "errori": {},
+  "motivi_testo_automatico": {}
 }

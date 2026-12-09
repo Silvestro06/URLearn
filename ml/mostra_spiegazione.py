@@ -84,7 +84,12 @@ def mostra_assistente(esito: dict):
         print(f"\nTentativo {numero}: {tentativo['proposte']} frasi proposte, {tentativo['valide']} valide")
         for scartata in tentativo["scartate"]:
             print(f"   SCARTATA: {scartata['testo']!r}\n             motivo: {scartata['motivo']}")
+    for tentativo in r["tentativi"]:
+        if "risposta" in tentativo:
+            print(f"   Risposta non leggibile: {tentativo['risposta']!r}")
     print(f"\nFonte: {r['fonte']}  |  tempo: {r['secondi']} s  |  fedeltà: {r['fedelta']}")
+    if r["motivo_riserva"]:
+        print(f"Motivo del testo automatico: {r['motivo_riserva']}")
     print("\n" + " ".join(r["frasi"]))
     print(f"Consiglio: {r['consiglio']}")
 

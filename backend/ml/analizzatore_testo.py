@@ -23,11 +23,27 @@ PUNTI_FRASE_SOSPETTA = 5  # una frase "pesa" se toglierla abbassa il punteggio d
 _SEPARATORE_FRASI = re.compile(r"(?<=[.!?])\s+|\n+")
 
 
+# Abbreviazioni dopo le quali il punto NON chiude la frase ("ordine n. 102", "Sig. Rossi")
+ABBREVIAZIONI = {
+    "n.", "nr.", "num.", "es.", "ecc.", "sig.", "sig.ra", "sigg.", "dott.", "dott.ssa", "prof.", "prof.ssa",
+    "ing.", "avv.", "geom.", "tel.", "cell.", "fax.", "pag.", "art.", "cap.", "rif.", "prot.", "c.a.",
+    "s.p.a.", "s.r.l.", "mr.", "mrs.", "ms.", "dr.", "no.", "e.g.", "i.e.", "vs.", "etc.",
+}
+
+
+def _finisce_con_abbreviazione(pezzo: str) -> bool:
+    ultima = pezzo.split()[-1].lower() if pezzo.split() else ""
+    return ultima in ABBREVIAZIONI or bool(re.fullmatch(r"[a-zà-ÿ]\.", ultima))  # anche iniziali: "M. Rossi"
+
+
 def dividi_in_frasi(testo: str) -> list[tuple[int, int]]:
     """Posizioni (inizio, fine) delle frasi. Si divide solo dopo . ! ? seguiti da uno spazio, o a capo:
-    così i punti dentro i link (sito.it/pagina) e nei numeri (1.250,00) non spezzano la frase."""
+    così i punti dentro i link (sito.it/pagina) e nei numeri (1.250,00) non spezzano la frase.
+    Non si divide nemmeno dopo le abbreviazioni ("n.", "Sig.", "Dott."...)."""
     frasi, inizio = [], 0
     for separatore in _SEPARATORE_FRASI.finditer(testo):
+        if "\n" not in separatore.group() and _finisce_con_abbreviazione(testo[inizio:separatore.start()]):
+            continue
         frasi.append((inizio, separatore.start()))
         inizio = separatore.end()
     frasi.append((inizio, len(testo)))

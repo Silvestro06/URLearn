@@ -7,12 +7,21 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+  <a class="salta-al-contenuto" href="#contenuto">Vai al contenuto</a>
   <header class="intestazione">
-    <h1>URLearn</h1>
-    <p>Controlla se un link o un messaggio può essere una truffa (phishing).</p>
+    <a class="nome-sito" href="index.html">URLearn</a>
+    <nav aria-label="Sezioni del sito">
+      <ul class="menu">
+        <li><a href="index.html" aria-current="page">Analizza</a></li>
+        <li><a href="cronologia.html">Cronologia</a></li>
+      </ul>
+    </nav>
   </header>
 
-  <main class="contenitore">
+  <main id="contenuto" class="contenitore">
+    <h1>Controlla un link o un messaggio</h1>
+    <p class="sottotitolo">Scopri se può essere una truffa (phishing).</p>
+
     <form id="modulo-analisi" novalidate>
       <label for="campo-url">Indirizzo web (link)</label>
       <input id="campo-url" name="url" type="text" inputmode="url"
@@ -30,7 +39,14 @@
     <p id="messaggio-errore" class="errore" role="alert" hidden></p>
 
     <section id="risultato" class="risultato" aria-live="polite" hidden>
-      <h2>Risultato</h2>
+      <h2 id="titolo-risultato" tabindex="-1">Risultato</h2>
+
+      <!-- RF-14: compare quando il risultato viene dalla cronologia, senza rifare l'analisi -->
+      <div id="avviso-cronologia" class="avviso-cronologia" hidden>
+        <p id="avviso-cronologia-testo"></p>
+        <button type="button" id="pulsante-rianalizza" class="pulsante-secondario">Analizza di nuovo</button>
+      </div>
+
       <p class="riga-verdetto">
         <span id="risultato-badge" class="badge"></span>
         <span>Punteggio di rischio: <strong id="risultato-punteggio"></strong> su 100</span>
@@ -52,13 +68,19 @@
         nel dubbio, non cliccare e contatta l'azienda o l'ente usando i recapiti ufficiali.</p>
     </section>
 
-    <section class="cronologia">
-      <h2>Le tue ultime analisi</h2>
+    <section class="cronologia" aria-labelledby="titolo-ultime">
+      <h2 id="titolo-ultime">Le tue ultime analisi</h2>
       <p id="cronologia-vuota">Non hai ancora fatto nessuna analisi.</p>
-      <ul id="lista-cronologia"></ul>
+      <ul id="lista-cronologia" class="lista-cronologia"></ul>
+      <p id="link-cronologia" hidden><a href="cronologia.html">Vedi tutta la cronologia</a></p>
     </section>
   </main>
 
+  <footer class="piede">
+    <p>URLearn è un progetto universitario. <a href="privacy.html">Privacy e conservazione dei dati</a></p>
+  </footer>
+
+  <script src="js/comune.js"></script>
   <script src="js/spiegazione.js"></script>
   <script src="js/app.js"></script>
 </body>

@@ -113,11 +113,12 @@ def analizza(url: str | None, testo: str | None) -> dict:
     }
 
 
-def analizza_con_privacy(url: str | None, testo: str | None) -> tuple[dict, str | None, str | None, dict]:
-    """Nasconde i dati personali e POI analizza (RNF-16, RNF-17).
+def maschera_input(url: str | None, testo: str | None) -> tuple[str | None, str | None, dict]:
+    """Nasconde i dati personali in indirizzo e testo: è SEMPRE la prima operazione (RNF-16, RNF-17).
 
-    Restituisce (esito, url mascherato, testo mascherato, {tipo di dato nascosto: quanti}).
-    Tutto ciò che viene dopo (salvataggio, spiegazione dell'LLM, pagina) usa solo le versioni mascherate.
+    Restituisce (url mascherato, testo mascherato, {tipo di dato nascosto: quanti}).
+    Tutto ciò che viene dopo (controllo della cronologia, analisi, salvataggio, spiegazione
+    dell'LLM, pagina) usa solo le versioni mascherate.
     """
     nascosti = Counter()
     if url:
@@ -126,4 +127,13 @@ def analizza_con_privacy(url: str | None, testo: str | None) -> tuple[dict, str 
     if testo:
         testo, conteggi = maschera_dati_personali(testo)
         nascosti.update(conteggi)
-    return analizza(url, testo), url, testo, dict(nascosti)
+    return url, testo, dict(nascosti)
+
+
+def analizza_con_privacy(url: str | None, testo: str | None) -> tuple[dict, str | None, str | None, dict]:
+    """Nasconde i dati personali e POI analizza (usata dagli script di valutazione in ml/).
+
+    Restituisce (esito, url mascherato, testo mascherato, {tipo di dato nascosto: quanti}).
+    """
+    url, testo, nascosti = maschera_input(url, testo)
+    return analizza(url, testo), url, testo, nascosti

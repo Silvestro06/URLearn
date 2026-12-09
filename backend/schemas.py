@@ -11,6 +11,9 @@ TESTO_MIN = 10
 class RichiestaAnalisi(BaseModel):
     url: str | None = None
     testo: str | None = None
+    # RF-14: se lo stesso contenuto è già nella cronologia, il server mostra il risultato salvato.
+    # Con forza_nuova = true rifà comunque l'analisi (pulsante "Analizza di nuovo").
+    forza_nuova: bool = False
 
     @field_validator("url")
     @classmethod
@@ -116,8 +119,11 @@ class RisultatoAnalisi(BaseModel):
     spiegazione: Spiegazione | None = None
     dati_nascosti: dict[str, int] = {}               # dati personali nascosti, es. {"telefono": 1}
     descrizione_dati_nascosti: str | None = None      # es. "1 numero di telefono"
-    spiegazione_llm_stato: str = "in_preparazione"   # la spiegazione dell'assistente arriva dopo
+    # Stato della spiegazione dell'assistente, che arriva dopo: "in_preparazione", "pronta",
+    # "interrotta" (il server si era fermato) o "non_richiesta" (analisi fatte prima della Tappa 7)
+    spiegazione_llm_stato: str = "in_preparazione"
     avviso: str | None = None
+    da_cronologia: bool = False   # RF-14: true = risultato SALVATO, mostrato senza rifare l'analisi
 
 
 class VoceCronologia(BaseModel):
@@ -127,6 +133,19 @@ class VoceCronologia(BaseModel):
     punteggio: int
     url: str | None
     testo: str | None
+
+
+class PaginaCronologia(BaseModel):
+    """Una pagina della cronologia (RF-12)."""
+    voci: list[VoceCronologia]
+    totale: int        # quante analisi rispettano i filtri, in tutte le pagine
+    pagina: int        # la pagina mostrata (la prima è 1)
+    pagine: int        # quante pagine ci sono in tutto
+    per_pagina: int
+
+
+class EsitoSvuotamento(BaseModel):
+    eliminate: int     # quante analisi sono state eliminate (RF-15)
 
 
 class SpiegazioneAssistente(BaseModel):

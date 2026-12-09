@@ -34,7 +34,7 @@ from backend.ml.punteggio import (
     SOGLIA_SOSPETTO, probabilita_a_punteggio, punteggio_con_regole, verdetto_da_punteggio,
 )
 from backend.ml.regole_testo import segnali_testo
-from ml.carica_testi import carica_test_italiano, carica_tutti
+from ml.carica_testi import carica_test_italiano, carica_tutti, file_di_test
 
 SEED = 42
 FPR_SOSPETTO = 0.05
@@ -43,9 +43,8 @@ NOME_MODELLO_EMBEDDING = "sentence-transformers/paraphrase-multilingual-MiniLM-L
 
 CARTELLA_MODELLI = Path("ml/models")
 FILE_CACHE = Path("ml/datasets/cache_embedding_testi.joblib")
-# Test in italiano: v1 scritto a mano (già usato per decidere le correzioni della versione 2),
-# v2 raccolto da messaggi REALI (se presente: è il test davvero indipendente della versione 2).
-FILE_TEST_ITALIANI = [Path("ml/dati_test/testi_italiani.csv"), Path("ml/dati_test/testi_italiani_v2.csv")]
+# Test in italiano (vedi ml/carica_testi.py): v1 scritto da Claude (già usato per decidere le correzioni),
+# v2 scritto/raccolto dal team (se presente: è il test INDIPENDENTE).
 SOMIGLIANZA_SOSPETTA = 0.90  # se un testo di addestramento è così simile a uno di test, lo segnaliamo
 
 
@@ -203,7 +202,7 @@ def main():
         print(riga(fonte[:34], m))
 
     risultati_italiano = {}
-    for numero, file_test in enumerate([f for f in FILE_TEST_ITALIANI if f.exists()], start=6):
+    for numero, file_test in enumerate(file_di_test(), start=6):
         risultati_italiano[file_test.name] = prova_italiano(
             numero, file_test, codificatore, classificatore, confronto,
             soglia_sospetto, soglia_pericoloso, soglia_confronto, dati, tutti_vettori,
@@ -220,7 +219,7 @@ def main():
             "email": "Zenodo 8339691 (Champa et al., 2024), file Nazario_5.csv e Nigerian_5.csv, CC BY 4.0",
             "sms": "UCI SMS Spam Collection (id 228)",
             "sintetici": "ml/datasets/testi_sintetici.csv, generati con qwen2.5:7b (ml/genera_testi_sintetici.py)",
-            "test_italiano": [str(f) for f in FILE_TEST_ITALIANI if f.exists()],
+            "test_italiano": [str(f) for f in file_di_test()],
         },
         "testi_per_fonte": {
             f"{fonte} | {'phishing/spam' if classe else 'legittimi'}": int(quanti)

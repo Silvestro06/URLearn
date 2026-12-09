@@ -19,9 +19,8 @@ from backend.ml.analizzatore_testo import carica_modello_testo
 from backend.ml.analizzatore_url import carica_modello
 from backend.ml.punteggio import SOGLIA_SOSPETTO
 from backend.ml.regole_testo import estrai_link
-from ml.carica_testi import carica_test_italiano
+from ml.carica_testi import NOME_TEST_V2, carica_test_italiano, cerca_test_v2, file_di_test
 
-FILE_TEST = [Path("ml/dati_test/testi_italiani.csv"), Path("ml/dati_test/testi_italiani_v2.csv")]
 
 
 def titolo(testo):
@@ -93,11 +92,11 @@ def main():
     carica_modello()
     carica_modello_testo()
     rapporto = {"creato_il": datetime.now(timezone.utc).isoformat(timespec="seconds")}
-    for percorso in FILE_TEST:
-        if percorso.exists():
-            rapporto[percorso.name] = valuta_file(percorso)
-        else:
-            print(f"\n(File {percorso} non trovato: saltato)")
+    for percorso in file_di_test():
+        rapporto[percorso.name] = valuta_file(percorso)
+    if cerca_test_v2() is None:
+        print(f"\n(Test v2 non trovato in ml/dati_test: nessun file il cui nome inizia con '{NOME_TEST_V2}'. "
+              "Per controllare: python -m ml.carica_testi)")
     data = datetime.now().strftime("%Y-%m-%d")
     destinazione = Path(f"ml/models/valutazione_messaggi_{data}.json")
     destinazione.write_text(json.dumps(rapporto, indent=2, ensure_ascii=False), encoding="utf-8")

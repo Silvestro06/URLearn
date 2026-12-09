@@ -23,9 +23,8 @@ from backend.ml import analisi_combinata
 from backend.ml.analizzatore_testo import carica_modello_testo
 from backend.ml.analizzatore_url import carica_modello
 from backend.ml.spiegazione_llm import FONTE_LLM, MODELLO_LLM, TEMPO_MASSIMO, genera_spiegazione, riscalda_llm
-from ml.carica_testi import carica_test_italiano
+from ml.carica_testi import carica_test_italiano, file_di_test
 
-FILE_TEST = [Path("ml/dati_test/testi_italiani.csv"), Path("ml/dati_test/testi_italiani_v2.csv")]
 
 
 def spiega(testo: str) -> dict:
@@ -47,7 +46,7 @@ def main():
     carica_modello_testo()
     riscalda_llm()
 
-    testi = pd.concat([carica_test_italiano(f) for f in FILE_TEST if f.exists()], ignore_index=True)
+    testi = pd.concat([carica_test_italiano(f) for f in file_di_test()], ignore_index=True)
     if scelte.contemporanei > 1:
         testi = testi.head(scelte.contemporanei)
         print(f"\nInvio di {len(testi)} richieste CONTEMPORANEAMENTE...")
@@ -63,6 +62,7 @@ def main():
     valide = sum(t.get("valide", 0) for r in risultati for t in r["tentativi"])
     motivi = Counter(s["motivo"].split(":")[0] for r in risultati for t in r["tentativi"] for s in t.get("scartate", []))
     errori = Counter(t["errore"].split(":")[0] for r in risultati for t in r["tentativi"] if "errore" in t)
+    motivi_riserva = Counter((r["motivo_riserva"] or "").split(":")[0] for r in risultati if r["fonte"] != FONTE_LLM)
 
     print("\n" + "=" * 70 + f"\nRISULTATI ({MODELLO_LLM}, tempo massimo {TEMPO_MASSIMO:.0f} s)\n" + "=" * 70)
     print(f"  Spiegazioni dell'assistente IA:   {len(dall_assistente)}/{len(risultati)} "
@@ -80,6 +80,13 @@ def main():
         print("  Errori di comunicazione con l'assistente:")
         for errore, quanti in errori.most_common():
             print(f"     {quanti:3d}  {errore}")
+    if motivi_riserva:
+        print("  Perché si è usato il testo automatico:")
+        for motivo, quanti in motivi_riserva.most_common():
+            print(f"     {quanti:3d}  {motivo}")
+        illeggibile = next((t["risposta"] for r in risultati for t in r["tentativi"] if "risposta" in t), None)
+        if illeggibile:
+            print(f"  Esempio di risposta non leggibile: {illeggibile[:200]!r}")
 
     if scelte.contemporanei == 1:
         print("\n" + "=" * 70 + "\nALCUNI ESEMPI (leggili: sono chiari? sono veri?)\n" + "=" * 70)
@@ -102,6 +109,21 @@ def main():
         "fedelta": valide / proposte if proposte else None, "frasi_proposte": proposte, "frasi_valide": valide,
         "motivi_scarto": dict(motivi), "errori": dict(errori),
     }
+    rapporto["motivi_testo_automatico"] = dict(motivi_riserva)
+    if scelte.contemporanei == 1:
+        # File per la VALUTAZIONE UMANA: aprilo con Excel e, per ogni spiegazione, scrivi nella colonna
+        # "corretta" sì oppure no (una frase falsa o fuorviante = no). Serve a misurare la fedeltà "vera".
+        tabella = pd.DataFrame({
+            "messaggio": [t[:200] for t in testi["testo"]],
+            "verdetto": [r["verdetto"] for r in risultati],
+            "fonte": [r["fonte"] for r in risultati],
+            "spiegazione": [" ".join(r["frasi"]) for r in risultati],
+            "consiglio": [r["consiglio"] for r in risultati],
+            "corretta": "", "note": "",
+        })
+        file_csv = Path("ml/models", f"spiegazioni_da_valutare_{datetime.now():%Y-%m-%d}.csv")
+        tabella.to_csv(file_csv, index=False, sep=";", encoding="utf-8-sig")
+        print(f"File per la valutazione umana: {file_csv}")
     nome = f"valutazione_spiegazioni_{datetime.now():%Y-%m-%d}_x{scelte.contemporanei}.json"
     Path("ml/models", nome).write_text(json.dumps(rapporto, indent=2, ensure_ascii=False), encoding="utf-8")
     print(f"\nRapporto salvato in ml/models/{nome}")

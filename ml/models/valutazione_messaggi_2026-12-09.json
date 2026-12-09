@@ -1,5 +1,5 @@
 {
-  "creato_il": "2026-12-09T15:51:29+00:00",
+  "creato_il": "2026-12-09T17:17:10+00:00",
   "testi_italiani.csv": {
     "solo_testo": {
       "recall": 0.9,
@@ -62,9 +62,76 @@
       "veri_negativi": 11
     },
     "tempi_ms": {
-      "medio": 28.638847619211965,
-      "p95": 41.53845499386079,
-      "massimo": 70.71250001899898
+      "medio": 27.111245235400496,
+      "p95": 40.4524799901992,
+      "massimo": 49.201899993931875
+    }
+  },
+  "testi_italiani_v2.csv": {
+    "solo_testo": {
+      "recall": 0.75,
+      "fpr": 0.35,
+      "phishing": 20,
+      "legittimi": 20,
+      "veri_positivi": 15,
+      "falsi_negativi": 5,
+      "falsi_positivi": 7,
+      "veri_negativi": 13
+    },
+    "sistema_completo": {
+      "recall": 0.8,
+      "fpr": 0.35,
+      "phishing": 20,
+      "legittimi": 20,
+      "veri_positivi": 16,
+      "falsi_negativi": 4,
+      "falsi_positivi": 7,
+      "veri_negativi": 13
+    },
+    "messaggi CON link": {
+      "recall": 1.0,
+      "fpr": 0.5,
+      "phishing": 3,
+      "legittimi": 2,
+      "veri_positivi": 3,
+      "falsi_negativi": 0,
+      "falsi_positivi": 1,
+      "veri_negativi": 1
+    },
+    "messaggi SENZA link": {
+      "recall": 0.7647058823529411,
+      "fpr": 0.3333333333333333,
+      "phishing": 17,
+      "legittimi": 18,
+      "veri_positivi": 13,
+      "falsi_negativi": 4,
+      "falsi_positivi": 6,
+      "veri_negativi": 12
+    },
+    "tipo email": {
+      "recall": 0.9,
+      "fpr": 0.2,
+      "phishing": 10,
+      "legittimi": 10,
+      "veri_positivi": 9,
+      "falsi_negativi": 1,
+      "falsi_positivi": 2,
+      "veri_negativi": 8
+    },
+    "tipo sms": {
+      "recall": 0.7,
+      "fpr": 0.5,
+      "phishing": 10,
+      "legittimi": 10,
+      "veri_positivi": 7,
+      "falsi_negativi": 3,
+      "falsi_positivi": 5,
+      "veri_negativi": 5
+    },
+    "tempi_ms": {
+      "medio": 26.445757502369815,
+      "p95": 42.15256500756366,
+      "massimo": 50.38659999263473
     }
   }
 }

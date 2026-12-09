@@ -36,6 +36,11 @@ ESITO = {
 }
 
 
+@pytest.fixture(autouse=True)
+def posti_nuovi(monkeypatch):
+    monkeypatch.setattr(sl, "_POSTI_LLM", threading.BoundedSemaphore(2))
+
+
 def fatti_e_mappa(esito=ESITO):
     fatti, consigli = sl.costruisci_fatti(esito)
     return fatti, consigli, {f["id"]: f["testo"] for f in fatti + consigli}
@@ -45,8 +50,9 @@ def id_del_fatto(fatti, pezzo):
     return next(f["id"] for f in fatti if pezzo in f["testo"])
 
 
-def risposta(*frasi):
-    return json.dumps({"frasi": [{"testo": t, "fatti": f} for t, f in frasi]})
+def risposta(*frasi, consiglio="C1"):
+    """Una risposta dell'LLM nel formato richiesto dallo schema."""
+    return json.dumps({"spiegazione": [{"testo": t, "fatti": f} for t, f in frasi], "consiglio": consiglio})
 
 
 # ---------------------------------------------------------------- fatti
@@ -61,6 +67,16 @@ def test_i_fatti_riassumono_l_analisi():
     assert any("«Il tuo conto è stato sospeso.»" in t for t in testi)  # la frase sospetta
     assert any("rafforza il verdetto" in t for t in testi)     # concordanza
     assert [c["id"] for c in consigli] == ["C1", "C2", "C3"]
+
+
+def test_i_fatti_sono_in_ordine_di_importanza():
+    fatti, _, _ = fatti_e_mappa()
+    testi = [f["testo"] for f in fatti]
+    # la regola sul marchio (35 punti) viene prima della frase sospetta (30), che viene prima dell'urgenza (10)
+    marchio = next(i for i, t in enumerate(testi) if "«poste»" in t)
+    frase = next(i for i, t in enumerate(testi) if "«Il tuo conto" in t)
+    urgenza = next(i for i, t in enumerate(testi) if "«entro 24 ore»" in t)
+    assert 0 < marchio < frase < urgenza
 
 
 # ---------------------------------------------------------------- controllore
@@ -91,21 +107,27 @@ def test_controllore_riferimenti_mancanti_o_inventati():
     assert "inesistenti" in sl.verifica_frase({"testo": "Il sito è falso.", "fatti": ["F99"]}, mappa, "Pericoloso")
 
 
-def test_lettura_tollerante_della_risposta():
-    grezza = json.dumps({"frasi": [{"testo": "Prima [F1].", "fatti": "F0, F2"}, {"testo": 5}, "ciao"]})
-    assert sl.leggi_risposta(grezza) == [{"testo": "Prima.", "fatti": ["F0", "F2", "F1"]}]
-    assert sl.leggi_risposta("non è JSON") == []
-    assert sl.leggi_risposta(json.dumps({"altro": 1})) == []
+def test_lettura_della_risposta():
+    grezza = json.dumps({"spiegazione": [{"testo": "Uno senza punto", "fatti": ["f1"]}], "consiglio": "c2"})
+    assert sl.leggi_risposta(grezza) == ([{"testo": "Uno senza punto.", "fatti": ["F1"]}], "C2")
+
+
+def test_lettura_tollerante_anche_del_formato_precedente():
+    grezza = json.dumps({"frasi": [{"testo": "Prima [F1].", "fatti": "F0, F2"}, {"testo": 5}, "ciao",
+                                   {"testo": "Contatta l'azienda.", "fatti": ["C2"]}]})
+    assert sl.leggi_risposta(grezza) == ([{"testo": "Prima.", "fatti": ["F0", "F2", "F1"]}], "C2")
+    assert sl.leggi_risposta("non è JSON") == ([], None)
+    assert sl.leggi_risposta(json.dumps({"altro": 1})) == ([], None)
 
 
 # ---------------------------------------------------------------- spiegazione completa
 
 def test_spiegazione_dell_llm_tutta_valida():
     fatti, _, _ = fatti_e_mappa()
-    llm = lambda messaggi, tempo: risposta(  # noqa: E731
+    llm = lambda richiesta, tempo: risposta(  # noqa: E731
         ("Il link usa il nome «poste», ma non è il sito ufficiale.", [id_del_fatto(fatti, "«poste»")]),
         ("Ti mette fretta chiedendoti di agire «entro 24 ore».", [id_del_fatto(fatti, "«entro 24 ore»")]),
-        ("Non cliccare sui link del messaggio e non rispondere.", ["C1"]),
+        consiglio="C1",
     )
     r = sl.genera_spiegazione(ESITO, chiedi=llm)
     assert r["fonte"] == sl.FONTE_LLM
@@ -147,6 +169,7 @@ def test_testo_di_riserva_se_l_llm_non_risponde():
     assert r["frasi"][1].startswith("Il segnale più importante: compare il nome di un marchio noto")
     assert "recapiti ufficiali" in r["consiglio"]
     assert r["fedelta"] is None and "Connection refused" in r["tentativi"][0]["errore"]
+    assert "Connection refused" in r["motivo_riserva"]
 
 
 def test_senza_tempo_sufficiente_non_si_chiama_nemmeno_l_llm():
@@ -163,6 +186,7 @@ def test_verdetto_sicuro():
     assert "allarma" in sl.verifica_frase({"testo": "Il messaggio è una truffa.", "fatti": ["F0"]}, mappa, "Sicuro")
     r = sl.genera_spiegazione(esito, chiedi=lambda m, t: "{}")
     assert r["fonte"] == sl.FONTE_RISERVA and r["consiglio"].startswith("Resta comunque prudente")
+    assert r["motivo_riserva"] == "risposta non leggibile" and r["tentativi"][0]["risposta"] == "{}"
 
 
 # ---------------------------------------------------------------- vera richiesta HTTP (server finto)
@@ -203,8 +227,11 @@ def test_richiesta_vera_a_un_server_finto(monkeypatch):
         server.shutdown()
     assert r["fonte"] == sl.FONTE_LLM
     richiesta = ricevute[0]
-    assert richiesta["format"] == "json" and richiesta["stream"] is False
+    assert richiesta["stream"] is False
     assert "F0:" in richiesta["messages"][1]["content"]  # l'LLM riceve i fatti numerati
+    schema = richiesta["format"]  # lo schema JSON obbligatorio, con i soli identificativi ammessi
+    assert schema["properties"]["consiglio"]["enum"] == ["C1", "C2", "C3"]
+    assert "F0" in schema["properties"]["spiegazione"]["items"]["properties"]["fatti"]["items"]["enum"]
 
 
 def test_llm_troppo_lento(monkeypatch):
@@ -220,9 +247,54 @@ def test_llm_troppo_lento(monkeypatch):
 
 def test_il_consiglio_mostrato_e_sempre_quello_scritto_da_noi():
     fatti, consigli, _ = fatti_e_mappa()
-    llm = lambda messaggi, tempo: risposta(  # noqa: E731
+    llm = lambda richiesta, tempo: risposta(  # noqa: E731
         ("Il link usa il nome «poste», ma non è il sito ufficiale.", [id_del_fatto(fatti, "«poste»")]),
-        ("Contatta l'azienda usando solo i suoi recapiti ufficiali.", ["C2"]),  # riformulazione dell'LLM
+        consiglio="C2",
     )
     r = sl.genera_spiegazione(ESITO, chiedi=llm)
-    assert r["consiglio"] == consigli[1]["testo"]  # viene mostrato il testo originale di C2
+    assert r["consiglio"] == consigli[1]["testo"]  # il testo originale di C2
+
+
+def test_la_scadenza_e_rispettata_anche_se_l_llm_resta_bloccato():
+    def llm_bloccato(richiesta, tempo):
+        time.sleep(3)
+        return "{}"
+    inizio = time.monotonic()
+    r = sl.genera_spiegazione(ESITO, chiedi=llm_bloccato, tempo_massimo=1.2)
+    assert time.monotonic() - inizio < 1.8
+    assert r["fonte"] == sl.FONTE_RISERVA and "TimeoutError" in r["motivo_riserva"]
+
+
+def test_ollama_senza_schema_si_usa_il_json_semplice(monkeypatch):
+    """Le versioni vecchie di Ollama rifiutano lo schema (errore 400): si riprova con "json"."""
+    fatti, _, _ = fatti_e_mappa()
+    contenuto = risposta(("Il link usa il nome «poste», ma non è il sito ufficiale.", [id_del_fatto(fatti, "«poste»")]))
+    formati = []
+
+    class Gestore(BaseHTTPRequestHandler):
+        def do_POST(self):  # noqa: N802
+            dati = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+            formati.append(dati["format"])
+            if isinstance(dati["format"], dict):
+                self.send_response(400)
+                self.end_headers()
+                self.wfile.write(b'{"error": "invalid format"}')
+                return
+            corpo = json.dumps({"message": {"content": contenuto}}).encode()
+            self.send_response(200)
+            self.end_headers()
+            self.wfile.write(corpo)
+
+        def log_message(self, *argomenti):
+            pass
+
+    server = ThreadingHTTPServer(("127.0.0.1", 0), Gestore)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    monkeypatch.setattr(sl, "INDIRIZZO_OLLAMA", f"http://127.0.0.1:{server.server_address[1]}")
+    monkeypatch.setattr(sl, "_SCHEMA_SUPPORTATO", True)
+    try:
+        r = sl.genera_spiegazione(ESITO)
+    finally:
+        server.shutdown()
+    assert r["fonte"] == sl.FONTE_LLM
+    assert isinstance(formati[0], dict) and formati[1] == "json"

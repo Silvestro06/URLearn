@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cronologia – URLearn</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="salta-al-contenuto" href="#contenuto">Vai al contenuto</a>
+  <header class="intestazione">
+    <a class="nome-sito" href="index.html">URLearn</a>
+    <nav aria-label="Sezioni del sito">
+      <ul class="menu">
+        <li><a href="index.html">Analizza</a></li>
+        <li><a href="cronologia.html" aria-current="page">Cronologia</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="contenuto" class="contenitore">
+    <h1>La tua cronologia</h1>
+    <p class="sottotitolo">Le analisi fatte da questo browser. Si cancellano da sole dopo 90 giorni
+      (<a href="privacy.html">perché?</a>), ma puoi eliminarle prima quando vuoi.</p>
+
+    <!-- RF-12: filtri per verdetto e per intervallo di date -->
+    <form id="modulo-filtri" class="filtri" novalidate>
+      <fieldset>
+        <legend>Filtra le analisi</legend>
+        <div class="campi-filtri">
+          <div>
+            <label for="filtro-verdetto">Verdetto</label>
+            <select id="filtro-verdetto">
+              <option value="">Tutti</option>
+              <option value="Sicuro">Sicuro</option>
+              <option value="Sospetto">Sospetto</option>
+              <option value="Pericoloso">Pericoloso</option>
+            </select>
+          </div>
+          <div>
+            <label for="filtro-dal">Dal giorno</label>
+            <input type="date" id="filtro-dal">
+          </div>
+          <div>
+            <label for="filtro-al">Al giorno (compreso)</label>
+            <input type="date" id="filtro-al">
+          </div>
+        </div>
+        <div class="azioni">
+          <button type="submit">Applica i filtri</button>
+          <button type="button" id="pulsante-azzera" class="pulsante-secondario">Togli i filtri</button>
+        </div>
+      </fieldset>
+    </form>
+
+    <p id="messaggio-errore" class="errore" role="alert" hidden></p>
+    <p id="annuncio" class="annuncio" role="status"></p>
+
+    <section aria-labelledby="titolo-elenco">
+      <h2 id="titolo-elenco" tabindex="-1">Le analisi salvate</h2>
+      <p id="riepilogo" class="riepilogo"></p>
+      <ul id="lista-cronologia" class="lista-cronologia"></ul>
+
+      <nav id="paginazione" class="paginazione" aria-label="Pagine della cronologia" hidden>
+        <button type="button" id="pagina-precedente" class="pulsante-secondario">← Precedente</button>
+        <span id="pagina-corrente"></span>
+        <button type="button" id="pagina-successiva" class="pulsante-secondario">Successiva →</button>
+      </nav>
+    </section>
+
+    <!-- RF-15 e RNF-16: cancellazione di tutti i dati su richiesta -->
+    <section class="zona-eliminazione" aria-labelledby="titolo-eliminazione">
+      <h2 id="titolo-eliminazione">Elimina tutti i tuoi dati</h2>
+      <p>Elimina tutte le analisi salvate da questo browser, anche quelle nascoste dai filtri.
+        L'operazione non si può annullare.</p>
+      <button type="button" id="pulsante-svuota" class="pulsante-pericolo">Elimina tutta la cronologia</button>
+    </section>
+  </main>
+
+  <footer class="piede">
+    <p>URLearn è un progetto universitario. <a href="privacy.html">Privacy e conservazione dei dati</a></p>
+  </footer>
+
+  <script src="js/comune.js"></script>
+  <script src="js/cronologia.js"></script>
+</body>
+</html>

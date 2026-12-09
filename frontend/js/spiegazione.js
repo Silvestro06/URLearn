@@ -6,8 +6,9 @@
 // ACCESSIBILITÀ (RNF-09): le parti evidenziate hanno un colore, una sottolineatura con stile diverso
 // e un NUMERO che rimanda alla legenda. Così si capiscono anche senza distinguere i colori,
 // senza mouse e con un lettore di schermo.
-
-const ICONE_VERDETTO = { Sicuro: "✔", Sospetto: "⚠", Pericoloso: "✖" };
+//
+// Questo file serve a DUE pagine: index.html (nuova analisi) e analisi.html (analisi riaperta
+// dalla cronologia). Le icone dei verdetti (ICONE_VERDETTO) sono in comune.js.
 
 // Tipo di evidenziazione, in base ai motivi: decide colore e stile della sottolineatura
 function categoriaEvidenziazione(motivi) {
@@ -142,7 +143,7 @@ function testoComposizione(spiegazione) {
   return frase + ".";
 }
 
-// Funzione principale, chiamata da app.js
+// Funzione principale, chiamata da app.js e da analisi.js
 function disegnaVerdetto(dati) {
   const badge = document.getElementById("risultato-badge");
   badge.textContent = `${ICONE_VERDETTO[dati.verdetto] ?? ""} ${dati.verdetto}`;
@@ -216,4 +217,51 @@ function mostraAssistenteNonArrivato() {
   testo.textContent = "La spiegazione sta richiedendo più tempo del previsto. "
     + "Il verdetto e le parti evidenziate qui sotto sono comunque già completi.";
   testo.className = "";
+}
+
+// Per le analisi riaperte dalla cronologia che non hanno la spiegazione in parole semplici:
+// fatte prima della Tappa 7, oppure interrotte perché il server si era spento.
+function mostraAssistenteNonDisponibile() {
+  const testo = document.getElementById("assistente-testo");
+  testo.textContent = "Per questa analisi la spiegazione in parole semplici non è disponibile. "
+    + "Il verdetto e le parti evidenziate qui sotto sono comunque completi.";
+  testo.className = "";
+  document.getElementById("assistente-consiglio").hidden = true;
+  document.getElementById("assistente-fonte").textContent = "";
+}
+
+// ---------------------------------------------------------------- Attesa della spiegazione (Tappe 7-8)
+// La spiegazione dell'assistente si prepara DOPO il verdetto: la chiediamo al server ogni secondo
+// finché non è pronta (RNF-02). Per un'analisi riaperta dalla cronologia di solito è già pronta,
+// e arriva alla prima richiesta.
+
+const PAUSA_MS = 1000;
+const TENTATIVI_MASSIMI = 20;
+let analisiInAttesa = null; // l'analisi di cui stiamo aspettando la spiegazione
+
+const aspetta = (millisecondi) => new Promise((fatto) => setTimeout(fatto, millisecondi));
+
+async function attendiSpiegazione(idAnalisi) {
+  analisiInAttesa = idAnalisi;
+  mostraAssistenteInAttesa();
+  for (let tentativo = 0; tentativo < TENTATIVI_MASSIMI; tentativo++) {
+    if (tentativo > 0) await aspetta(PAUSA_MS);  // la prima volta chiediamo subito
+    if (analisiInAttesa !== idAnalisi) return;   // nel frattempo è partita un'altra analisi
+    const { ok, stato, dati } = await chiediAlServer(`/api/analyses/${idAnalisi}/spiegazione`);
+    if (analisiInAttesa !== idAnalisi) return;
+    if (stato === 404) {                          // l'analisi è stata eliminata nel frattempo
+      mostraAssistenteNonDisponibile();
+      return;
+    }
+    if (!ok) continue;                            // problema momentaneo: riproviamo al giro dopo
+    if (dati.stato === "pronta") {
+      mostraAssistente(dati);
+      return;
+    }
+    if (dati.stato === "non_richiesta" || dati.stato === "interrotta") {
+      mostraAssistenteNonDisponibile();
+      return;
+    }
+  }
+  if (analisiInAttesa === idAnalisi) mostraAssistenteNonArrivato();
 }

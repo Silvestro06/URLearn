@@ -1,100 +1,87 @@
+// Pagina principale (index.html): il modulo per analizzare e le ultime analisi.
+// Usa le funzioni di comune.js e spiegazione.js, caricati prima di questo file.
+
 // 1. Troviamo nella pagina gli elementi che ci servono
 const modulo = document.getElementById("modulo-analisi");
 const campoUrl = document.getElementById("campo-url");
 const campoTesto = document.getElementById("campo-testo");
 const pulsante = document.getElementById("pulsante-analizza");
+const pulsanteRianalizza = document.getElementById("pulsante-rianalizza");
 const boxErrore = document.getElementById("messaggio-errore");
 const boxRisultato = document.getElementById("risultato");
 
-// 2. Funzioni di aiuto per mostrare/nascondere errore e risultato
+let ultimaRichiesta = null; // cosa abbiamo chiesto l'ultima volta (serve per "Analizza di nuovo")
+
+// 2. Funzioni di aiuto per mostrare errore e risultato
 function mostraErrore(testo) {
   boxErrore.textContent = testo;
   boxErrore.hidden = false;
   boxRisultato.hidden = true;
 }
 
+// RF-14: se il risultato viene dalla cronologia, lo diciamo, e offriamo di rifare l'analisi
+function mostraAvvisoCronologia(dati) {
+  const avviso = document.getElementById("avviso-cronologia");
+  avviso.hidden = !dati.da_cronologia;
+  if (dati.da_cronologia) {
+    document.getElementById("avviso-cronologia-testo").textContent =
+      `Avevi già analizzato questo contenuto il ${formattaData(dati.creata_il)}: `
+      + "ecco il risultato salvato, senza ripetere l'analisi.";
+  }
+}
+
 function mostraRisultato(dati) {
   disegnaVerdetto(dati); // in spiegazione.js: badge, barra, schede con le parti evidenziate
   document.getElementById("risultato-avviso").textContent = dati.avviso ?? "";
+  mostraAvvisoCronologia(dati);
   boxErrore.hidden = true;
   boxRisultato.hidden = false;
-  attendiSpiegazione(dati.id); // la spiegazione dell'assistente arriva qualche secondo dopo
+  attendiSpiegazione(dati.id); // in spiegazione.js: la spiegazione dell'assistente arriva qualche secondo dopo
 }
 
-// 2a. Spiegazione dell'assistente: la chiediamo al server ogni secondo finché non è pronta (RNF-02)
-const PAUSA_MS = 1000;
-const TENTATIVI_MASSIMI = 20;
-let analisiInAttesa = null; // l'analisi di cui stiamo aspettando la spiegazione
-
-const aspetta = (millisecondi) => new Promise((fatto) => setTimeout(fatto, millisecondi));
-
-async function attendiSpiegazione(idAnalisi) {
-  analisiInAttesa = idAnalisi;
-  mostraAssistenteInAttesa();
-  for (let tentativo = 0; tentativo < TENTATIVI_MASSIMI; tentativo++) {
-    await aspetta(PAUSA_MS);
-    if (analisiInAttesa !== idAnalisi) return; // nel frattempo è partita un'altra analisi
-    try {
-      const risposta = await fetch(`/api/analyses/${idAnalisi}/spiegazione`);
-      if (!risposta.ok) continue;
-      const spiegazione = await risposta.json();
-      if (spiegazione.stato === "pronta") {
-        mostraAssistente(spiegazione);
-        return;
-      }
-    } catch (errore) {
-      // problema di rete momentaneo: riproviamo al giro successivo
-    }
-  }
-  if (analisiInAttesa === idAnalisi) mostraAssistenteNonArrivato();
-}
-
-// 2b. Cronologia: chiede al server le ultime analisi e le mostra in un elenco
+// 3. Le ultime 5 analisi, sotto il modulo (l'elenco completo è nella pagina Cronologia)
 const listaCronologia = document.getElementById("lista-cronologia");
 const cronologiaVuota = document.getElementById("cronologia-vuota");
+const linkCronologia = document.getElementById("link-cronologia");
 
-function formattaData(testoData) {
-  return new Date(testoData).toLocaleString("it-IT", {
-    day: "2-digit", month: "2-digit", year: "numeric",
-    hour: "2-digit", minute: "2-digit",
+async function caricaUltimeAnalisi() {
+  const { ok, dati } = await chiediAlServer("/api/history?per_pagina=5");
+  if (!ok) return; // se la cronologia non si carica, la pagina continua a funzionare lo stesso
+
+  listaCronologia.replaceChildren(); // svuota l'elenco prima di riempirlo
+  for (const voce of dati.voci) listaCronologia.append(creaVoceCronologia(voce));
+  cronologiaVuota.hidden = dati.totale > 0;
+  linkCronologia.hidden = dati.totale === 0;
+  linkCronologia.querySelector("a").textContent = `Vedi tutta la cronologia (${dati.totale} analisi)`;
+}
+
+caricaUltimeAnalisi(); // la carichiamo subito, all'apertura della pagina
+
+// 4. Invio della richiesta al server
+async function inviaAnalisi(corpo) {
+  pulsante.disabled = true;
+  pulsanteRianalizza.disabled = true;
+  pulsante.textContent = "Analisi in corso…";
+
+  const { ok, dati } = await chiediAlServer("/api/analyses", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(corpo),
   });
-}
-
-async function caricaCronologia() {
-  try {
-    const risposta = await fetch("/api/history");
-    if (!risposta.ok) return;
-    const voci = await risposta.json();
-
-    listaCronologia.replaceChildren(); // svuota l'elenco prima di riempirlo
-    cronologiaVuota.hidden = voci.length > 0;
-
-    for (const voce of voci) {
-      const riga = document.createElement("li");
-
-      const data = document.createElement("span");
-      data.className = "voce-data";
-      data.textContent = formattaData(voce.creata_il);
-
-      const verdetto = document.createElement("span");
-      verdetto.className = "voce-verdetto";
-      verdetto.textContent = `${voce.verdetto} (${voce.punteggio}/100)`;
-
-      const contenuto = document.createElement("span");
-      contenuto.className = "voce-contenuto";
-      contenuto.textContent = voce.url ?? voce.testo.slice(0, 80) + "…";
-
-      riga.append(data, verdetto, contenuto);
-      listaCronologia.append(riga);
-    }
-  } catch (errore) {
-    // Se la cronologia non si carica, la pagina continua a funzionare lo stesso
+  if (ok) {
+    mostraRisultato(dati);
+    caricaUltimeAnalisi(); // aggiorna l'elenco con la nuova analisi
+  } else {
+    mostraErrore(dati.errore);
   }
+
+  pulsante.disabled = false;
+  pulsanteRianalizza.disabled = false;
+  pulsante.textContent = "Analizza";
+  return ok;
 }
 
-caricaCronologia(); // la carichiamo subito, all'apertura della pagina
-
-// 3. Cosa succede quando l'utente preme "Analizza"
+// 5. Cosa succede quando l'utente preme "Analizza"
 modulo.addEventListener("submit", async (evento) => {
   evento.preventDefault(); // impedisce al browser di ricaricare la pagina
 
@@ -107,27 +94,14 @@ modulo.addEventListener("submit", async (evento) => {
     return;
   }
 
-  pulsante.disabled = true;
-  pulsante.textContent = "Analisi in corso…";
+  ultimaRichiesta = { url: url || null, testo: testo || null };
+  await inviaAnalisi(ultimaRichiesta);
+});
 
-  try {
-    const risposta = await fetch("/api/analyses", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ url: url || null, testo: testo || null }),
-    });
-    const dati = await risposta.json();
-
-    if (risposta.ok) {
-      mostraRisultato(dati);
-      caricaCronologia(); // aggiorna l'elenco con la nuova analisi
-    } else {
-      mostraErrore(dati.errore || "Si è verificato un errore. Riprova.");
-    }
-  } catch (errore) {
-    mostraErrore("Impossibile contattare il server. Controlla che sia acceso e riprova.");
-  } finally {
-    pulsante.disabled = false;
-    pulsante.textContent = "Analizza";
-  }
+// 6. "Analizza di nuovo" (RF-14): stessa richiesta, ma chiediamo al server di rifare l'analisi
+pulsanteRianalizza.addEventListener("click", async () => {
+  if (ultimaRichiesta === null) return;
+  const riuscita = await inviaAnalisi({ ...ultimaRichiesta, forza_nuova: true });
+  // il pulsante sparisce insieme all'avviso: spostiamo l'attenzione sul nuovo risultato
+  if (riuscita) document.getElementById("titolo-risultato").focus();
 });
