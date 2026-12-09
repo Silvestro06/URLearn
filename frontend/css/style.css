@@ -194,3 +194,41 @@ summary:focus-visible { outline: 3px solid #f2a900; outline-offset: 2px; }
 .fattori li { margin-bottom: 0.25rem; }
 .fattore-aumenta { color: #8b1014; }
 .fattore-riduce  { color: #1e6b3a; }
+
+/* ---------- Spiegazione dell'assistente e privacy (Tappa 7) ---------- */
+.aiuto { margin: 0; font-size: 0.9rem; }
+
+.avviso-privacy {
+  font-size: 0.95rem;
+  background: #eaf6ee;
+  border-left: 4px solid #1e6b3a;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.25rem;
+}
+
+.assistente {
+  background: #eef5fb;
+  border-left: 4px solid var(--primario);
+  border-radius: 0.375rem;
+  padding: 0.75rem 1rem;
+  margin-top: 1rem;
+}
+.assistente h3 { margin: 0 0 0.5rem; font-size: 1.1rem; }
+.assistente p { margin: 0.25rem 0; }
+.assistente-consiglio { margin-top: 0.5rem !important; }
+.assistente-fonte { font-size: 0.85rem; color: #3d4a5c; }
+
+/* Puntini animati mentre l'assistente scrive (fermi per chi preferisce meno movimento) */
+.assistente-attesa { font-style: italic; }
+.assistente-attesa::after {
+  content: "…";
+  display: inline-block;
+  animation: puntini 1.2s steps(4, end) infinite;
+  overflow: hidden;
+  vertical-align: bottom;
+  width: 0;
+}
+@keyframes puntini { to { width: 1.25em; } }
+@media (prefers-reduced-motion: reduce) {
+  .assistente-attesa::after { animation: none; width: auto; }
+}

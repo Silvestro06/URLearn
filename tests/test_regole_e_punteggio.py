@@ -55,3 +55,7 @@ def test_regole_versione_3():
     assert "cartella_wordpress" in codici("https://sito.com/wp-content/plugins/x/login.html")
     assert "hosting_gratuito" in codici("https://pagina123.gitbook.io/us")
     assert "accorciatore" in codici("https://goo.su/abc")
+
+
+def test_email_nel_link_anche_se_gia_nascosta():
+    assert "email_nel_link" in codici("https://sito.com/accesso/[EMAIL]")

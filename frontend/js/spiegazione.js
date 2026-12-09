@@ -152,6 +152,13 @@ function disegnaVerdetto(dati) {
   barra.style.width = `${dati.punteggio}%`;
   barra.className = `barra-riempimento barra-${dati.verdetto.toLowerCase()}`;
 
+  // Avviso sui dati personali nascosti (RNF-16, RNF-17)
+  const privacy = document.getElementById("avviso-privacy");
+  privacy.textContent = dati.descrizione_dati_nascosti
+    ? `Per proteggere la tua privacy abbiamo nascosto prima dell'analisi: ${dati.descrizione_dati_nascosti}.`
+    : "";
+  privacy.hidden = !dati.descrizione_dati_nascosti;
+
   const contenitore = document.getElementById("risultato-spiegazione");
   contenitore.replaceChildren();
   const spiegazione = dati.spiegazione;
@@ -164,4 +171,49 @@ function disegnaVerdetto(dati) {
   for (const link of inserito) contenitore.append(schedaLink(link));
   if (spiegazione.testo) contenitore.append(schedaTesto(spiegazione.testo));
   for (const link of nelTesto) contenitore.append(schedaLink(link));
+}
+
+
+// ---------------------------------------------------------------- Spiegazione dell'assistente (Tappa 7)
+
+function mostraAssistenteInAttesa() {
+  const testo = document.getElementById("assistente-testo");
+  testo.textContent = "L'assistente sta scrivendo la spiegazione";
+  testo.className = "assistente-attesa";
+  document.getElementById("assistente-consiglio").hidden = true;
+  document.getElementById("assistente-fonte").textContent = "";
+}
+
+function mostraAssistente(spiegazione) {
+  const testo = document.getElementById("assistente-testo");
+  testo.textContent = spiegazione.frasi.join(" ");
+  testo.className = "";
+
+  const consiglio = document.getElementById("assistente-consiglio");
+  consiglio.replaceChildren();
+  if (spiegazione.consiglio) {
+    const etichetta = document.createElement("strong");
+    etichetta.textContent = "Consiglio: ";
+    consiglio.append(etichetta, document.createTextNode(spiegazione.consiglio));
+  }
+  consiglio.hidden = !spiegazione.consiglio;
+
+  let fonte;
+  if (spiegazione.fonte === "assistente IA") {
+    fonte = "Scritta dall'assistente IA usando solo i segnali trovati dall'analisi.";
+    if (spiegazione.frasi_scartate > 0) {
+      fonte += ` ${spiegazione.frasi_scartate === 1 ? "Una frase non verificabile è stata scartata"
+        : `${spiegazione.frasi_scartate} frasi non verificabili sono state scartate`}.`;
+    }
+  } else {
+    fonte = "Spiegazione automatica: in questo momento l'assistente IA non è disponibile.";
+  }
+  document.getElementById("assistente-fonte").textContent = fonte;
+}
+
+function mostraAssistenteNonArrivato() {
+  const testo = document.getElementById("assistente-testo");
+  testo.textContent = "La spiegazione sta richiedendo più tempo del previsto. "
+    + "Il verdetto e le parti evidenziate qui sotto sono comunque già completi.";
+  testo.className = "";
 }

@@ -61,7 +61,7 @@ def segnali_resto_url(url: str) -> list[dict]:
          "L'indirizzo usa una porta di rete insolita"),
         ("senza_https", 1 - c["usa_https"], 10,
          "La connessione non è cifrata (manca HTTPS)"),
-        ("email_nel_link", int(bool(re.search(r"(e?mail=|[\w.+-]+@[\w-]+\.[a-z]{2,})", percorso_e_parametri))), 20,
+        ("email_nel_link", int(bool(re.search(r"(e?mail=|[\w.+-]+@[\w-]+\.[a-z]{2,}|\[email\])", percorso_e_parametri))), 20,
          "Il link contiene un indirizzo email: spesso serve a precompilare una finta pagina di accesso"),
         ("cartella_wordpress", int(bool(re.search(r"/wp-(admin|content|includes)/", percorso_e_parametri))), 10,
          "Il link punta dentro le cartelle tecniche di un sito WordPress, spesso violato per ospitare truffe"),

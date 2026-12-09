@@ -48,7 +48,7 @@ def valuta_file(percorso: Path) -> dict:
     punteggi, tempi = [], []
     for testo in dati["testo"]:
         inizio = time.perf_counter()
-        esito = analisi_combinata.analizza(None, testo)
+        esito, _, _, _ = analisi_combinata.analizza_con_privacy(None, testo)  # come sul sito
         tempi.append(time.perf_counter() - inizio)
         punteggi.append(esito)
     dati["punteggio"] = [e["punteggio"] for e in punteggi]

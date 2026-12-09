@@ -1,6 +1,9 @@
 """Analisi combinata (RF-05): URL inserito, testo, e link trovati DENTRO il testo -> un unico verdetto."""
 from backend.ml import analizzatore_testo, analizzatore_url
+from collections import Counter
+
 from backend.ml.caratteristiche_url import host_normalizzato
+from backend.ml.mascheramento import maschera_dati_personali, maschera_url
 from backend.ml.evidenziazioni import segmenta
 from backend.ml.punteggio import SOGLIA_SOSPETTO, combina_punteggi, verdetto_da_punteggio
 from backend.ml.regole_testo import ESPRESSIONE_LINK
@@ -108,3 +111,19 @@ def analizza(url: str | None, testo: str | None) -> dict:
         "segnali": segnali,
         "spiegazione": spiegazione,
     }
+
+
+def analizza_con_privacy(url: str | None, testo: str | None) -> tuple[dict, str | None, str | None, dict]:
+    """Nasconde i dati personali e POI analizza (RNF-16, RNF-17).
+
+    Restituisce (esito, url mascherato, testo mascherato, {tipo di dato nascosto: quanti}).
+    Tutto ciò che viene dopo (salvataggio, spiegazione dell'LLM, pagina) usa solo le versioni mascherate.
+    """
+    nascosti = Counter()
+    if url:
+        url, conteggi = maschera_url(url)
+        nascosti.update(conteggi)
+    if testo:
+        testo, conteggi = maschera_dati_personali(testo)
+        nascosti.update(conteggi)
+    return analizza(url, testo), url, testo, dict(nascosti)

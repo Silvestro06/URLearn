@@ -1,0 +1,19 @@
+{
+  "creato_il": "2026-12-09T16:56:38",
+  "modello_llm": "qwen2.5:7b",
+  "tempo_massimo_s": 8.0,
+  "contemporanei": 1,
+  "messaggi": 42,
+  "spiegazioni_assistente": 35,
+  "tempi_s": {
+    "medio": 5.238484345240674,
+    "p95": 6.72851330001431,
+    "massimo": 6.931657000008272
+  },
+  "entro_10_s": 1.0,
+  "fedelta": 1.0,
+  "frasi_proposte": 113,
+  "frasi_valide": 113,
+  "motivi_scarto": {},
+  "errori": {}
+}

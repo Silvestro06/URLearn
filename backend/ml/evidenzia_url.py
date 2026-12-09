@@ -89,7 +89,7 @@ def _posizioni_regola(id_regola: str, p: PartiUrl) -> list[tuple[int, int]]:
         fine = len(p.url.split("?")[0].split("#")[0])
         return [(ultima_barra + 1, fine)] if ultima_barra >= 0 and ultima_barra + 1 < fine else []
     if id_regola == "email_nel_link":
-        return p.cerca(r"e?mail=[^&#]*|[\w.+-]+@[\w-]+\.[a-z]{2,}", da=p.resto)
+        return p.cerca(r"e?mail=[^&#]*|[\w.+-]+@[\w-]+\.[a-z]{2,}|\[email\]", da=p.resto)
     if id_regola == "cartella_wordpress":
         return p.cerca(r"/wp-(?:admin|content|includes)/", da=p.resto)
     if id_regola == "parole_sospette_percorso":

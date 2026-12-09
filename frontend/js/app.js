@@ -18,6 +18,35 @@ function mostraRisultato(dati) {
   document.getElementById("risultato-avviso").textContent = dati.avviso ?? "";
   boxErrore.hidden = true;
   boxRisultato.hidden = false;
+  attendiSpiegazione(dati.id); // la spiegazione dell'assistente arriva qualche secondo dopo
+}
+
+// 2a. Spiegazione dell'assistente: la chiediamo al server ogni secondo finché non è pronta (RNF-02)
+const PAUSA_MS = 1000;
+const TENTATIVI_MASSIMI = 20;
+let analisiInAttesa = null; // l'analisi di cui stiamo aspettando la spiegazione
+
+const aspetta = (millisecondi) => new Promise((fatto) => setTimeout(fatto, millisecondi));
+
+async function attendiSpiegazione(idAnalisi) {
+  analisiInAttesa = idAnalisi;
+  mostraAssistenteInAttesa();
+  for (let tentativo = 0; tentativo < TENTATIVI_MASSIMI; tentativo++) {
+    await aspetta(PAUSA_MS);
+    if (analisiInAttesa !== idAnalisi) return; // nel frattempo è partita un'altra analisi
+    try {
+      const risposta = await fetch(`/api/analyses/${idAnalisi}/spiegazione`);
+      if (!risposta.ok) continue;
+      const spiegazione = await risposta.json();
+      if (spiegazione.stato === "pronta") {
+        mostraAssistente(spiegazione);
+        return;
+      }
+    } catch (errore) {
+      // problema di rete momentaneo: riproviamo al giro successivo
+    }
+  }
+  if (analisiInAttesa === idAnalisi) mostraAssistenteNonArrivato();
 }
 
 // 2b. Cronologia: chiede al server le ultime analisi e le mostra in un elenco

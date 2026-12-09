@@ -6,7 +6,7 @@ from backend.ml.punteggio import combina_punteggi
 
 def test_pulizia_del_testo():
     testo = "Scrivi a mario.rossi@enron.com   oppure vai su https://sito.it/a\n\nGrazie"
-    assert pulisci_testo(testo) == "Scrivi a [email] oppure vai su [link] Grazie"
+    assert pulisci_testo(testo) == "Scrivi a [EMAIL] oppure vai su [link] Grazie"
 
 
 def test_combinazione_dei_punteggi():

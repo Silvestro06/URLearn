@@ -114,6 +114,9 @@ class RisultatoAnalisi(BaseModel):
     punteggio_testo: int | None = None    # punteggio del testo, se c'è
     segnali: list[Segnale] = []
     spiegazione: Spiegazione | None = None
+    dati_nascosti: dict[str, int] = {}               # dati personali nascosti, es. {"telefono": 1}
+    descrizione_dati_nascosti: str | None = None      # es. "1 numero di telefono"
+    spiegazione_llm_stato: str = "in_preparazione"   # la spiegazione dell'assistente arriva dopo
     avviso: str | None = None
 
 
@@ -124,3 +127,12 @@ class VoceCronologia(BaseModel):
     punteggio: int
     url: str | None
     testo: str | None
+
+
+class SpiegazioneAssistente(BaseModel):
+    """La spiegazione in parole semplici (Tappa 7). Si chiede con GET /api/analyses/{id}/spiegazione."""
+    stato: str                         # "in_preparazione" oppure "pronta"
+    fonte: str | None = None           # "assistente IA" oppure "testo automatico"
+    frasi: list[str] = []
+    consiglio: str | None = None
+    frasi_scartate: int = 0            # frasi dell'LLM scartate dal controllore (RF-09)

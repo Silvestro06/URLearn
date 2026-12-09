@@ -19,8 +19,10 @@
              placeholder="es. https://www.esempio.it/accesso" autocomplete="off">
 
       <label for="campo-testo">Testo dell'email o dell'SMS <span class="facoltativo">(facoltativo)</span></label>
-      <textarea id="campo-testo" name="testo" rows="5"
+      <textarea id="campo-testo" name="testo" rows="5" aria-describedby="aiuto-testo"
                 placeholder="Incolla qui il messaggio che hai ricevuto"></textarea>
+      <p id="aiuto-testo" class="aiuto">I dati personali (numeri di telefono, email, IBAN, codici...)
+        vengono nascosti automaticamente prima dell'analisi.</p>
 
       <button type="submit" id="pulsante-analizza">Analizza</button>
     </form>
@@ -35,6 +37,15 @@
       </p>
       <div class="barra" aria-hidden="true"><div id="risultato-barra" class="barra-riempimento"></div></div>
       <p id="risultato-composizione" class="composizione"></p>
+      <p id="avviso-privacy" class="avviso-privacy" hidden></p>
+
+      <section id="assistente" class="assistente" aria-live="polite">
+        <h3>In parole semplici</h3>
+        <p id="assistente-testo"></p>
+        <p id="assistente-consiglio" class="assistente-consiglio" hidden></p>
+        <p id="assistente-fonte" class="assistente-fonte"></p>
+      </section>
+
       <div id="risultato-spiegazione"></div>
       <p id="risultato-avviso" class="avviso"></p>
       <p class="nota">Il verdetto è una stima probabilistica e può contenere errori:
