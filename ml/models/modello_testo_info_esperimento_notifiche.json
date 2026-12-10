@@ -1,0 +1,168 @@
+{
+  "creato_il": "2026-12-10T17:49:01+00:00",
+  "dataset": {
+    "email": "Zenodo 8339691 (Champa et al., 2024), file Nazario_5.csv e Nigerian_5.csv, CC BY 4.0",
+    "sms": "UCI SMS Spam Collection (id 228)",
+    "sintetici": "ml/datasets/testi_sintetici.csv, generati con qwen2.5:7b (ml/genera_testi_sintetici.py)",
+    "notifiche": "ml/datasets/notifiche_sintetiche.csv, generate con qwen2.5:7b (ml/genera_notifiche.py)",
+    "test_italiano": [
+      "ml\\dati_test\\testi_italiani.csv",
+      "ml\\dati_test\\testi_italiani_v2.csv"
+    ],
+    "test_finale_quasi_gemelli": 0
+  },
+  "testi_per_fonte": {
+    "SMS (spam/non spam) | legittimi": 4487,
+    "SMS (spam/non spam) | phishing/spam": 628,
+    "email Nazario (phishing) + email legittime | legittimi": 1498,
+    "email Nazario (phishing) + email legittime | phishing/spam": 1544,
+    "email truffa 'nigeriana' + email legittime | legittimi": 1667,
+    "email truffa 'nigeriana' + email legittime | phishing/spam": 3216,
+    "notifiche di servizi (Qwen, 2° giro) | legittimi": 187,
+    "notifiche di servizi (Qwen, 2° giro) | phishing/spam": 190,
+    "notifiche sintetiche (Qwen, 5 lingue) | legittimi": 120,
+    "notifiche sintetiche (Qwen, 5 lingue) | phishing/spam": 120
+  },
+  "seed": 42,
+  "modello_embedding": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+  "classificatore": "LogisticRegression(C=1.0), pesi bilanciati per fonte e classe",
+  "soglie": {
+    "sospetto": 0.5050300369725952,
+    "pericoloso": 0.8029358396993408
+  },
+  "risultati_test_inglese": {
+    "embedding": {
+      "recall": 0.927485380116959,
+      "fpr": 0.07537688442211055,
+      "precisione": 0.8980747451868629,
+      "veri_positivi": 793,
+      "falsi_negativi": 62,
+      "falsi_positivi": 90,
+      "veri_negativi": 1104
+    },
+    "per_fonte": {
+      "SMS (spam/non spam)": {
+        "recall": 0.8526315789473684,
+        "fpr": 0.07429420505200594,
+        "precisione": 0.6183206106870229,
+        "veri_positivi": 81,
+        "falsi_negativi": 14,
+        "falsi_positivi": 50,
+        "veri_negativi": 623
+      },
+      "email Nazario (phishing) + email legittime": {
+        "recall": 0.8961038961038961,
+        "fpr": 0.06222222222222222,
+        "precisione": 0.9366515837104072,
+        "veri_positivi": 207,
+        "falsi_negativi": 24,
+        "falsi_positivi": 14,
+        "veri_negativi": 211
+      },
+      "email truffa 'nigeriana' + email legittime": {
+        "recall": 0.9668737060041408,
+        "fpr": 0.024,
+        "precisione": 0.9873150105708245,
+        "veri_positivi": 467,
+        "falsi_negativi": 16,
+        "falsi_positivi": 6,
+        "veri_negativi": 244
+      },
+      "notifiche di servizi (Qwen, 2° giro)": {
+        "recall": 0.8214285714285714,
+        "fpr": 0.42857142857142855,
+        "precisione": 0.6571428571428571,
+        "veri_positivi": 23,
+        "falsi_negativi": 5,
+        "falsi_positivi": 12,
+        "veri_negativi": 16
+      },
+      "notifiche sintetiche (Qwen, 5 lingue)": {
+        "recall": 0.8333333333333334,
+        "fpr": 0.4444444444444444,
+        "precisione": 0.6521739130434783,
+        "veri_positivi": 15,
+        "falsi_negativi": 3,
+        "falsi_positivi": 8,
+        "veri_negativi": 10
+      }
+    },
+    "tfidf": {
+      "recall": 0.9824561403508771,
+      "fpr": 0.04773869346733668,
+      "precisione": 0.9364548494983278,
+      "veri_positivi": 840,
+      "falsi_negativi": 15,
+      "falsi_positivi": 57,
+      "veri_negativi": 1137
+    }
+  },
+  "risultati_test_italiano": {
+    "testi_italiani.csv": {
+      "tfidf": {
+        "recall": 0.75,
+        "fpr": 0.4090909090909091,
+        "precisione": 0.625,
+        "veri_positivi": 15,
+        "falsi_negativi": 5,
+        "falsi_positivi": 9,
+        "veri_negativi": 13
+      },
+      "embedding": {
+        "recall": 0.75,
+        "fpr": 0.13636363636363635,
+        "precisione": 0.8333333333333334,
+        "veri_positivi": 15,
+        "falsi_negativi": 5,
+        "falsi_positivi": 3,
+        "veri_negativi": 19
+      },
+      "embedding_piu_regole": {
+        "recall": 0.85,
+        "fpr": 0.13636363636363635,
+        "precisione": 0.85,
+        "veri_positivi": 17,
+        "falsi_negativi": 3,
+        "falsi_positivi": 3,
+        "veri_negativi": 19
+      },
+      "contaminazione_sospetta": 0
+    },
+    "testi_italiani_v2.csv": {
+      "tfidf": {
+        "recall": 0.65,
+        "fpr": 0.5,
+        "precisione": 0.5652173913043478,
+        "veri_positivi": 13,
+        "falsi_negativi": 7,
+        "falsi_positivi": 10,
+        "veri_negativi": 10
+      },
+      "embedding": {
+        "recall": 0.55,
+        "fpr": 0.3,
+        "precisione": 0.6470588235294118,
+        "veri_positivi": 11,
+        "falsi_negativi": 9,
+        "falsi_positivi": 6,
+        "veri_negativi": 14
+      },
+      "embedding_piu_regole": {
+        "recall": 0.6,
+        "fpr": 0.3,
+        "precisione": 0.6666666666666666,
+        "veri_positivi": 12,
+        "falsi_negativi": 8,
+        "falsi_positivi": 6,
+        "veri_negativi": 14
+      },
+      "contaminazione_sospetta": 0
+    }
+  },
+  "versioni": {
+    "python": "3.12.10",
+    "scikit-learn": "1.9.1",
+    "pandas": "3.1.2",
+    "numpy": "2.5.5"
+  }
+}

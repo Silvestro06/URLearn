@@ -189,6 +189,27 @@ def test_verdetto_sicuro():
     assert r["motivo_riserva"] == "risposta non leggibile" and r["tentativi"][0]["risposta"] == "{}"
 
 
+def test_sicuro_senza_frase_sospetta_e_con_apertura_coerente():
+    # Come il NEXI del test v2: verdetto Sicuro, ma una frase alza un po' il rischio e c'è un segnale debole
+    esito = {"verdetto": "Sicuro", "punteggio": 37,
+             "segnali": [{"id": "urgenza", "punti": 10, "origine": "testo",
+                          "descrizione": "Il messaggio mette fretta, per non lasciarti il tempo di riflettere: «subito»"}],
+             "spiegazione": {"url": [], "testo": {"punteggio": 37, "punteggio_modello": 27, "punti_regole": 10,
+                                                  "frasi": [{"testo": "Chiama subito il numero.", "punti": 9}],
+                                                  "segmenti": []}, "bonus_concordanza": False}}
+    fatti, _, _ = fatti_e_mappa(esito)
+    assert fatti[0]["testo"].startswith(sl.APERTURA_SICURO_CON_SEGNALI)       # non "nessun segnale"
+    assert not any("fa pensare a una truffa" in f["testo"] for f in fatti)    # niente frase "sospetta"
+    assert any("«subito»" in f["testo"] for f in fatti)                       # il segnale debole resta
+    riserva = sl.spiegazione_di_riserva(esito, *sl.costruisci_fatti(esito))
+    assert riserva["frasi"][0].startswith(sl.APERTURA_SICURO_CON_SEGNALI)
+
+    # con verdetto Pericoloso la frase più sospetta resta tra i fatti
+    fatti, _, _ = fatti_e_mappa()
+    assert any("fa pensare a una truffa" in f["testo"] for f in fatti)
+    assert fatti[0]["testo"].startswith(sl.APERTURE["Pericoloso"])
+
+
 # ---------------------------------------------------------------- vera richiesta HTTP (server finto)
 
 def avvia_server_finto(ritardo, contenuto):

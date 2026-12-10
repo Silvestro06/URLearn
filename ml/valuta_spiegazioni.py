@@ -7,6 +7,7 @@ e i motivi più frequenti per cui le frasi vengono scartate.
 Esecuzione (Ollama deve essere acceso):
     python -m ml.valuta_spiegazioni                      (un messaggio alla volta)
     python -m ml.valuta_spiegazioni --contemporanei 10   (10 richieste INSIEME: prova di RNF-03)
+    python -m ml.valuta_spiegazioni --finale             (aggiunge il test FINALE v3, a sviluppo concluso)
 """
 import argparse
 import json
@@ -23,9 +24,7 @@ from backend.ml import analisi_combinata
 from backend.ml.analizzatore_testo import carica_modello_testo
 from backend.ml.analizzatore_url import carica_modello
 from backend.ml.spiegazione_llm import FONTE_LLM, MODELLO_LLM, TEMPO_MASSIMO, genera_spiegazione, riscalda_llm
-from ml.carica_testi import carica_test_italiano, file_di_test
-
-
+from ml.carica_testi import carica_test_italiano, file_di_test, registra_uso_test_finale
 
 def spiega(testo: str) -> dict:
     esito, _, _, _ = analisi_combinata.analizza_con_privacy(None, testo)
@@ -39,14 +38,19 @@ def spiega(testo: str) -> dict:
 def main():
     argomenti = argparse.ArgumentParser(description="Valutazione della spiegazione dell'assistente")
     argomenti.add_argument("--contemporanei", type=int, default=1, help="quante richieste mandare insieme")
+    argomenti.add_argument("--finale", action="store_true", help="aggiunge il test FINALE v3 (a sviluppo concluso)")
     scelte = argomenti.parse_args()
 
     print("Caricamento dei modelli e riscaldamento dell'assistente...")
     carica_modello()
     carica_modello_testo()
     riscalda_llm()
+    if scelte.finale:  # annotiamo l'uso del test finale solo ora che tutto è pronto
+        prima_volta = registra_uso_test_finale()
+        if prima_volta:
+            print(f"Nota: il test finale era già stato usato il {prima_volta}.")
 
-    testi = pd.concat([carica_test_italiano(f) for f in file_di_test()], ignore_index=True)
+    testi = pd.concat([carica_test_italiano(f) for f in file_di_test(finale=scelte.finale)], ignore_index=True)
     if scelte.contemporanei > 1:
         testi = testi.head(scelte.contemporanei)
         print(f"\nInvio di {len(testi)} richieste CONTEMPORANEAMENTE...")

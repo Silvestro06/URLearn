@@ -1,13 +1,15 @@
 {
-  "creato_il": "2026-12-09T17:17:03+00:00",
+  "creato_il": "2026-12-10T18:13:39+00:00",
   "dataset": {
     "email": "Zenodo 8339691 (Champa et al., 2024), file Nazario_5.csv e Nigerian_5.csv, CC BY 4.0",
     "sms": "UCI SMS Spam Collection (id 228)",
     "sintetici": "ml/datasets/testi_sintetici.csv, generati con qwen2.5:7b (ml/genera_testi_sintetici.py)",
+    "notifiche": "ml/datasets/notifiche_sintetiche.csv (ml/genera_notifiche.py): NON usate: esperimento scartato",
     "test_italiano": [
       "ml\\dati_test\\testi_italiani.csv",
       "ml\\dati_test\\testi_italiani_v2.csv"
-    ]
+    ],
+    "test_finale_quasi_gemelli": 0
   },
   "testi_per_fonte": {
     "SMS (spam/non spam) | legittimi": 4487,

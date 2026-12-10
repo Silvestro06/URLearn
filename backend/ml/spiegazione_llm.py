@@ -43,6 +43,16 @@ APERTURE = {
     "Sospetto": "L'analisi indica che questo contenuto potrebbe essere una truffa (phishing)",
     "Sicuro": "L'analisi non ha trovato segnali tipici delle truffe (phishing)",
 }
+# Verdetto Sicuro ma con qualche segnale debole: dire "nessun segnale" contraddirebbe i fatti successivi
+APERTURA_SICURO_CON_SEGNALI = "L'analisi ha trovato solo segnali deboli, non abbastanza per considerarlo una truffa"
+
+
+def apertura(esito: dict) -> str:
+    """La frase con cui inizia la spiegazione (il fatto F0 e la spiegazione di riserva)."""
+    if esito["verdetto"] == "Sicuro" and any(s["punti"] > 0 for s in esito["segnali"]):
+        return APERTURA_SICURO_CON_SEGNALI
+    return APERTURE[esito["verdetto"]]
+
 
 CONSIGLI = {
     "a_rischio": [
@@ -130,18 +140,21 @@ def costruisci_fatti(esito: dict) -> tuple[list[dict], list[dict]]:
         for segnale in esito["segnali"]:
             if segnale.get("origine") == "testo" and segnale["punti"] > 0:
                 candidati.append((segnale["punti"], f"Nel testo: {_minuscola_iniziale(segnale['descrizione'])}."))
-        for frase in testo["frasi"][:2]:
-            candidati.append((min(frase["punti"], 30),
-                              f"Secondo il modello di IA, la frase «{frase['testo'][:150].strip()}» è quella che più "
-                              "fa pensare a una truffa."))
+        # Con verdetto Sicuro la "frase più sospetta" confonde il lettore ("sicuro, ma questa frase
+        # fa pensare a una truffa"): la lasciamo solo nelle parti evidenziate, non nella spiegazione.
+        if verdetto != "Sicuro":
+            for frase in testo["frasi"][:2]:
+                candidati.append((min(frase["punti"], 30),
+                                  f"Secondo il modello di IA, la frase «{frase['testo'][:150].strip()}» è quella "
+                                  "che più fa pensare a una truffa."))
     if spiegazione.get("bonus_concordanza"):
         candidati.append((8, "Sia il link sia il testo del messaggio sono sospetti, e questo rafforza il verdetto."))
     if verdetto == "Sicuro" and not any(s["punti"] > 0 for s in esito["segnali"]):
         candidati.append((4, "Non sono stati trovati segnali di allarme."))
 
     candidati.sort(key=lambda candidato: candidato[0], reverse=True)  # i più importanti per primi
-    apertura = f"{APERTURE[verdetto]}: verdetto «{verdetto}», con un rischio di {punteggio} su 100."
-    testi = [apertura] + [testo_fatto for _, testo_fatto in candidati][: FATTI_MASSIMI - 1]
+    prima = f"{apertura(esito)}: verdetto «{verdetto}», con un rischio di {punteggio} su 100."
+    testi = [prima] + [testo_fatto for _, testo_fatto in candidati][: FATTI_MASSIMI - 1]
     consigli = CONSIGLI["sicuro" if verdetto == "Sicuro" else "a_rischio"]
     return ([{"id": f"F{i}", "testo": t} for i, t in enumerate(testi)],
             [{"id": f"C{i + 1}", "testo": t} for i, t in enumerate(consigli)])
@@ -360,7 +373,7 @@ def spiegazione_di_riserva(esito: dict, fatti: list[dict], consigli: list[dict])
 
     È volutamente breve: il verdetto, il segnale più importante e un rimando alle parti evidenziate.
     """
-    frasi = [f"{APERTURE[esito['verdetto']]}, con un rischio di {esito['punteggio']} su 100."]
+    frasi = [f"{apertura(esito)}, con un rischio di {esito['punteggio']} su 100."]
     segnali = sorted((s for s in esito["segnali"] if s["punti"] > 0), key=lambda s: s["punti"], reverse=True)
     if segnali and esito["verdetto"] != "Sicuro":
         frasi.append(f"Il segnale più importante: {_minuscola_iniziale(segnali[0]['descrizione'].rstrip('.'))}.")

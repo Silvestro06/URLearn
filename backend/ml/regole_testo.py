@@ -19,7 +19,8 @@ CATEGORIE = {
     "minaccia": (
         12,
         "Il messaggio parla di blocchi, sospensioni o problemi di sicurezza, per spaventarti",
-        [r"bloccat[oa]", r"sospes[oa]", r"disattivat[oa]", r"verrà (chiuso|chiusa|cancellat[oa])", r"limitat[oa]",
+        [r"bloccat[oa]", r"(?<!\bin )sospes[oa]",  # "fattura in sospeso" = da pagare, non una minaccia
+         r"disattivat[oa]", r"verrà (chiuso|chiusa|cancellat[oa])", r"limitat[oa]",
          r"accesso non autorizzato", r"attività sospett[ae]", r"sanzion[ei]",
          r"suspended", r"locked", r"deactivated", r"unauthori[sz]ed (access|activity)", r"unusual activity",
          r"will be (closed|terminated)"],

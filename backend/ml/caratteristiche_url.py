@@ -142,7 +142,7 @@ DESCRIZIONI = {
     "tld_sospetto": "Il sito usa un'estensione (es. .xyz, .top) spesso sfruttata dai truffatori",
     "ha_punycode": "Il nome del sito contiene caratteri non latini (codifica punycode)",
     "punycode_misto": "Il nome del sito mescola lettere latine e caratteri di altri alfabeti che le imitano",
-    "num_parole_sospette": "Numero di parole tipiche delle truffe (login, verifica, conto...)",
+    "num_parole_sospette": "Numero di parole tipiche delle truffe (login, verifica, password...)",
     "marchio_fuori_posto": "Il nome di un marchio noto compare, ma il sito non è quello ufficiale",
     "marchio_storpiato": "Il nome del sito assomiglia molto a un marchio noto, con una lettera cambiata",
     "e_accorciatore": "L'indirizzo usa un servizio che accorcia i link e nasconde la destinazione",

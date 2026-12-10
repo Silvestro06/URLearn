@@ -45,3 +45,10 @@ def test_la_descrizione_cita_le_parole_trovate():
     assert "«confirm your identity»" in richiesta["descrizione"]
     assert "password" not in richiesta["descrizione"].lower()
     assert "carta" not in richiesta["descrizione"].lower()
+
+
+def test_in_sospeso_non_e_una_minaccia():
+    # "fattura in sospeso" vuol dire "da pagare": non parla di un conto sospeso
+    assert not [s for s in segnali_testo("Oggetto: Fattura n. 4471 in sospeso") if s["id"] == "minaccia"]
+    minacce = [s for s in segnali_testo("Pagamento In sospeso: il tuo conto è stato sospeso") if s["id"] == "minaccia"]
+    assert len(minacce) == 1 and len(minacce[0]["posizioni"]) == 1   # solo il secondo "sospeso"

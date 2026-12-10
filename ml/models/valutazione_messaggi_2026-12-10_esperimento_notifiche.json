@@ -1,0 +1,138 @@
+{
+  "creato_il": "2026-12-10T17:49:08+00:00",
+  "finale": false,
+  "testi_italiani.csv": {
+    "solo_testo": {
+      "recall": 0.85,
+      "fpr": 0.13636363636363635,
+      "phishing": 20,
+      "legittimi": 22,
+      "veri_positivi": 17,
+      "falsi_negativi": 3,
+      "falsi_positivi": 3,
+      "veri_negativi": 19
+    },
+    "sistema_completo": {
+      "recall": 0.95,
+      "fpr": 0.13636363636363635,
+      "phishing": 20,
+      "legittimi": 22,
+      "veri_positivi": 19,
+      "falsi_negativi": 1,
+      "falsi_positivi": 3,
+      "veri_negativi": 19
+    },
+    "messaggi CON link": {
+      "recall": 1.0,
+      "fpr": 0.0,
+      "phishing": 11,
+      "legittimi": 0,
+      "veri_positivi": 11,
+      "falsi_negativi": 0,
+      "falsi_positivi": 0,
+      "veri_negativi": 0
+    },
+    "messaggi SENZA link": {
+      "recall": 0.8888888888888888,
+      "fpr": 0.13636363636363635,
+      "phishing": 9,
+      "legittimi": 22,
+      "veri_positivi": 8,
+      "falsi_negativi": 1,
+      "falsi_positivi": 3,
+      "veri_negativi": 19
+    },
+    "tipo email": {
+      "recall": 1.0,
+      "fpr": 0.2,
+      "phishing": 8,
+      "legittimi": 10,
+      "veri_positivi": 8,
+      "falsi_negativi": 0,
+      "falsi_positivi": 2,
+      "veri_negativi": 8
+    },
+    "tipo sms": {
+      "recall": 0.9166666666666666,
+      "fpr": 0.08333333333333333,
+      "phishing": 12,
+      "legittimi": 12,
+      "veri_positivi": 11,
+      "falsi_negativi": 1,
+      "falsi_positivi": 1,
+      "veri_negativi": 11
+    },
+    "tempi_ms": {
+      "medio": 28.535995236043597,
+      "p95": 42.385974994976976,
+      "massimo": 68.75599996419623
+    }
+  },
+  "testi_italiani_v2.csv": {
+    "solo_testo": {
+      "recall": 0.6,
+      "fpr": 0.3,
+      "phishing": 20,
+      "legittimi": 20,
+      "veri_positivi": 12,
+      "falsi_negativi": 8,
+      "falsi_positivi": 6,
+      "veri_negativi": 14
+    },
+    "sistema_completo": {
+      "recall": 0.6,
+      "fpr": 0.3,
+      "phishing": 20,
+      "legittimi": 20,
+      "veri_positivi": 12,
+      "falsi_negativi": 8,
+      "falsi_positivi": 6,
+      "veri_negativi": 14
+    },
+    "messaggi CON link": {
+      "recall": 0.6666666666666666,
+      "fpr": 0.0,
+      "phishing": 3,
+      "legittimi": 2,
+      "veri_positivi": 2,
+      "falsi_negativi": 1,
+      "falsi_positivi": 0,
+      "veri_negativi": 2
+    },
+    "messaggi SENZA link": {
+      "recall": 0.5882352941176471,
+      "fpr": 0.3333333333333333,
+      "phishing": 17,
+      "legittimi": 18,
+      "veri_positivi": 10,
+      "falsi_negativi": 7,
+      "falsi_positivi": 6,
+      "veri_negativi": 12
+    },
+    "tipo email": {
+      "recall": 0.6,
+      "fpr": 0.4,
+      "phishing": 10,
+      "legittimi": 10,
+      "veri_positivi": 6,
+      "falsi_negativi": 4,
+      "falsi_positivi": 4,
+      "veri_negativi": 6
+    },
+    "tipo sms": {
+      "recall": 0.6,
+      "fpr": 0.2,
+      "phishing": 10,
+      "legittimi": 10,
+      "veri_positivi": 6,
+      "falsi_negativi": 4,
+      "falsi_positivi": 2,
+      "veri_negativi": 8
+    },
+    "tempi_ms": {
+      "medio": 27.321500005200505,
+      "p95": 42.70114003447814,
+      "massimo": 48.34229999687523
+    }
+  }
+}

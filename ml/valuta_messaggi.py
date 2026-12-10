@@ -5,8 +5,10 @@ messaggio passa per l'analisi combinata, esattamente come sul sito: testo + link
 È la misura giusta per RNF-04 sui messaggi, e misura anche i tempi di risposta (RNF-01).
 
 Esecuzione (servono entrambi i modelli addestrati):
-    python -m ml.valuta_messaggi
+    python -m ml.valuta_messaggi             (test di SVILUPPO: v1 e v2)
+    python -m ml.valuta_messaggi --finale    (aggiunge il test FINALE v3: UNA volta, a sviluppo concluso)
 """
+import argparse
 import json
 import time
 from datetime import datetime, timezone
@@ -19,9 +21,9 @@ from backend.ml.analizzatore_testo import carica_modello_testo
 from backend.ml.analizzatore_url import carica_modello
 from backend.ml.punteggio import SOGLIA_SOSPETTO
 from backend.ml.regole_testo import estrai_link
-from ml.carica_testi import NOME_TEST_V2, carica_test_italiano, cerca_test_v2, file_di_test
-
-
+from ml.carica_testi import (
+    NOME_TEST_V2, carica_test_italiano, cerca_test_v2, cerca_test_v3, file_di_test, registra_uso_test_finale,
+)
 
 def titolo(testo):
     print("\n" + "=" * 70 + f"\n{testo}\n" + "=" * 70)
@@ -87,18 +89,38 @@ def valuta_file(percorso: Path) -> dict:
     return risultati
 
 
+def annuncia_test_finale():
+    """Il test finale si usa UNA volta: lo annotiamo nel registro e avvisiamo se era già stato usato."""
+    if cerca_test_v3() is None:
+        raise SystemExit("Test finale v3 non trovato in ml/dati_test. Per controllare: python -m ml.carica_testi")
+    prima_volta = registra_uso_test_finale()
+    titolo("VALUTAZIONE FINALE: comprende il test v3")
+    if prima_volta:
+        print(f"  ATTENZIONE: il test finale era già stato usato il {prima_volta}.\n"
+              "  Se nel frattempo il sistema è cambiato, questi risultati NON sono più una misura indipendente.")
+    else:
+        print("  Prima volta: questi sono i risultati da riportare nella relazione come test indipendente.")
+
+
 def main():
+    argomenti = argparse.ArgumentParser(description="Valutazione del sistema completo sui messaggi italiani")
+    argomenti.add_argument("--finale", action="store_true",
+                           help="aggiunge il test FINALE v3 (da usare una volta sola, a sviluppo concluso)")
+    scelte = argomenti.parse_args()
+
     print("Caricamento dei modelli...")
     carica_modello()
     carica_modello_testo()
-    rapporto = {"creato_il": datetime.now(timezone.utc).isoformat(timespec="seconds")}
-    for percorso in file_di_test():
+    if scelte.finale:  # lo annotiamo solo ora che i modelli sono pronti e la valutazione può davvero partire
+        annuncia_test_finale()
+    rapporto = {"creato_il": datetime.now(timezone.utc).isoformat(timespec="seconds"), "finale": scelte.finale}
+    for percorso in file_di_test(finale=scelte.finale):
         rapporto[percorso.name] = valuta_file(percorso)
     if cerca_test_v2() is None:
         print(f"\n(Test v2 non trovato in ml/dati_test: nessun file il cui nome inizia con '{NOME_TEST_V2}'. "
               "Per controllare: python -m ml.carica_testi)")
     data = datetime.now().strftime("%Y-%m-%d")
-    destinazione = Path(f"ml/models/valutazione_messaggi_{data}.json")
+    destinazione = Path(f"ml/models/valutazione_messaggi_{data}{'_finale' if scelte.finale else ''}.json")
     destinazione.write_text(json.dumps(rapporto, indent=2, ensure_ascii=False), encoding="utf-8")
     print(f"\nRapporto salvato in {destinazione}")
 

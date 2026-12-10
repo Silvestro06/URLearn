@@ -5,12 +5,14 @@ Come funziona:
         -> classificatore addestrato da noi (regressione logistica) -> probabilità di phishing
 
 Esecuzione (dalla cartella principale del progetto, con .venv attivo):
-    python -m ml.addestra_modello_testo
+    python -m ml.addestra_modello_testo                    (il modello che usa URLearn)
+    python -m ml.addestra_modello_testo --con-notifiche    (ripete l'esperimento scartato del 10 dicembre)
 
 Produce:
     ml/models/modello_testo.joblib     -> il classificatore (NON va su GitHub)
     ml/models/modello_testo_info.json  -> dati, risultati, versioni (VA su GitHub: RNF-23)
 """
+import argparse
 import hashlib
 import json
 import platform
@@ -34,7 +36,7 @@ from backend.ml.punteggio import (
     SOGLIA_SOSPETTO, probabilita_a_punteggio, punteggio_con_regole, verdetto_da_punteggio,
 )
 from backend.ml.regole_testo import segnali_testo
-from ml.carica_testi import carica_test_italiano, carica_tutti, file_di_test
+from ml.carica_testi import carica_test_italiano, carica_tutti, cerca_test_v3, file_di_test
 
 SEED = 42
 FPR_SOSPETTO = 0.05
@@ -43,8 +45,9 @@ NOME_MODELLO_EMBEDDING = "sentence-transformers/paraphrase-multilingual-MiniLM-L
 
 CARTELLA_MODELLI = Path("ml/models")
 FILE_CACHE = Path("ml/datasets/cache_embedding_testi.joblib")
-# Test in italiano (vedi ml/carica_testi.py): v1 scritto da Claude (già usato per decidere le correzioni),
-# v2 scritto/raccolto dal team (se presente: è il test INDIPENDENTE).
+# Test in italiano (vedi ml/carica_testi.py): v1 scritto da Claude e v2 raccolto dal team, entrambi usati
+# per lo SVILUPPO. Il test FINALE v3 qui NON si usa: si controlla solo che non abbia "quasi gemelli"
+# nei dati di addestramento.
 SOMIGLIANZA_SOSPETTA = 0.90  # se un testo di addestramento è così simile a uno di test, lo segnaliamo
 
 
@@ -141,13 +144,38 @@ def prova_italiano(numero, file_test, codificatore, classificatore, confronto,
     return risultati
 
 
+def controlla_gemelli_test_finale(codificatore, tutti_vettori) -> int | None:
+    """Il test FINALE (v3) qui NON si usa per misurare: nessuna previsione, nessun risultato.
+
+    Controlliamo solo se nei dati di addestramento ci sono "quasi gemelli" dei suoi messaggi
+    (può succedere con le notifiche brevi e tutte simili, come i codici di verifica): se ci fossero,
+    il risultato finale sembrerebbe migliore di quanto è davvero.
+    """
+    percorso = cerca_test_v3()
+    if percorso is None:
+        return None
+    finale = carica_test_italiano(percorso)
+    vettori = codificatore.encode(finale["testo"].map(pulisci_testo).tolist(),
+                                  normalize_embeddings=True, convert_to_numpy=True)
+    massime = (vettori @ tutti_vettori.T).max(axis=1)
+    righe = finale.loc[massime >= SOMIGLIANZA_SOSPETTA, "riga"].tolist()
+    titolo("CONTROLLO DEL TEST FINALE v3 (nessun risultato: solo i quasi gemelli)")
+    print(f"  {len(righe)} messaggi su {len(finale)} hanno un 'quasi gemello' nei dati di addestramento "
+          f"(somiglianza >= {SOMIGLIANZA_SOSPETTA})" + (f": righe {righe}" if righe else ""))
+    return len(righe)
+
+
 # ------------------------------------------------------------------ Programma principale
 def main():
+    argomenti = argparse.ArgumentParser(description="Addestramento del modello del testo")
+    argomenti.add_argument("--con-notifiche", action="store_true",
+                           help="aggiunge le notifiche sintetiche del 2° giro (esperimento scartato)")
+    scelte = argomenti.parse_args()
     random.seed(SEED)
     np.random.seed(SEED)
 
     titolo("1. DATI")
-    dati = carica_tutti()
+    dati = carica_tutti(con_notifiche=scelte.con_notifiche)
     dati["pulito"] = dati["testo"].map(pulisci_testo)
     dati = dati[dati["pulito"].str.len() >= 10].drop_duplicates(subset="pulito").reset_index(drop=True)
     print(dati.groupby(["fonte", "phishing"]).size().unstack().rename(columns={0: "legittimi", 1: "phishing/spam"})
@@ -207,6 +235,7 @@ def main():
             numero, file_test, codificatore, classificatore, confronto,
             soglia_sospetto, soglia_pericoloso, soglia_confronto, dati, tutti_vettori,
         )
+    gemelli_finale = controlla_gemelli_test_finale(codificatore, tutti_vettori)
 
     titolo("SALVATAGGIO")
     CARTELLA_MODELLI.mkdir(parents=True, exist_ok=True)
@@ -219,7 +248,10 @@ def main():
             "email": "Zenodo 8339691 (Champa et al., 2024), file Nazario_5.csv e Nigerian_5.csv, CC BY 4.0",
             "sms": "UCI SMS Spam Collection (id 228)",
             "sintetici": "ml/datasets/testi_sintetici.csv, generati con qwen2.5:7b (ml/genera_testi_sintetici.py)",
+            "notifiche": ("ml/datasets/notifiche_sintetiche.csv (ml/genera_notifiche.py): "
+                          + ("USATE (esperimento)" if scelte.con_notifiche else "NON usate: esperimento scartato")),
             "test_italiano": [str(f) for f in file_di_test()],
+            "test_finale_quasi_gemelli": gemelli_finale,
         },
         "testi_per_fonte": {
             f"{fonte} | {'phishing/spam' if classe else 'legittimi'}": int(quanti)

@@ -1,0 +1,22 @@
+{
+  "creato_il": "2026-12-10T19:24:39",
+  "modello_llm": "qwen2.5:7b",
+  "tempo_massimo_s": 8.0,
+  "contemporanei": 1,
+  "messaggi": 142,
+  "spiegazioni_assistente": 142,
+  "tempi_s": {
+    "medio": 4.23609206267644,
+    "p95": 4.914619085009325,
+    "massimo": 5.162069899961352
+  },
+  "entro_10_s": 1.0,
+  "fedelta": 0.9802371541501976,
+  "frasi_proposte": 253,
+  "frasi_valide": 248,
+  "motivi_scarto": {
+    "nomina qualcosa che non è nei fatti": 5
+  },
+  "errori": {},
+  "motivi_testo_automatico": {}
+}

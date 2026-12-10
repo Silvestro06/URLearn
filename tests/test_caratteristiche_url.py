@@ -159,3 +159,10 @@ def test_altri_domini_ufficiali_dei_marchi():
     # le imitazioni restano imitazioni
     assert estrai_caratteristiche("https://facebook-hardware.com/")["marchio_fuori_posto"] == 1
     assert estrai_caratteristiche("https://whatsapp-plus.info/")["marchio_fuori_posto"] == 1
+
+
+def test_la_descrizione_delle_parole_sospette_cita_solo_parole_dell_elenco():
+    import re
+    from backend.ml.caratteristiche_url import DESCRIZIONI, PAROLE_SOSPETTE
+    esempi = re.search(r"\((.*)\.\.\.\)", DESCRIZIONI["num_parole_sospette"]).group(1).split(", ")
+    assert esempi and all(parola in PAROLE_SOSPETTE for parola in esempi)
