@@ -1,0 +1,45 @@
+# Integrazione continua (RNF-21): GitHub esegue TUTTI i test automatici
+# - a ogni pull request (prima di unire le modifiche al ramo principale);
+# - a ogni push sul ramo principale (main o master).
+# Il risultato compare su GitHub: spunta verde = tutti i test superati, croce rossa = qualcosa non va.
+name: Test automatici
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+# Il codice viene solo letto: alla CI non servono altri permessi
+permissions:
+  contents: read
+
+# Se arriva un push nuovo mentre la prova precedente è ancora in corso, la precedente si ferma
+concurrency:
+  group: test-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Test automatici (Python 3.12)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Scarica il codice del progetto
+        uses: actions/checkout@v6
+
+      - name: Installa Python 3.12
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip        # conserva le librerie scaricate: dalla seconda volta l'installazione è più veloce
+
+      - name: Installa le librerie del progetto
+        # --extra-index-url: PyTorch viene preso nella versione "solo processore" (CPU), molto più
+        # leggera; qui non c'è una scheda video e ai test non serve.
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cpu
+
+      - name: Esegui i test
+        run: python -m pytest -v

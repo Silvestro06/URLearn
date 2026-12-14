@@ -1,0 +1,444 @@
+{
+  "categorie": [
+    {
+      "id": "trucchi",
+      "titolo": "I trucchi psicologici dei truffatori",
+      "introduzione": "I truffatori non attaccano il computer: attaccano le persone. Sfruttano le scorciatoie del nostro modo di pensare, che di solito ci aiutano a decidere in fretta ma che, sotto pressione, ci fanno sbagliare. Gli psicologi le chiamano bias cognitivi."
+    },
+    {
+      "id": "link",
+      "titolo": "Come riconoscere un link falso",
+      "introduzione": "Un link può imitare quasi alla perfezione quello vero. Qui impari a leggere un indirizzo web come fa URLearn, un pezzo alla volta."
+    },
+    {
+      "id": "ia",
+      "titolo": "Intelligenza artificiale: rischi e limiti",
+      "introduzione": "L'intelligenza artificiale aiuta sia chi si difende sia chi truffa. Conoscerne i limiti ti protegge due volte."
+    },
+    {
+      "id": "casi",
+      "titolo": "Casi studio",
+      "introduzione": "Quattro truffe molto diffuse, raccontate passo per passo: come funzionano, quali indizi le tradiscono e cosa fare."
+    }
+  ],
+  "unita": [
+    {
+      "id": "urgenza",
+      "categoria": "trucchi",
+      "titolo": "La fretta: «entro 24 ore!»",
+      "in_breve": "Se un messaggio ti mette fretta, è il momento di rallentare.",
+      "termini": [
+        {
+          "nome": "bias di scarsità",
+          "spiegazione": "La tendenza a dare più valore a qualcosa, e a decidere più in fretta, quando crediamo che il tempo o l'occasione stiano per finire."
+        }
+      ],
+      "paragrafi": [
+        "Quando abbiamo poco tempo, il cervello passa al «pilota automatico»: decide in base alla prima impressione e salta i controlli. I truffatori lo sanno, per questo scrivono «entro 24 ore», «ultimo avviso», «subito».",
+        "Un'azienda seria ti avvisa con anticipo e ti lascia il tempo di controllare. Una scadenza strettissima, soprattutto insieme a un link o a una richiesta di dati, è uno dei segnali più comuni di phishing.",
+        "In URLearn le parole che mettono fretta vengono evidenziate e citate nella spiegazione."
+      ],
+      "esempio": "ULTIMO AVVISO: il tuo account verrà disattivato entro 24 ore. Conferma subito i tuoi dati: [link]",
+      "come_difendersi": [
+        "Fermati e conta fino a dieci: nessuna scadenza vera si gioca in un minuto.",
+        "Controlla dall'app o dal sito ufficiale, scrivendo tu l'indirizzo, se c'è davvero qualcosa da fare.",
+        "Più un messaggio insiste sulla fretta, più devi essere prudente."
+      ],
+      "segnali": [
+        "urgenza"
+      ]
+    },
+    {
+      "id": "paura",
+      "categoria": "trucchi",
+      "titolo": "La paura: «il tuo conto è stato bloccato»",
+      "in_breve": "La paura di perdere qualcosa spinge ad agire senza pensare.",
+      "termini": [
+        {
+          "nome": "avversione alla perdita",
+          "spiegazione": "Perdere qualcosa ci pesa molto più di quanto ci faccia piacere guadagnare la stessa cosa. Per evitare una perdita accettiamo rischi che di solito non correremmo."
+        }
+      ],
+      "paragrafi": [
+        "Conto bloccato, carta sospesa, accesso non autorizzato, multa da pagare: sono messaggi pensati per spaventarti. Chi ha paura cerca la soluzione più veloce, e il truffatore te la offre subito: un link o un numero da chiamare.",
+        "Spesso paura e fretta vanno insieme: «il conto verrà chiuso entro oggi». È la combinazione più usata nelle truffe che imitano banche e servizi di pagamento.",
+        "Attenzione: anche gli avvisi veri a volte parlano di sicurezza. La differenza è cosa ti chiedono. Un avviso vero ti invita a controllare dall'app ufficiale; una truffa ti chiede di cliccare il suo link o di dare i tuoi dati."
+      ],
+      "esempio": "Abbiamo rilevato un accesso non autorizzato. Il tuo conto è stato sospeso: per riattivarlo accedi qui [link]",
+      "come_difendersi": [
+        "Non usare mai il link o il numero scritti nel messaggio: apri tu l'app della banca o il suo sito.",
+        "Se sei preoccupato, chiama il numero scritto sul retro della tua carta o sul sito ufficiale.",
+        "Un conto non si «sblocca» cliccando un link arrivato per SMS o per email."
+      ],
+      "segnali": [
+        "minaccia"
+      ]
+    },
+    {
+      "id": "esca",
+      "categoria": "trucchi",
+      "titolo": "L'esca: premi, rimborsi e regali",
+      "in_breve": "Se un'offerta è troppo bella per essere vera, probabilmente non è vera.",
+      "termini": [
+        {
+          "nome": "bias dell'ottimismo",
+          "spiegazione": "La tendenza a credere che le cose belle capitino a noi e le truffe capitino agli altri. Ci rende meno attenti proprio quando arriva una «fortuna» inaspettata."
+        }
+      ],
+      "paragrafi": [
+        "Un buono regalo vinto senza aver partecipato a nessun concorso, un rimborso che aspetta solo i tuoi dati, un pacco da sbloccare pagando pochi centesimi: sono esche. Il premio o la piccola cifra servono a farti inserire i dati della carta.",
+        "La curiosità funziona allo stesso modo: «guarda chi ti ha fotografato», «hai un messaggio in attesa». Il link promette qualcosa e porta a una pagina falsa.",
+        "Enti come l'Agenzia delle Entrate e l'INPS avvisano spesso di non fidarsi di SMS ed email con link per rimborsi o pagamenti: le comunicazioni ufficiali si controllano nell'area riservata del loro sito."
+      ],
+      "esempio": "Congratulazioni! Sei stato selezionato per un buono da 500 €. Riscattalo ora pagando solo 1,99 € di spese: [link]",
+      "come_difendersi": [
+        "Chiediti: ho partecipato a questo concorso? Aspettavo questo rimborso?",
+        "Non inserire mai i dati della carta per «ricevere» un premio o un rimborso.",
+        "Controlla eventuali rimborsi entrando tu nell'area riservata del sito ufficiale."
+      ],
+      "segnali": [
+        "esca_denaro"
+      ]
+    },
+    {
+      "id": "autorita",
+      "categoria": "trucchi",
+      "titolo": "L'autorità: banche, enti pubblici e «il capo»",
+      "in_breve": "Un nome importante come mittente non è una garanzia: chiunque può scriverlo.",
+      "termini": [
+        {
+          "nome": "principio di autorità",
+          "spiegazione": "Tendiamo a fidarci e a obbedire, senza discutere, a chi sembra avere un ruolo importante: una banca, la polizia, un ente pubblico, il proprio capo."
+        }
+      ],
+      "paragrafi": [
+        "Il nome che compare come mittente di un SMS o di un'email si può falsificare facilmente. Un messaggio può sembrare della tua banca, di un ente pubblico o del tuo capo anche se l'ha scritto un truffatore; a volte un SMS falso compare persino nella stessa conversazione di quelli veri.",
+        "Un indizio è il saluto. Chi ti conosce davvero, come la tua banca, di solito usa il tuo nome; «Gentile cliente» o «Caro utente» fanno pensare a un messaggio mandato uguale a migliaia di persone. Da solo non basta, perché anche alcuni messaggi veri usano saluti generici.",
+        "Il ruolo importante serve anche a scoraggiare le domande: chi metterebbe in dubbio un ordine del direttore o un avviso della polizia? Proprio per questo conviene verificare."
+      ],
+      "esempio": "Gentile cliente, a seguito di nuove normative la invitiamo ad aggiornare i suoi dati entro oggi: [link]",
+      "come_difendersi": [
+        "Non fidarti del nome del mittente: verifica con un altro canale, come l'app, il sito ufficiale o un numero che conosci già.",
+        "Davanti a una richiesta insolita «dall'alto», chiedi conferma di persona o a un numero che conosci già.",
+        "Diffida di qualsiasi messaggio che ti chiede dati o pagamenti tramite un link, anche se sembra arrivare da un ente pubblico."
+      ],
+      "segnali": [
+        "saluto_generico"
+      ]
+    },
+    {
+      "id": "richieste",
+      "categoria": "trucchi",
+      "titolo": "Le richieste che un'azienda seria non fa",
+      "in_breve": "Password, codici e dati della carta non si danno a nessuno: mai.",
+      "termini": [
+        {
+          "nome": "ingegneria sociale",
+          "spiegazione": "L'insieme dei trucchi psicologici usati per convincere una persona a fare qualcosa che la danneggia, come rivelare una password, invece di attaccare direttamente il computer."
+        },
+        {
+          "nome": "codice OTP",
+          "spiegazione": "Un codice usa e getta (in inglese One-Time Password) che ricevi per SMS o nell'app per confermare un accesso o un pagamento. Chi lo conosce può agire al posto tuo."
+        }
+      ],
+      "paragrafi": [
+        "Il vero obiettivo di quasi ogni truffa è farti fare una di queste cose: inserire password o dati della carta in una pagina falsa, dettare un codice OTP, installare un'app che controlla il telefono, fare un bonifico.",
+        "Banche e servizi seri non ti chiedono la password o i codici OTP per telefono, per email o per SMS. Se qualcuno te li chiede, è una truffa, anche se conosce il tuo nome o i tuoi ultimi movimenti.",
+        "Anche l'invito a cliccare è una richiesta. Molti avvisi veri contengono un link, per esempio per seguire una spedizione; ma se il link serve a «verificare», «sbloccare» o «confermare i dati» del tuo account, fermati."
+      ],
+      "esempio": "Per completare la verifica, comunicaci il codice che hai appena ricevuto via SMS.",
+      "come_difendersi": [
+        "Non dettare e non scrivere mai a nessuno un codice OTP: serve solo a te, nell'app o nel sito ufficiale.",
+        "Per accedere al tuo account apri l'app o scrivi tu l'indirizzo del sito: non usare i link dei messaggi.",
+        "Se hai già inserito dati o codici, chiama subito la tua banca al numero ufficiale e cambia la password."
+      ],
+      "segnali": [
+        "richiesta_dati",
+        "invito_al_click"
+      ]
+    },
+    {
+      "id": "indirizzo",
+      "categoria": "link",
+      "titolo": "Come si legge un indirizzo web",
+      "in_breve": "Conta solo il nome del sito, quello subito prima dell'estensione: tutto il resto si può inventare.",
+      "termini": [
+        {
+          "nome": "dominio",
+          "spiegazione": "Il nome registrato di un sito con la sua estensione: in https://www.unibo.it/didattica il dominio è unibo.it. Solo chi possiede il dominio decide cosa c'è sul sito."
+        },
+        {
+          "nome": "HTTPS e lucchetto",
+          "spiegazione": "Indicano che la comunicazione con il sito è cifrata, cioè protetta da chi sta in mezzo. Non dicono niente sull'onestà di chi gestisce il sito."
+        }
+      ],
+      "paragrafi": [
+        "Un indirizzo si legge così: https:// è il modo di collegarsi; poi possono esserci dei sottodomini (come www. o accesso.); poi il nome del sito e l'estensione (.it, .com...); dopo la prima barra / c'è il percorso, cioè la pagina.",
+        "Il trucco più comune è mettere il nome di una banca nei sottodomini o nel percorso: in https://banca-aurora.accesso-sicuro.xyz/login il sito vero è accesso-sicuro.xyz, non la banca. In un indirizzo con la chiocciola (@), poi, tutto quello che sta prima della @ viene ignorato.",
+        "Altri indizi che URLearn guarda: nomi molto lunghi, con tanti trattini o numeri, lettere messe a caso, parole come «login» o «verifica» nel nome del sito, porte insolite (come :8080), un doppio // nel percorso, il tuo indirizzo email dentro il link, cartelle come /wp-admin/ tipiche di siti veri «bucati» e usati dai truffatori.",
+        "Il lucchetto non basta: moltissimi siti truffa lo hanno, perché si ottiene gratis in pochi minuti. Un sito senza HTTPS, però, è un segnale in più."
+      ],
+      "esempio": "https://banca-aurora.it.verifica-conto-online.com/login?email=[email]",
+      "come_difendersi": [
+        "Guarda la parte tra https:// e la prima barra /: il vero nome del sito è l'ultima parola prima dell'estensione finale (.it, .com...).",
+        "Sul telefono tieni premuto il link senza aprirlo: vedrai l'indirizzo completo.",
+        "Nel dubbio, non cliccare: scrivi tu l'indirizzo del sito ufficiale."
+      ],
+      "segnali": [
+        "molti_sottodomini",
+        "chiocciola",
+        "doppio_slash",
+        "porta_insolita",
+        "senza_https",
+        "email_nel_link",
+        "cartella_wordpress",
+        "percorso_complesso",
+        "parole_sospette_percorso",
+        "link_sospetto",
+        "lunghezza_nome_sito",
+        "num_trattini_nome",
+        "num_cifre_nome",
+        "entropia_dominio",
+        "max_consonanti_consecutive",
+        "num_parole_sospette"
+      ]
+    },
+    {
+      "id": "marchi",
+      "categoria": "link",
+      "titolo": "Marchi imitati e nomi storpiati",
+      "in_breve": "Il nome sembra giusto, il sito no.",
+      "termini": [
+        {
+          "nome": "typosquatting",
+          "spiegazione": "Registrare nomi di siti simili a quelli famosi, con una lettera cambiata, aggiunta o scambiata, sperando che nessuno se ne accorga."
+        },
+        {
+          "nome": "punycode",
+          "spiegazione": "Il sistema che permette di usare lettere di altri alfabeti negli indirizzi. I truffatori lo sfruttano con lettere identiche alle nostre, come la «а» dell'alfabeto cirillico: sullo schermo l'indirizzo sembra quello vero. Questi indirizzi, scritti per esteso, contengono «xn--»."
+        }
+      ],
+      "paragrafi": [
+        "Il modo più semplice per sembrare la tua banca è usare il suo nome dentro l'indirizzo: banca-aurora-sicurezza.com, aurora-clienti.info. Il nome c'è, ma il sito non appartiene alla banca: chiunque può registrare un nome così.",
+        "Un passo in più è storpiare il nome: una lettera cambiata (amazom), una lettera sostituita da un numero (paypa1, g00gle), lettere raddoppiate o invertite. Leggendo in fretta, il cervello «corregge» da solo l'errore e vede il nome giusto.",
+        "URLearn conosce i siti ufficiali di molti marchi spesso imitati: se il nome di un marchio compare in un sito che non è il suo, o se è storpiato di una sola lettera, lo segnala."
+      ],
+      "esempio": "https://aurora-banca-clienti.info  oppure  https://bancaaur0ra.it",
+      "come_difendersi": [
+        "Leggi l'indirizzo lettera per lettera, soprattutto quando ti chiede di accedere.",
+        "Salva tra i preferiti i siti che usi davvero, o usa l'app ufficiale: così non dipendi dai link.",
+        "Diffida degli indirizzi che contengono «xn--»."
+      ],
+      "segnali": [
+        "marchio_imitato",
+        "marchio_storpiato",
+        "punycode",
+        "marchio_fuori_posto",
+        "ha_punycode"
+      ]
+    },
+    {
+      "id": "scorciatoie",
+      "categoria": "link",
+      "titolo": "Link accorciati, siti gratuiti ed estensioni insolite",
+      "in_breve": "Se non puoi vedere dove porta un link, o il sito si apre gratis in un minuto, sii prudente.",
+      "termini": [
+        {
+          "nome": "estensione",
+          "spiegazione": "La parte finale del nome di un sito: .it, .com, .org... Alcune estensioni costano pochissimo e sono molto usate da chi apre siti truffa per pochi giorni."
+        }
+      ],
+      "paragrafi": [
+        "I servizi che accorciano i link (come bit.ly) sono usati anche da aziende serie, ma nascondono la destinazione: non sai dove arriverai finché non clicchi. Per questo URLearn li segnala.",
+        "Le piattaforme gratuite per creare siti permettono a chiunque di pubblicare una pagina in pochi minuti, con un indirizzo che sembra affidabile. Anche alcune estensioni poco costose, come .xyz o .top, compaiono spesso nei siti truffa.",
+        "Altri due segnali: un indirizzo fatto solo di numeri (un indirizzo IP, come http://185.23.14.7/login) al posto del nome del sito, e un link che scarica direttamente un file da aprire o da installare (.exe, .apk, .zip), che può contenere un programma dannoso."
+      ],
+      "esempio": "https://bit.ly/3xYz9Ab  —  http://185.23.14.7/accesso  —  https://consegna-pacco.xyz/app.apk",
+      "come_difendersi": [
+        "Prima di aprire un link accorciato chiediti se ti fidi davvero di chi te l'ha mandato.",
+        "Non installare app o programmi arrivati tramite un link: usa solo gli store ufficiali.",
+        "Se il sito ti chiede di accedere a un tuo account, controlla che l'indirizzo sia quello ufficiale."
+      ],
+      "segnali": [
+        "accorciatore",
+        "hosting_gratuito",
+        "tld_sospetto",
+        "lunghezza_tld",
+        "indirizzo_ip",
+        "dominio_e_ip",
+        "file_pericoloso"
+      ]
+    },
+    {
+      "id": "ia_truffe",
+      "categoria": "ia",
+      "titolo": "Truffe scritte (e parlate) dall'intelligenza artificiale",
+      "in_breve": "Un messaggio scritto senza errori non è più un segno di affidabilità.",
+      "termini": [
+        {
+          "nome": "deepfake",
+          "spiegazione": "Un audio, una foto o un video falsi creati con l'intelligenza artificiale, così realistici da sembrare veri: per esempio la voce di un parente o il volto di una persona famosa."
+        }
+      ],
+      "paragrafi": [
+        "Un tempo molte truffe si riconoscevano dagli errori di grammatica e dalle traduzioni sbagliate. Oggi l'intelligenza artificiale scrive in un italiano perfetto, in pochi secondi e in mille varianti diverse: questo indizio non basta più.",
+        "L'intelligenza artificiale permette anche di personalizzare i messaggi. Usando informazioni pubbliche, come quelle dei social, il truffatore può citare il tuo nome, il tuo lavoro o un acquisto recente: più il messaggio sembra «su misura», più sembra vero.",
+        "Con una breve registrazione, per esempio presa da un video pubblicato online, si può imitare la voce di una persona. Sono già state segnalate telefonate in cui un «figlio» o un «direttore» chiede soldi con urgenza."
+      ],
+      "come_difendersi": [
+        "Giudica un messaggio da cosa ti chiede, non da come è scritto.",
+        "Se una voce familiare ti chiede soldi o dati con urgenza, riattacca e richiama tu la persona al suo numero.",
+        "In famiglia potete concordare una «parola d'ordine» da usare nelle emergenze vere."
+      ],
+      "segnali": []
+    },
+    {
+      "id": "ia_limiti",
+      "categoria": "ia",
+      "titolo": "Fidarsi troppo dell'IA (anche di URLearn)",
+      "in_breve": "URLearn è un aiuto, non una garanzia: l'ultima parola è tua.",
+      "termini": [
+        {
+          "nome": "bias di automazione",
+          "spiegazione": "La tendenza a fidarsi troppo dei suggerimenti di un sistema automatico, anche quando sbaglia, e a smettere di controllare da soli."
+        },
+        {
+          "nome": "modello di IA",
+          "spiegazione": "Un programma che ha imparato da migliaia di esempi, truffe e messaggi normali, a stimare quanto un nuovo messaggio o un nuovo link somiglia a una truffa."
+        }
+      ],
+      "paragrafi": [
+        "URLearn unisce due cose: delle regole scritte da noi, come «il messaggio mette fretta», e un modello di intelligenza artificiale che ha imparato da molti esempi. Il risultato è una stima, un punteggio da 0 a 100, non una certezza.",
+        "Ogni sistema di questo tipo sbaglia in due modi: a volte segnala un messaggio innocuo (un falso allarme), a volte non si accorge di una truffa nuova o scritta con astuzia. Per questo URLearn ti mostra sempre il perché del verdetto: puoi controllare tu se i motivi hanno senso.",
+        "Quando la spiegazione dice «secondo il modello di IA», il segnale viene dal modello: ha notato che quel testo o quel nome di sito somiglia a quelli di truffe già viste. È un indizio, non una prova.",
+        "Un verdetto «Sicuro» non autorizza a fare tutto: se un messaggio ti chiede dati, codici o soldi, verifica comunque con i canali ufficiali."
+      ],
+      "come_difendersi": [
+        "Leggi i motivi del verdetto, non solo il colore.",
+        "Usa URLearn come un secondo parere, insieme al tuo buon senso.",
+        "Se il verdetto e i controlli fatti con i canali ufficiali non sono d'accordo, fidati dei canali ufficiali."
+      ],
+      "segnali": [
+        "contenuto_sospetto",
+        "nome_sito_sospetto",
+        "frase_sospetta",
+        "concordanza"
+      ]
+    },
+    {
+      "id": "caso_pacco",
+      "categoria": "casi",
+      "titolo": "Caso studio: il pacco in giacenza",
+      "in_breve": "Due euro di spese di spedizione possono costare molto di più.",
+      "termini": [
+        {
+          "nome": "smishing",
+          "spiegazione": "Il phishing fatto con gli SMS (dall'unione di SMS e phishing)."
+        }
+      ],
+      "paragrafi": [
+        "Giulia aspetta un ordine online. Riceve un SMS: il pacco è fermo in deposito e per la consegna servono 1,99 € di spese. Il link porta a una pagina identica a quella di un corriere, che chiede i dati della carta.",
+        "La cifra è piccola apposta: nessuno ci pensa due volte per due euro. Ma con i dati della carta i truffatori possono fare acquisti, oppure chiamare Giulia fingendosi la banca per «bloccare» quei pagamenti e farsi dare i codici.",
+        "Funziona perché arriva al momento giusto: moltissime persone aspettano davvero un pacco."
+      ],
+      "esempio": "SpediVeloce: il tuo pacco è in giacenza per indirizzo incompleto. Paga 1,99 € entro 24 ore per riprogrammare la consegna: [link]",
+      "indizi": [
+        "Fretta («entro 24 ore») ed esca (una piccola cifra da pagare).",
+        "Il link non porta al sito ufficiale del corriere.",
+        "Il messaggio non cita né il negozio né il prodotto che hai ordinato."
+      ],
+      "come_difendersi": [
+        "Controlla la spedizione dal sito o dall'app del negozio dove hai comprato, o dal sito ufficiale del corriere inserendo tu il numero di spedizione.",
+        "Non inserire i dati della carta in una pagina aperta da un SMS.",
+        "Se hai già pagato, chiama subito la banca al numero ufficiale e blocca la carta."
+      ],
+      "segnali": []
+    },
+    {
+      "id": "caso_banca",
+      "categoria": "casi",
+      "titolo": "Caso studio: l'operazione mai fatta",
+      "in_breve": "Se non sei stato tu, chiama la banca: ma al numero che trovi tu, non a quello del messaggio.",
+      "termini": [
+        {
+          "nome": "vishing",
+          "spiegazione": "Il phishing fatto con le telefonate (da voice, voce in inglese, e phishing): un finto operatore ti convince a dare codici o a spostare soldi."
+        }
+      ],
+      "paragrafi": [
+        "Marco riceve un SMS che sembra della sua banca: è stato richiesto un pagamento di 1.951,63 € e, se non è stato lui, deve chiamare subito un numero. Il messaggio è calmo, senza link e senza errori.",
+        "Al telefono risponde un finto operatore, gentile e preparato. Per «bloccare l'operazione» chiede a Marco di leggergli i codici che arrivano sul telefono, oppure di spostare i soldi su un «conto sicuro». In realtà sono proprio quei codici e quel bonifico a svuotargli il conto.",
+        "È una truffa difficile da riconoscere anche per un sistema automatico: non ci sono link da analizzare e il testo somiglia a un avviso vero. Il punto debole è la richiesta: chiamare il numero scritto nel messaggio."
+      ],
+      "esempio": "Banca Aurora: richiesta di autorizzazione per un pagamento di 1.951,63 EUR. Se non sei stato tu, chiama subito il servizio sicurezza al [numero].",
+      "indizi": [
+        "Ti chiede di chiamare un numero scritto nel messaggio.",
+        "Al telefono ti chiedono codici, password o di spostare soldi."
+      ],
+      "come_difendersi": [
+        "Chiama la banca solo al numero scritto sul retro della carta o sul sito ufficiale.",
+        "Nessuna banca ti chiede di spostare i soldi su un «conto sicuro» o di dettarle i codici che ricevi.",
+        "Controlla i movimenti dall'app ufficiale: se l'operazione non c'è, il messaggio era falso."
+      ],
+      "segnali": []
+    },
+    {
+      "id": "caso_capo",
+      "categoria": "casi",
+      "titolo": "Caso studio: il capo che chiede un bonifico urgente",
+      "in_breve": "Una richiesta di denaro urgente e riservata va sempre verificata, anche se sembra arrivare dall'alto.",
+      "termini": [
+        {
+          "nome": "frode del CEO",
+          "spiegazione": "Una truffa in cui qualcuno si finge il direttore o il titolare di un'azienda e chiede a un dipendente un pagamento urgente e riservato (CEO, in inglese, è l'amministratore delegato)."
+        }
+      ],
+      "paragrafi": [
+        "Sara lavora nell'amministrazione di una piccola azienda. Riceve un'email dal «direttore»: è in riunione, non può telefonare, serve un bonifico urgente a un nuovo fornitore e la cosa deve restare riservata.",
+        "Ci sono tutti gli ingredienti: autorità (il capo), fretta (subito), segretezza (non parlarne con nessuno) e un motivo per non poter verificare a voce (è in riunione). L'indirizzo del mittente somiglia a quello vero, con una lettera diversa.",
+        "Questa truffa non ha bisogno di link né di allegati: per questo spesso supera i filtri automatici."
+      ],
+      "esempio": "Oggetto: Pagamento urgente\nCiao Sara, sono in riunione e non posso parlare. Devi fare oggi un bonifico di 8.400 € al fornitore che ti indico. Massima riservatezza, ti spiego dopo.",
+      "indizi": [
+        "Fretta e segretezza insieme.",
+        "Un motivo per non poter verificare a voce.",
+        "Un conto o un fornitore nuovo, mai sentito prima."
+      ],
+      "come_difendersi": [
+        "Prima di pagare, verifica sempre a voce: di persona o a un numero che conosci già.",
+        "Segui le procedure dell'azienda anche se la richiesta sembra arrivare dall'alto.",
+        "Controlla l'indirizzo email del mittente lettera per lettera."
+      ],
+      "segnali": []
+    },
+    {
+      "id": "caso_mamma",
+      "categoria": "casi",
+      "titolo": "Caso studio: «Ciao mamma, ho cambiato numero»",
+      "in_breve": "Se un familiare ti chiede soldi da un numero nuovo, chiamalo al numero di sempre.",
+      "termini": [
+        {
+          "nome": "bias di familiarità",
+          "spiegazione": "La tendenza a fidarsi di ciò che sembra familiare: un tono affettuoso o un nomignolo abbassano le difese."
+        }
+      ],
+      "paragrafi": [
+        "Anna riceve su WhatsApp, da un numero sconosciuto: «Ciao mamma, ho rotto il telefono, questo è il mio nuovo numero». Dopo qualche messaggio affettuoso arriva la richiesta: una bolletta o un acquisto da pagare subito, perché dal telefono nuovo l'app della banca non funziona.",
+        "La truffa sfrutta l'affetto e la voglia di aiutare, insieme alla fretta. Non contiene link né parole tecniche: per questo molti strumenti automatici, compreso URLearn, faticano a riconoscerla.",
+        "Spesso il truffatore non conosce il nome del figlio: per questo scrive «ciao mamma» o «ciao papà» e aspetta che sia la vittima a rivelare dettagli."
+      ],
+      "esempio": "Ciao mamma, il mio telefono si è rotto e questo è il mio nuovo numero, salvalo. Puoi farmi un favore urgente?",
+      "indizi": [
+        "Un numero nuovo e una scusa per non poter telefonare.",
+        "Una richiesta di denaro urgente dopo pochi messaggi.",
+        "Non ti chiama mai per nome."
+      ],
+      "come_difendersi": [
+        "Chiama il familiare al suo numero di sempre, o fagli una domanda a cui solo lui sa rispondere.",
+        "Non pagare bollette o acquisti per conto d'altri solo sulla base di un messaggio.",
+        "Parla di questa truffa con amici e parenti: è molto diffusa."
+      ],
+      "segnali": []
+    }
+  ]
+}

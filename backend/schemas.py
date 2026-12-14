@@ -3,6 +3,8 @@ from urllib.parse import urlparse
 
 from pydantic import BaseModel, field_validator, model_validator
 
+from backend.sicurezza import ha_caratteri_di_controllo, togli_caratteri_di_controllo
+
 URL_MAX = 2048
 TESTO_MAX = 5000
 TESTO_MIN = 10
@@ -25,6 +27,8 @@ class RichiestaAnalisi(BaseModel):
             raise ValueError(f"L'indirizzo è troppo lungo (massimo {URL_MAX} caratteri).")
         if " " in valore:
             raise ValueError("L'indirizzo non può contenere spazi.")
+        if ha_caratteri_di_controllo(valore):  # RNF-14: caratteri invisibili, mai presenti in un indirizzo vero
+            raise ValueError("L'indirizzo contiene caratteri non validi.")
         if "://" not in valore:
             valore = "https://" + valore
         parti = urlparse(valore)
@@ -37,9 +41,11 @@ class RichiestaAnalisi(BaseModel):
     @field_validator("testo")
     @classmethod
     def controlla_testo(cls, valore):
-        if valore is None or valore.strip() == "":
+        if valore is None:
             return None
-        valore = valore.strip()
+        valore = togli_caratteri_di_controllo(valore).strip()  # RNF-14: via i caratteri invisibili
+        if valore == "":
+            return None
         if len(valore) < TESTO_MIN:
             raise ValueError(f"Il testo è troppo corto (almeno {TESTO_MIN} caratteri).")
         if len(valore) > TESTO_MAX:
