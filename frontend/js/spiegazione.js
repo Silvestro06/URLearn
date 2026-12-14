@@ -39,11 +39,14 @@ function disegnaSegmenti(segmenti, classeContenitore) {
     evidenziato.textContent = segmento.testo;
 
     const numeriNuovi = [];
-    for (const descrizione of segmento.descrizioni) {
+    for (const [posizione, descrizione] of segmento.descrizioni.entries()) {
       if (!numeri.has(descrizione)) {
         numeri.set(descrizione, numeri.size + 1);
         const voce = document.createElement("li");
         voce.textContent = descrizione;
+        // RF-17: quale segnale è, per collegarlo alla sezione Impara. In un pezzo ogni motivo ha una
+        // sola descrizione, nello stesso ordine: se i due elenchi sono lunghi uguali, si corrispondono.
+        if (segmento.motivi.length === segmento.descrizioni.length) voce.dataset.motivo = segmento.motivi[posizione];
         legenda.append(voce);
       }
       // Il numero si mostra solo dove una spiegazione INIZIA, non su ogni pezzo
@@ -105,6 +108,7 @@ function aggiungiFattoriModello(scheda, fattori) {
     voce.className = aumenta ? "fattore-aumenta" : "fattore-riduce";
     voce.textContent = `${aumenta ? "▲" : "▼"} ${fattore.descrizione}: ${fattore.valore} — `
       + `${fattore.effetto} (effetto ${fattore.forza})`;
+    voce.dataset.motivo = `modello:${fattore.caratteristica}`; // RF-17
     lista.append(voce);
   }
   dettagli.append(sommario, lista);
@@ -172,6 +176,37 @@ function disegnaVerdetto(dati) {
   for (const link of inserito) contenitore.append(schedaLink(link));
   if (spiegazione.testo) contenitore.append(schedaTesto(spiegazione.testo));
   for (const link of nelTesto) contenitore.append(schedaLink(link));
+  aggiungiCollegamentiImpara(contenitore);
+}
+
+// ---------------------------------------------------------------- Collegamenti alla sezione Impara (Tappa 9, RF-17)
+// Accanto a ogni segnale spiegato aggiungiamo "Approfondisci", che porta all'unità formativa giusta.
+// Quale unità? Lo dice data/impara.json: ogni unità elenca i segnali che spiega.
+
+// Il file si scarica una volta sola, all'apertura della pagina; se non arriva, niente collegamenti
+const caricamentoImpara = fetch("data/impara.json")
+  .then((risposta) => (risposta.ok ? risposta.json() : null))
+  .catch(() => null);
+
+function unitaPerMotivo(impara, motivo) {
+  const segnale = motivo.startsWith("modello:") ? motivo.slice("modello:".length) : motivo;
+  return impara.unita.find((unita) => unita.segnali.includes(segnale)) ?? null;
+}
+
+async function aggiungiCollegamentiImpara(radice) {
+  const impara = await caricamentoImpara;
+  if (!impara) return;
+  for (const voce of radice.querySelectorAll("[data-motivo]")) {
+    const unita = unitaPerMotivo(impara, voce.dataset.motivo);
+    if (!unita || voce.querySelector(".link-impara")) continue;
+    const collegamento = document.createElement("a");
+    collegamento.className = "link-impara";
+    collegamento.href = `impara.html#${unita.id}`;
+    collegamento.textContent = "Approfondisci";
+    // Per i lettori di schermo: "Approfondisci" da solo non dice COSA si approfondisce
+    collegamento.setAttribute("aria-label", `Approfondisci: ${unita.titolo}`);
+    voce.append(" ", collegamento);
+  }
 }
 
 

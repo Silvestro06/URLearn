@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Impara a riconoscere le truffe – URLearn</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="salta-al-contenuto" href="#contenuto">Vai al contenuto</a>
+  <header class="intestazione">
+    <a class="nome-sito" href="index.html">URLearn</a>
+    <nav aria-label="Sezioni del sito">
+      <ul class="menu">
+        <li><a href="index.html">Analizza</a></li>
+        <li><a href="cronologia.html">Cronologia</a></li>
+        <li><a href="impara.html" aria-current="page">Impara</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- RF-16: guide e casi studio. I contenuti sono in data/impara.json e li disegna js/impara.js -->
+  <main id="contenuto" class="contenitore impara">
+    <p id="torna-indietro" class="indietro" hidden>
+      <button type="button" id="pulsante-indietro" class="pulsante-secondario pulsante-piccolo">← Torna all'analisi</button>
+    </p>
+    <h1>Impara a riconoscere le truffe</h1>
+    <p class="sottotitolo">Brevi guide sui trucchi dei truffatori, sui link falsi e sui rischi dell'intelligenza
+      artificiale, con alcuni casi reali raccontati passo per passo. Ogni parola difficile è spiegata.</p>
+
+    <p id="messaggio-errore" class="errore" role="alert" hidden></p>
+
+    <nav id="indice" class="indice" aria-labelledby="titolo-indice" tabindex="-1">
+      <h2 id="titolo-indice">Indice</h2>
+      <div id="indice-contenuto"></div>
+    </nav>
+
+    <div id="unita"></div>
+  </main>
+
+  <footer class="piede">
+    <p>URLearn è un progetto universitario. <a href="privacy.html">Privacy e conservazione dei dati</a></p>
+  </footer>
+
+  <script src="js/comune.js"></script>
+  <script src="js/impara.js"></script>
+</body>
+</html>
