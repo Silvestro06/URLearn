@@ -1,4 +1,4 @@
-"""Test delle API (Tappa 8), con il vero server FastAPI e richieste HTTP simulate.
+"""Test delle API (Tappe 8 e 10a), con il vero server FastAPI e richieste HTTP simulate.
 
 Servono fastapi e httpx (python -m pip install httpx): se mancano, questi test vengono saltati.
 L'analisi vera e l'assistente IA sono sostituiti da versioni finte e velocissime: qui controlliamo
@@ -13,6 +13,7 @@ from fastapi.testclient import TestClient  # noqa: E402
 
 from backend import database as db  # noqa: E402
 from backend import main  # noqa: E402
+from backend import sicurezza  # noqa: E402
 from backend.ml import analisi_combinata  # noqa: E402
 
 
@@ -39,8 +40,15 @@ def server(tmp_path, monkeypatch):
     monkeypatch.setattr(db, "PERCORSO_DB", tmp_path / "prova.db")
     monkeypatch.setattr(analisi_combinata, "analizza", analisi_finta)
     monkeypatch.setattr(main, "genera_spiegazione", spiegazione_finta)
+    # Un limite "largo" e nuovo per ogni test: alcuni test fanno molte analisi di fila
+    monkeypatch.setattr(sicurezza, "limite_analisi", sicurezza.LimiteAnalisi(per_sessione=100, per_indirizzo=100))
     db.inizializza()
     return main.app
+
+
+def sessioni_nel_database() -> int:
+    with db.connessione() as conn:
+        return conn.execute("SELECT COUNT(*) FROM sessioni").fetchone()[0]
 
 
 def analizza(client, **dati):
@@ -142,3 +150,99 @@ def test_riapre_anche_le_analisi_delle_versioni_vecchie(server):   # RF-13
     dettaglio = client.get(f"/api/analyses/{vecchia['id']}").json()
     assert dettaglio["spiegazione"] is None and dettaglio["segnali"] == []
     assert dettaglio["spiegazione_llm_stato"] == "non_richiesta"
+
+
+# ---------------------------------------------------------------- Tappa 10a: sicurezza
+
+def test_la_sessione_nasce_solo_con_la_prima_analisi(server):     # RF-18, RNF-16
+    client = TestClient(server)
+    assert client.get("/api/history").json()["totale"] == 0
+    assert client.get("/api/analyses/1").status_code == 404
+    assert client.delete("/api/history").json() == {"eliminate": 0}
+    assert sessioni_nel_database() == 0 and main.NOME_COOKIE not in client.cookies
+
+    prima = client.post("/api/analyses", json={"url": "https://www.esempio.it"})
+    assert main.NOME_COOKIE in prima.headers.get("set-cookie", "")
+    assert sessioni_nel_database() == 1
+
+    rinnovo = client.get("/api/history")                            # il cookie si rinnova a ogni visita
+    assert main.NOME_COOKIE in rinnovo.headers.get("set-cookie", "")
+    analizza(client, url="https://www.altro-esempio.it")
+    assert sessioni_nel_database() == 1                              # stessa persona, stessa sessione
+
+
+def test_intestazioni_di_sicurezza(server):
+    client = TestClient(server)
+    api = client.get("/api/history")
+    assert "default-src 'self'" in api.headers["content-security-policy"]
+    assert api.headers["x-content-type-options"] == "nosniff"
+    assert api.headers["cache-control"] == "no-store"
+
+    pagina = client.get("/")
+    assert pagina.status_code == 200 and "text/html" in pagina.headers["content-type"]
+    assert "script-src 'self'" in pagina.headers["content-security-policy"]
+    assert pagina.headers["x-frame-options"] == "DENY"
+
+    documentazione = client.get("/docs")                             # RNF-22: Swagger deve funzionare
+    assert documentazione.status_code == 200
+    assert "content-security-policy" not in documentazione.headers
+
+
+def test_la_documentazione_descrive_i_nuovi_errori(server):        # RNF-22
+    schema = TestClient(server).get("/openapi.json").json()
+    risposte = schema["paths"]["/api/analyses"]["post"]["responses"]
+    assert {"411", "413", "422", "429", "503"} <= set(risposte)
+
+
+def test_troppe_analisi_in_poco_tempo(server, monkeypatch):       # RNF-14
+    monkeypatch.setattr(sicurezza, "limite_analisi", sicurezza.LimiteAnalisi(per_sessione=2, per_indirizzo=100))
+    anna, bruno = TestClient(server), TestClient(server)
+    analizza(anna, url="https://sito1.it")
+    analizza(anna, url="https://sito2.it")
+
+    bloccata = anna.post("/api/analyses", json={"url": "https://sito3.it"})
+    assert bloccata.status_code == 429
+    assert 1 <= int(bloccata.headers["retry-after"]) <= 60
+    assert "Aspetta" in bloccata.json()["errore"]
+    assert anna.get("/api/history").json()["totale"] == 2           # quella bloccata non è stata salvata
+
+    analizza(bruno, url="https://sito3.it")                          # un'altra persona non è toccata
+
+
+def test_cancellare_i_cookie_non_aggira_il_limite(server, monkeypatch):   # RNF-14
+    monkeypatch.setattr(sicurezza, "limite_analisi", sicurezza.LimiteAnalisi(per_sessione=100, per_indirizzo=3))
+    for numero in range(3):
+        analizza(TestClient(server), url=f"https://sito{numero}.it")   # ogni volta un "browser" nuovo
+    respinta = TestClient(server).post("/api/analyses", json={"url": "https://sito9.it"})
+    assert respinta.status_code == 429
+    assert sessioni_nel_database() == 3                              # nessuna sessione creata per niente
+
+
+def test_richiesta_troppo_grande(server):                          # RNF-14
+    client = TestClient(server)
+    enorme = b'{"testo": "' + b"a" * (70 * 1024) + b'"}'
+    risposta = client.post("/api/analyses", content=enorme, headers={"Content-Type": "application/json"})
+    assert risposta.status_code == 413
+    assert "troppo grande" in risposta.json()["errore"]
+
+
+def test_caratteri_invisibili(server):                             # RNF-14
+    client = TestClient(server)
+    rifiutata = client.post("/api/analyses", json={"url": "https://esempio.it/\u0000login"})
+    assert rifiutata.status_code == 422 and "caratteri non validi" in rifiutata.json()["errore"]
+    pulita = analizza(client, testo="Il tuo conto\u0000 è stato bloccato\u0007 oggi.")
+    assert pulita["testo"] == "Il tuo conto è stato bloccato oggi."
+
+
+def test_errore_imprevisto_senza_dettagli_tecnici(server, monkeypatch):
+    def guasto(url, testo):
+        raise RuntimeError("dettaglio interno del server")
+
+    monkeypatch.setattr(analisi_combinata, "analizza", guasto)
+    client = TestClient(server, raise_server_exceptions=False)
+    risposta = client.post("/api/analyses", json={"url": "https://www.esempio.it"})
+    assert risposta.status_code == 500
+    assert risposta.json() == {"errore": "Si è verificato un errore imprevisto. Riprova tra poco."}
+    assert "dettaglio interno" not in risposta.text
+    assert "default-src 'self'" in risposta.headers["content-security-policy"]
+    assert sessioni_nel_database() == 0                              # niente sessione per un'analisi fallita

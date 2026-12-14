@@ -12,6 +12,7 @@ from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 
 from backend import database as db
+from backend import sicurezza
 from backend.cronologia import fattori_da_salvare, risultato_salvato
 from backend.ml import analisi_combinata
 from backend.ml.analizzatore_testo import carica_modello_testo
@@ -77,9 +78,12 @@ async def ciclo_di_vita(app: FastAPI):
 app = FastAPI(
     title="URLearn API",
     description="API per l'analisi di URL e testi sospetti di phishing",
-    version="0.8.0",
+    version="0.10.0",
     lifespan=ciclo_di_vita,
 )
+
+# Tappa 10a: ogni richiesta passa dal filtro di sicurezza (intestazioni HTTP, grandezza massima)
+app.add_middleware(sicurezza.MiddlewareSicurezza)
 
 
 @app.exception_handler(RequestValidationError)
@@ -93,15 +97,42 @@ async def errori_in_italiano(request: Request, exc: RequestValidationError):
     return JSONResponse(status_code=422, content={"errore": messaggio})
 
 
-def sessione_corrente(request: Request, response: Response) -> str:
-    """Riconosce il visitatore dal cookie; se è nuovo, gli crea una sessione (RF-18).
+@app.exception_handler(Exception)
+async def errore_imprevisto(request: Request, exc: Exception):
+    """Un errore non previsto: all'utente un messaggio chiaro, senza dettagli tecnici del server
+    (che aiuterebbero un attaccante). I dettagli completi li scrive uvicorn nel terminale.
+
+    Questa risposta viene preparata "fuori" dal filtro di sicurezza: le intestazioni le aggiungiamo qui.
+    """
+    return JSONResponse(status_code=500,
+                        headers=sicurezza.intestazioni_sicurezza(request.url.path),
+                        content={"errore": "Si è verificato un errore imprevisto. Riprova tra poco."})
+
+
+def indirizzo_client(request: Request) -> str:
+    """L'indirizzo IP di chi fa la richiesta (dietro Caddy, nella Tappa 10c, lo passa Caddy stesso)."""
+    return request.client.host if request.client else "sconosciuto"
+
+
+def sessione_corrente(request: Request, response: Response) -> str | None:
+    """Riconosce il visitatore dal cookie (RF-18). None se non ha ancora una sessione.
+
+    La sessione nasce solo con la PRIMA ANALISI (vedi analizza): chi apre soltanto le pagine non
+    lascia nessuna traccia nel database (RNF-16), e chi cancella i cookie a ogni richiesta non può
+    riempire il database di sessioni vuote, perché le analisi hanno un limite al minuto (RNF-14).
+    Per chi non ha una sessione il database non trova nulla: cronologia vuota, "Analisi non trovata".
 
     Il cookie viene RINNOVATO a ogni visita: dura 90 giorni dall'ultima volta che si usa URLearn,
     non dalla prima. Le singole analisi, invece, si cancellano comunque dopo 90 giorni (RNF-16).
     """
     id_sessione = request.cookies.get(NOME_COOKIE)
     if id_sessione is None or not db.sessione_esiste(id_sessione):
-        id_sessione = db.crea_sessione()
+        return None
+    imposta_cookie(response, id_sessione)
+    return id_sessione
+
+
+def imposta_cookie(response: Response, id_sessione: str) -> None:
     response.set_cookie(
         key=NOME_COOKIE,
         value=id_sessione,
@@ -110,7 +141,6 @@ def sessione_corrente(request: Request, response: Response) -> str:
         samesite="strict",
         secure=COOKIE_SICURO,
     )
-    return id_sessione
 
 
 @app.get("/api/health", tags=["servizio"])
@@ -135,20 +165,34 @@ def prepara_spiegazione(id_analisi: int, esito: dict):
 
 # ---------------------------------------------------------------- Analisi
 
-@app.post("/api/analyses", response_model=RisultatoAnalisi, tags=["analisi"], summary="Analizza un link e/o un testo")
-def analizza(richiesta: RichiestaAnalisi, attivita: BackgroundTasks,
-             id_sessione: str = Depends(sessione_corrente)):
+@app.post("/api/analyses", response_model=RisultatoAnalisi, tags=["analisi"], summary="Analizza un link e/o un testo",
+          responses={
+              411: {"description": "Richiesta senza lunghezza dichiarata (Content-Length)"},
+              413: {"description": "Richiesta troppo grande (oltre 64 KB)"},
+              422: {"description": "Dati non validi: il motivo è nel campo \"errore\", in italiano"},
+              429: {"description": "Troppe analisi in poco tempo: Retry-After dice quanti secondi aspettare"},
+              503: {"description": "I modelli di analisi non sono ancora pronti"},
+          })
+def analizza(richiesta: RichiestaAnalisi, attivita: BackgroundTasks, request: Request, response: Response,
+             id_sessione: str | None = Depends(sessione_corrente)):
     """Analizza un URL e/o un testo (anche insieme, RF-05) e salva il risultato (RF-11).
 
+    0. controlla di non superare il limite di analisi al minuto (RNF-14);
     1. nasconde i dati personali;
     2. se questo visitatore ha GIÀ analizzato lo stesso contenuto, restituisce subito il risultato
        salvato, senza rifare l'analisi (RF-14), a meno che forza_nuova sia true;
-    3. altrimenti analizza, salva e risponde SUBITO con il verdetto;
+    3. altrimenti analizza, salva e risponde SUBITO con il verdetto
+       (alla prima analisi di un visitatore nuovo, prima di salvare crea la sua sessione e il cookie);
     4. in sottofondo, chiede la spiegazione all'assistente (si legge poi con GET .../spiegazione).
     """
+    attesa = sicurezza.limite_analisi.prova(id_sessione, indirizzo_client(request))
+    if attesa:
+        return JSONResponse(status_code=429, headers={"Retry-After": str(attesa)},
+                            content={"errore": sicurezza.messaggio_attesa(attesa)})
+
     url, testo, nascosti = analisi_combinata.maschera_input(richiesta.url, richiesta.testo)
 
-    if not richiesta.forza_nuova:
+    if id_sessione is not None and not richiesta.forza_nuova:
         precedente = db.cerca_analisi_uguale(id_sessione, url, testo)
         if precedente is not None:
             return risultato_salvato(precedente, da_cronologia=True)
@@ -160,6 +204,11 @@ def analizza(richiesta: RichiestaAnalisi, attivita: BackgroundTasks,
             status_code=503,
             content={"errore": "Il servizio di analisi non è ancora pronto. Riprova più tardi."},
         )
+
+    if id_sessione is None:  # la prima analisi di questo visitatore: adesso nasce la sua sessione (RF-18)
+        id_sessione = db.crea_sessione()
+        imposta_cookie(response, id_sessione)
+        sicurezza.limite_analisi.conta_nuova_sessione(id_sessione)
 
     salvata = db.salva_analisi(
         id_sessione, url, testo, esito["verdetto"], esito["punteggio"],
@@ -180,7 +229,7 @@ def analizza(richiesta: RichiestaAnalisi, attivita: BackgroundTasks,
 
 @app.get("/api/analyses/{id_analisi}", response_model=RisultatoAnalisi, tags=["analisi"],
          summary="Riapre un'analisi salvata")
-def dettaglio_analisi(id_analisi: int, id_sessione: str = Depends(sessione_corrente)):
+def dettaglio_analisi(id_analisi: int, id_sessione: str | None = Depends(sessione_corrente)):
     """Il risultato completo di un'analisi della cronologia, con la spiegazione XAI (RF-13).
 
     Non rifà l'analisi: mostra ciò che era stato salvato.
@@ -192,7 +241,7 @@ def dettaglio_analisi(id_analisi: int, id_sessione: str = Depends(sessione_corre
 
 
 @app.delete("/api/analyses/{id_analisi}", status_code=204, tags=["cronologia"], summary="Elimina un'analisi")
-def elimina_analisi(id_analisi: int, id_sessione: str = Depends(sessione_corrente)):
+def elimina_analisi(id_analisi: int, id_sessione: str | None = Depends(sessione_corrente)):
     """Elimina una singola analisi della cronologia (RF-15). 204 = eliminata, niente da restituire."""
     if not db.elimina_analisi(id_analisi, id_sessione):
         return JSONResponse(status_code=404, content=NON_TROVATA)
@@ -201,7 +250,7 @@ def elimina_analisi(id_analisi: int, id_sessione: str = Depends(sessione_corrent
 
 @app.get("/api/analyses/{id_analisi}/spiegazione", response_model=SpiegazioneAssistente, tags=["analisi"],
          summary="Spiegazione in parole semplici")
-def spiegazione_assistente(id_analisi: int, id_sessione: str = Depends(sessione_corrente)):
+def spiegazione_assistente(id_analisi: int, id_sessione: str | None = Depends(sessione_corrente)):
     """La spiegazione in parole semplici: "in_preparazione" finché l'assistente non ha finito."""
     trovata = db.leggi_spiegazione(id_analisi, id_sessione)
     if trovata is None:  # non esiste, oppure appartiene a un'altra persona: rispondiamo allo stesso modo
@@ -218,7 +267,7 @@ def cronologia(
     al: datetime | None = None,
     pagina: Annotated[int, Query(ge=1)] = 1,
     per_pagina: Annotated[int, Query(ge=1, le=50)] = 10,
-    id_sessione: str = Depends(sessione_corrente),
+    id_sessione: str | None = Depends(sessione_corrente),
 ):
     """Le analisi del visitatore (solo le sue), dalla più recente, una pagina alla volta (RF-12).
 
@@ -240,7 +289,7 @@ def cronologia(
 
 
 @app.delete("/api/history", response_model=EsitoSvuotamento, tags=["cronologia"], summary="Svuota la cronologia")
-def svuota_cronologia(id_sessione: str = Depends(sessione_corrente)):
+def svuota_cronologia(id_sessione: str | None = Depends(sessione_corrente)):
     """Elimina TUTTE le analisi del visitatore (RF-15, RNF-16: cancellazione su richiesta)."""
     return {"eliminate": db.svuota_cronologia(id_sessione)}
 
