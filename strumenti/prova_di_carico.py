@@ -20,6 +20,9 @@ Opzioni principali:
     --utenti 10        quante persone simulate (predefinito: 10)
     --durata 180       quanti secondi dura la prova con tutte le persone (predefinito: 180)
     --indirizzo URL    dove risponde il server (predefinito: http://127.0.0.1:8000)
+    --certificato FILE il certificato dell'autorità di Caddy, se Windows non lo conosce già
+Con Docker (Tappa 10c) il sito è in HTTPS:
+    python strumenti/prova_di_carico.py --indirizzo https://localhost
 
 I RISULTATI
 Sullo schermo, con il confronto con i requisiti, e in un file JSON nella cartella
@@ -32,11 +35,14 @@ import http.cookiejar
 import json
 import math
 import random
+import socket
+import ssl
 import statistics
 import sys
 import threading
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from datetime import datetime
 from pathlib import Path
@@ -71,14 +77,20 @@ ESEMPI = [
 # ---------------------------------------------------------------- Il "browser" simulato
 
 class Browser:
-    """Un browser simulato: tiene i suoi cookie, quindi ha la sua sessione su URLearn."""
+    """Un browser simulato: tiene i suoi cookie, quindi ha la sua sessione su URLearn.
 
-    def __init__(self, indirizzo: str):
+    contesto_ssl serve solo per HTTPS: dice di quali certificati fidarsi.
+    """
+
+    def __init__(self, indirizzo: str, contesto_ssl: ssl.SSLContext | None = None):
         self.indirizzo = indirizzo.rstrip("/")
-        self._apri = urllib.request.build_opener(
+        gestori = [
             urllib.request.ProxyHandler({}),   # il server è sul nostro computer: niente proxy di rete
             urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()),
-        ).open
+        ]
+        if contesto_ssl is not None:
+            gestori.append(urllib.request.HTTPSHandler(context=contesto_ssl))
+        self._apri = urllib.request.build_opener(*gestori).open
 
     def chiedi(self, metodo: str, percorso: str, dati: dict | None = None) -> tuple[int, dict | None]:
         """Fa una richiesta al server: restituisce (codice HTTP, risposta JSON).
@@ -154,11 +166,11 @@ def _descrivi_errore(dove: str, codice: int, risposta: dict | None) -> str:
     return f"{dove}: codice {codice}" + (f" ({messaggio})" if messaggio else "")
 
 
-def persona(numero: int, indirizzo: str, partenza: threading.Barrier, durata: float,
+def persona(numero: int, nuovo_browser, partenza: threading.Barrier, durata: float,
             pausa: tuple[float, float], intervallo: float, misure: list, lucchetto: threading.Lock):
     """Una persona simulata: ripete il giro finché la prova non finisce, poi svuota la sua cronologia."""
     casuale = random.Random(numero)          # ognuna sceglie diversamente, ma la prova è ripetibile
-    browser = Browser(indirizzo)
+    browser = nuovo_browser()
     partenza.wait(timeout=60)                # tutte le persone partono nello stesso istante
     fine = time.monotonic() + durata
     while time.monotonic() < fine:
@@ -237,9 +249,9 @@ def _secondi(valore: float | None) -> str:
 
 # ---------------------------------------------------------------- La prova
 
-def prova_di_riferimento(indirizzo: str, quante: int, intervallo: float) -> list[dict]:
+def prova_di_riferimento(nuovo_browser, quante: int, intervallo: float) -> list[dict]:
     """Una persona sola fa alcune analisi una dopo l'altra: sono i tempi "a server tranquillo"."""
-    browser = Browser(indirizzo)
+    browser = nuovo_browser()
     misure = []
     for numero in range(quante):
         misura = un_giro(browser, ESEMPI[numero % len(ESEMPI)], intervallo)
@@ -250,12 +262,12 @@ def prova_di_riferimento(indirizzo: str, quante: int, intervallo: float) -> list
     return misure
 
 
-def prova_con_tutti(indirizzo: str, utenti: int, durata: float, pausa: tuple[float, float],
+def prova_con_tutti(nuovo_browser, utenti: int, durata: float, pausa: tuple[float, float],
                     intervallo: float, avanzamento=print) -> list[dict]:
     misure, lucchetto = [], threading.Lock()
     partenza = threading.Barrier(utenti)
     persone = [threading.Thread(target=persona, daemon=True,
-                                args=(numero, indirizzo, partenza, durata, pausa, intervallo, misure, lucchetto))
+                                args=(numero, nuovo_browser, partenza, durata, pausa, intervallo, misure, lucchetto))
                for numero in range(1, utenti + 1)]
     for p in persone:
         p.start()
@@ -269,6 +281,20 @@ def prova_con_tutti(indirizzo: str, utenti: int, durata: float, pausa: tuple[flo
                 errori = sum(1 for m in misure if "errore" in m)
                 avanzamento(f"  ... {trascorsi:.0f} s su {durata:.0f}: {len(misure)} analisi, {errori} errori")
     return misure
+
+
+def versione_tls(indirizzo: str, contesto_ssl: ssl.SSLContext | None = None) -> str | None:
+    """Con HTTPS: la versione di TLS concordata con il server (RNF-12 chiede almeno TLS 1.2).
+
+    Per un indirizzo http:// restituisce None.
+    """
+    parti = urllib.parse.urlsplit(indirizzo)
+    if parti.scheme != "https":
+        return None
+    contesto = contesto_ssl or ssl.create_default_context()
+    with socket.create_connection((parti.hostname, parti.port or 443), timeout=10) as connessione:
+        with contesto.wrap_socket(connessione, server_hostname=parti.hostname) as cifrata:
+            return cifrata.version()
 
 
 def stampa_tabella(riferimento: dict | None, carico: dict, utenti: int) -> None:
@@ -304,9 +330,13 @@ def leggi_argomenti(argomenti=None) -> argparse.Namespace:
     analizzatore.add_argument("--intervallo", type=float, default=0.5,
                               help="ogni quanti secondi chiedere se la spiegazione è pronta")
     analizzatore.add_argument("--cartella", type=Path, default=CARTELLA_RISULTATI, help="dove salvare i risultati")
+    analizzatore.add_argument("--certificato", type=Path,
+                              help="(HTTPS) il certificato dell'autorità di cui fidarsi, es. caddy-root.crt")
     valori = analizzatore.parse_args(argomenti)
     if valori.utenti < 1 or valori.durata <= 0 or valori.riferimento < 0 or valori.pausa[0] > valori.pausa[1]:
         analizzatore.error("controlla i valori: almeno 1 persona, durata positiva, pausa MIN non maggiore di MAX")
+    if valori.certificato and not valori.certificato.is_file():
+        analizzatore.error(f"il file del certificato non esiste: {valori.certificato}")
     return valori
 
 
@@ -316,7 +346,22 @@ def main(argomenti=None) -> int:
     print("PROVA DI CARICO DI URLEARN")
     print("=" * 76)
 
-    controllo = Browser(opzioni.indirizzo)
+    contesto_ssl = ssl.create_default_context(cafile=opzioni.certificato) if opzioni.certificato else None
+
+    def nuovo_browser():
+        return Browser(opzioni.indirizzo, contesto_ssl)
+
+    try:
+        tls = versione_tls(opzioni.indirizzo, contesto_ssl)
+    except ssl.SSLCertVerificationError as errore:
+        print(f"Il certificato di {opzioni.indirizzo} non è tra quelli di cui il computer si fida "
+              f"(motivo: {errore.verify_message}).")
+        print("Installa il certificato di Caddy (istruzioni della Tappa 10c) oppure indicalo con --certificato.")
+        return 2
+    except OSError:
+        tls = None                           # il server non risponde: lo diciamo subito qui sotto
+
+    controllo = nuovo_browser()
     codice, _ = controllo.chiedi("GET", "/api/health")
     if codice != 200:
         print(f"Il server non risponde su {opzioni.indirizzo}.")
@@ -325,11 +370,13 @@ def main(argomenti=None) -> int:
     _, schema = controllo.chiedi("GET", "/openapi.json")
     versione = ((schema or {}).get("info") or {}).get("version", "sconosciuta")
     print(f"Server: {opzioni.indirizzo} (versione {versione})")
+    if tls:
+        print(f"Connessione cifrata con {tls} (RNF-12: almeno TLS 1.2)")
 
     riferimento = None
     if opzioni.riferimento:
         print(f"\n1) Prova di riferimento: 1 persona, {opzioni.riferimento} analisi una dopo l'altra...")
-        misure_riferimento = prova_di_riferimento(opzioni.indirizzo, opzioni.riferimento, opzioni.intervallo)
+        misure_riferimento = prova_di_riferimento(nuovo_browser, opzioni.riferimento, opzioni.intervallo)
         riferimento = riassumi(misure_riferimento)
         if riferimento["errori"]:
             print(f"   Errore già con una persona sola: {riferimento['primo_errore']}")
@@ -339,7 +386,7 @@ def main(argomenti=None) -> int:
         misure_riferimento = []
 
     print(f"\n2) Prova con {opzioni.utenti} persone insieme per {opzioni.durata:.0f} secondi...")
-    misure = prova_con_tutti(opzioni.indirizzo, opzioni.utenti, opzioni.durata,
+    misure = prova_con_tutti(nuovo_browser, opzioni.utenti, opzioni.durata,
                              tuple(opzioni.pausa), opzioni.intervallo)
     carico = riassumi(misure)
     requisiti = controlla_requisiti(carico, opzioni.utenti)
@@ -362,6 +409,7 @@ def main(argomenti=None) -> int:
         "data": datetime.now().isoformat(timespec="seconds"),
         "server": opzioni.indirizzo,
         "versione": versione,
+        "tls": tls,
         "impostazioni": {"utenti": opzioni.utenti, "durata_secondi": opzioni.durata,
                          "analisi_di_riferimento": opzioni.riferimento, "pausa_secondi": list(opzioni.pausa),
                          "intervallo_secondi": opzioni.intervallo},
