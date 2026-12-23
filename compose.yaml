@@ -1,0 +1,90 @@
+# URLearn con Docker (Tappa 10c): un solo comando avvia tutto il sistema.
+#
+#   docker compose up -d --build    costruisce e avvia (la prima volta scarica diversi GB)
+#   docker compose ps               mostra lo stato dei servizi
+#   docker compose logs -f app      mostra i messaggi del server (Ctrl+C per smettere di guardarli)
+#   docker compose down             ferma tutto: cronologia, modelli e certificati restano nei volumi
+#
+# Il sito si apre su https://localhost
+# Le impostazioni si cambiano nel file .env (vedi .env.example).
+
+name: urlearn
+
+services:
+  # La "porta d'ingresso": riceve le connessioni HTTPS (RNF-12) e le passa al server.
+  # È l'UNICO servizio raggiungibile dal computer: gli altri comunicano solo tra loro.
+  caddy:
+    image: caddy:2
+    restart: on-failure
+    ports:
+      - "80:80"           # solo per rimandare subito a HTTPS
+      - "443:443"         # HTTPS
+      - "443:443/udp"     # HTTPS con HTTP/3
+    environment:
+      URLEARN_DOMINIO: ${URLEARN_DOMINIO:-localhost}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-dati:/data            # l'autorità di certificazione e i certificati
+      - caddy-config:/config
+    depends_on:
+      - app
+
+  # Il server di URLearn (FastAPI), costruito con il Dockerfile
+  app:
+    build: .
+    image: urlearn-app
+    pull_policy: build              # a ogni avvio Docker controlla se il codice è cambiato
+    restart: on-failure
+    env_file:
+      - path: .env
+        required: false
+    # Queste impostazioni valgono SEMPRE in Docker, anche se il file .env dice altro
+    environment:
+      URLEARN_DB: /app/data/urlearn.db
+      URLEARN_MODELLO_URL: /app/ml/models/modello_url.joblib
+      URLEARN_MODELLO_TESTO: /app/ml/models/modello_testo.joblib
+      URLEARN_OLLAMA_URL: http://ollama:11434
+      URLEARN_COOKIE_SECURE: "true"            # il sito è in HTTPS: il cookie viaggia solo cifrato
+      URLEARN_LLM_MODELLO: ${URLEARN_LLM_MODELLO:-qwen2.5:7b}
+      URLEARN_LLM_CONTEMPORANEI: ${URLEARN_LLM_CONTEMPORANEI:-2}
+    volumes:
+      - dati:/app/data              # il database con la cronologia
+    depends_on:
+      - ollama
+
+  # L'assistente IA
+  ollama:
+    image: ollama/ollama:${OLLAMA_VERSIONE:-0.40.21}
+    restart: on-failure
+    environment:
+      # Quante spiegazioni Ollama scrive nello stesso momento: lo stesso numero che usa il server
+      OLLAMA_NUM_PARALLEL: ${URLEARN_LLM_CONTEMPORANEI:-2}
+    volumes:
+      - modelli-ollama:/root/.ollama
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 10s
+      timeout: 5s
+      start_period: 10s
+      retries: 30
+
+  # Scarica il modello dell'assistente la prima volta (circa 4,7 GB), poi si chiude da solo.
+  # Le volte successive vede che il modello c'è già e si chiude subito.
+  ollama-modello:
+    image: ollama/ollama:${OLLAMA_VERSIONE:-0.40.21}
+    restart: "no"
+    environment:
+      OLLAMA_HOST: ollama:11434
+      MODELLO: ${URLEARN_LLM_MODELLO:-qwen2.5:7b}
+    entrypoint: ["/bin/sh", "-c", "ollama show \"$$MODELLO\" > /dev/null 2>&1 || ollama pull \"$$MODELLO\""]
+    depends_on:
+      ollama:
+        condition: service_healthy
+
+# I volumi sono "cassetti" di Docker che conservano i dati anche quando i contenitori vengono
+# ricreati. Si cancellano SOLO con "docker compose down -v" (attenzione: cancella anche la cronologia).
+volumes:
+  dati:
+  modelli-ollama:
+  caddy-dati:
+  caddy-config:

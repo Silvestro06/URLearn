@@ -1,0 +1,16 @@
+# Cartelle e file che Docker NON deve leggere quando costruisce l'immagine (Tappa 10c).
+# Così la costruzione è più veloce e nell'immagine non finiscono dati personali,
+# impostazioni locali o file che non servono al server.
+.git
+.github
+.venv
+**/__pycache__
+.pytest_cache
+.ruff_cache
+.env
+# solo la cartella data principale (il database): frontend/data serve al sito e resta
+data
+*.db
+ml/datasets
+docs
+tests

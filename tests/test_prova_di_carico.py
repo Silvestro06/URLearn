@@ -186,6 +186,15 @@ def test_gli_errori_del_server_vengono_contati(server_finto, tmp_path, capsys):
     assert not risultati["requisiti"][2]["superato"]                 # RNF-03 non superato
 
 
+def test_versione_tls_solo_con_https():
+    assert carico.versione_tls("http://127.0.0.1:8000") is None
+
+
+def test_il_certificato_indicato_deve_esistere(tmp_path):
+    with pytest.raises(SystemExit):
+        carico.leggi_argomenti(["--certificato", str(tmp_path / "non-esiste.crt")])
+
+
 def test_server_spento(tmp_path, capsys):
     assert carico.main(["--indirizzo", "http://127.0.0.1:9", "--cartella", str(tmp_path)]) == 2
     assert "Il server non risponde" in capsys.readouterr().out
