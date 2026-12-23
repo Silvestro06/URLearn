@@ -1,0 +1,83 @@
+\chapter{Requisiti, architettura e stack tecnologico}
+\label{cap:architettura}
+
+\input{capitoli/04a_requisiti}
+
+{\tolerance=1000 \setlength{\emergencystretch}{6em}
+\input{capitoli/04b_diagrammi_uml}}
+
+\section{L'architettura}
+
+URLearn è un'applicazione a tre livelli: le pagine nel browser, il server con la logica e i modelli, il database. Il nucleo di analisi non conosce l'interfaccia: i due si parlano solo attraverso un'\textbf{API REST} documentata. In questo modo si può cambiare la grafica senza toccare i modelli, come abbiamo fatto nella revisione finale (sezione~\ref{sec:interfaccia}), oppure usare gli stessi modelli da un altro programma.
+
+In esercizio il sistema è diviso in tre contenitori Docker (figura~\ref{fig:deployment}).
+
+\begin{figure}[H]
+\centering
+\resizebox{\textwidth}{!}{\input{figure/deployment}}
+\caption{La vista di distribuzione. Solo \codice{caddy} è raggiungibile dall'esterno; i cilindri sono i volumi, che conservano i dati anche quando i contenitori vengono ricreati.}
+\label{fig:deployment}
+\end{figure}
+
+\begin{itemize}
+  \item \codice{caddy} è l'unica porta d'ingresso: cifra le connessioni e le passa al server.
+  \item \codice{app} contiene il server, i modelli e le pagine del sito. Non è raggiungibile direttamente.
+  \item \codice{ollama} esegue il modello linguistico sulla scheda video. Se si ferma, il resto continua a funzionare.
+\end{itemize}
+
+\section{L'interfaccia REST}
+
+La tabella~\ref{tab:api} elenca gli indirizzi dell'API. La documentazione interattiva, generata dal codice, si apre aggiungendo \codice{/docs} all'indirizzo del sito.
+
+\begin{table}[H]
+\centering
+\caption{L'API di URLearn.}
+\label{tab:api}
+\begin{tabular}{P{1.5cm} P{5.75cm} P{7.1cm}}
+\toprule
+\testa{Metodo} & \testa{Indirizzo} & \testa{Che cosa fa} \\
+\midrule
+POST & \codice{/api/analyses} & Analizza un link, un testo o entrambi \\
+GET & \codice{/api/analyses/\{id\}} & Riapre un'analisi salvata \\
+GET & \codice{/api/analyses/\{id\}/spiegazione} & Dice se la spiegazione è pronta e la restituisce \\
+DELETE & \codice{/api/analyses/\{id\}} & Elimina un'analisi \\
+GET & \codice{/api/history} & Elenca le analisi, con filtri e pagine \\
+DELETE & \codice{/api/history} & Svuota la cronologia \\
+GET & \codice{/api/health} & Dice se il server è attivo \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Ogni errore ha un codice HTTP preciso e un messaggio in italiano: 422 per un input non valido, 413 per una richiesta troppo grande, 429 per troppe richieste, 503 se i modelli non sono ancora pronti.
+
+\section{Il database}
+
+Bastano due tabelle SQLite. \codice{sessioni} contiene un codice casuale e la data di creazione. \codice{analisi} contiene il contenuto già mascherato, il verdetto, il punteggio, i fattori in formato JSON, la spiegazione e il suo stato. Il database stesso rifiuta valori impossibili, come un verdetto sconosciuto o un punteggio maggiore di 100, e cancella le analisi insieme alla sessione a cui appartengono.
+
+\section{Lo stack tecnologico}
+
+La tabella~\ref{tab:stack} elenca le tecnologie. I criteri di scelta sono stati tre: licenza open source, maturità e semplicità. Per questo l'interfaccia usa HTML, CSS e JavaScript senza framework, e il database è un semplice file.
+
+\begin{table}[H]
+\centering
+\caption{Lo stack tecnologico.}
+\label{tab:stack}
+\begin{tabular}{P{2.7cm} P{6.4cm} P{3.0cm} P{2.0cm}}
+\toprule
+\testa{Livello} & \testa{Tecnologia e versione} & \testa{Ruolo} & \testa{Licenza} \\
+\midrule
+Interfaccia & HTML, CSS, JavaScript & Pagine del sito & --- \\
+Caratteri & Atkinson Hyperlegible Next e Mono, Bowlby One & Testi, indirizzi, titoli & OFL 1.1 \\
+Server & Python 3.12, FastAPI 0.165, Uvicorn 0.55, Pydantic 2.14 & API e controlli & PSF, MIT, BSD \\
+Database & SQLite & Cronologia & Pubblico dominio \\
+Modello indirizzi & LightGBM 4.7 & Classificazione & MIT \\
+Modello testo & sentence-transformers 6.3, PyTorch 2.15, scikit-learn 1.9 & Embedding e classificazione & Apache 2.0, BSD \\
+Assistente & Qwen2.5 7B su Ollama 0.40.22 & Spiegazioni & Apache 2.0, MIT \\
+HTTPS & Caddy 2 & Porta d'ingresso & Apache 2.0 \\
+Distribuzione & Docker Compose & Avvio del sistema & Apache 2.0 \\
+Qualità & pytest 9.2, GitHub Actions & Test automatici & MIT \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Il requisito RNF-24 chiede solo software open source. Lo rispettano tutte le parti necessarie; restano fuori due componenti facoltativi: i driver NVIDIA, che servono solo per usare la scheda video, e Docker Desktop, la versione per Windows, sostituibile con Docker Engine.

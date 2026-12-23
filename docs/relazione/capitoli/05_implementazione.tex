@@ -1,0 +1,190 @@
+\chapter{Implementazione}
+\label{cap:implementazione}
+
+\section{Com'è organizzato il codice}
+
+Il progetto conta circa 8.500 righe tra server, modelli, strumenti e interfaccia, più 2.400 righe di test.
+
+\begin{lstlisting}
+backend/       server: API, database, controlli, sicurezza
+backend/ml/    analisi: caratteristiche, regole, modelli, spiegazioni, mascheramento
+frontend/      pagine del sito, stile, JavaScript, disegni, contenuti della sezione Impara
+ml/            addestramento e valutazione dei modelli, messaggi di prova
+strumenti/     prova di carico, preparazione dell'immagine Docker
+tests/         test automatici
+docs/          risultati delle prove di carico e documentazione
+\end{lstlisting}
+
+La cartella \codice{backend/ml} è usata sia dal server sia dall'addestramento. È una scelta deliberata: se il calcolo delle caratteristiche fosse scritto due volte, una piccola differenza basterebbe a rovinare le previsioni senza che nessun errore la segnali.
+
+\section{Il percorso di un'analisi}
+
+La figura~\ref{fig:flusso} riassume il percorso, dal messaggio incollato alla spiegazione. Il punto centrale è la separazione tra ciò che è veloce e ciò che è lento: il verdetto arriva subito, mentre la spiegazione si prepara dopo, senza bloccare la pagina.
+
+\begin{figure}[H]
+\centering
+\resizebox{\textwidth}{!}{\input{figure/flusso}}
+\caption{Dal messaggio al verdetto (in alto) e alla spiegazione (in basso). Le linee tratteggiate sono i percorsi di riserva.}
+\label{fig:flusso}
+\end{figure}
+
+I diagrammi di sequenza della sezione~\ref{sec:uml-sequenza} (figure~\ref{fig:sequenza-a} e~\ref{fig:sequenza-b}) descrivono gli stessi passaggi con i nomi delle classi e delle operazioni.
+
+\section{Nascondere i dati personali}
+
+Il mascheramento è la prima operazione eseguita: tutto ciò che viene dopo, cronologia compresa, lavora sul testo già ripulito. Il sistema riconosce indirizzi email, numeri di telefono, IBAN, numeri di carta, codici fiscali, codici numerici e nomi, e li sostituisce con un'etichetta:
+
+\begin{lstlisting}
+Ciao Marco, chiamami al 333 1234567  →  Ciao [NOME], chiamami al [TELEFONO]
+\end{lstlisting}
+
+Per i numeri di carta si controlla anche la formula di Luhn, che le carte vere rispettano, così un numero d'ordine non viene scambiato per una carta. Il mascheramento è basato su regole e ha un limite da dichiarare: i nomi si riconoscono solo dopo un saluto («Gentile Mario Rossi») o in una firma («A presto, Giulia»). Un nome scritto altrove non viene nascosto.
+
+\section{Una spiegazione che non può inventare}
+\label{sec:controllore}
+
+Un modello linguistico scrive bene ma non garantisce di dire il vero. Abbiamo risolto il problema limitando ciò che può sapere e controllando ciò che scrive.
+
+\begin{enumerate}
+  \item \textbf{Riceve solo fatti.} L'LLM non riceve il messaggio intero, ma un elenco numerato di fatti già calcolati, in ordine di importanza, con al massimo brevi citazioni già mascherate. In più riceve alcuni consigli scritti da noi.
+  \item \textbf{Risponde in uno schema fisso.} Ollama impone un formato JSON in cui ogni frase deve indicare i fatti su cui si basa, scegliendo solo tra quelli esistenti.
+  \item \textbf{Un controllore verifica ogni frase.} Una frase viene scartata se contiene numeri, nomi, indirizzi o citazioni che non sono nei fatti, se contraddice il verdetto o se non parla dei fatti che cita.
+  \item \textbf{C'è sempre una riserva.} Se nessuna frase è valida, o se l'LLM non risponde entro 8 secondi, l'utente vede un testo preparato in anticipo dagli stessi fatti.
+\end{enumerate}
+
+Per il messaggio della figura~\ref{fig:risultato} l'LLM ha ricevuto undici fatti, tra cui questi:
+
+\begin{lstlisting}
+F0: L'analisi indica che questo contenuto è molto probabilmente una truffa (phishing):
+    verdetto «Pericoloso», con un rischio di 100 su 100.
+F1: Nel link: compare il nome di un marchio noto, ma il sito non è quello ufficiale
+    (nell'indirizzo: «poste»).
+F5: Nel testo: il messaggio parla di blocchi, sospensioni o problemi di sicurezza,
+    per spaventarti: «sospeso».
+\end{lstlisting}
+
+In 4,7 secondi ha proposto due frasi, entrambe accettate: «Il messaggio è probabilmente una truffa. Il link non porta al sito ufficiale e il testo parla di problemi di sicurezza.» Il consiglio mostrato sotto è sempre il testo esatto scritto da noi: l'LLM può solo sceglierlo.
+
+\section{L'interfaccia}
+\label{sec:interfaccia}
+
+L'interfaccia è pensata per chi non ha competenze tecniche. La prima versione funzionava, ma aveva tre difetti: l'aspetto era monotono, la cronologia mostrava troppe cose insieme e l'invito ad approfondire passava inosservato. Per questo, alla fine del progetto, l'abbiamo ridisegnata per intero. Nel server sono bastate undici righe nuove, nessuna nel codice che analizza i messaggi: è il vantaggio di aver separato l'interfaccia dal nucleo di analisi.
+
+All'apertura si sceglie tra due strade (figura~\ref{fig:scelta}): \emph{Analizza}, per controllare un messaggio, e \emph{Impara}, per allenarsi. Un pulsante in alto a destra porta dall'una all'altra. Dall'apertura del sito al verdetto bastano tre azioni: scegliere Analizza, incollare, premere il pulsante.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=0.49\textwidth]{immagini/iniziale.png}\hfill
+\includegraphics[width=0.49\textwidth]{immagini/impara.png}
+\caption{A sinistra la scelta iniziale; a destra l'indice della sezione Impara, con le sue quattro aree.}
+\label{fig:scelta}
+\end{figure}
+
+La pagina dei risultati (figura~\ref{fig:risultato}) risponde alle domande di chi legge, nell'ordine in cui se le pone. \emph{È una truffa?} C'è il verdetto. \emph{Che cosa faccio adesso?} C'è un elenco ordinato di azioni, diverso per ogni verdetto. \emph{Come me ne accorgo la prossima volta?} C'è la lezione sul trucco usato in quel messaggio. Solo dopo viene il perché, pezzo per pezzo (figura~\ref{fig:perche}).
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\textwidth]{immagini/perche.png}
+\caption{Il perché del verdetto. Ogni parte evidenziata ha lo stesso colore e lo stesso numero della scheda che la spiega.}
+\label{fig:perche}
+\end{figure}
+
+Queste sono le altre scelte.
+
+\begin{itemize}
+  \item \textbf{Evidenziazione comprensibile senza colori.} Chi non distingue i colori segue i numeri. Il verdetto ha sempre un'icona e una parola.
+  \item \textbf{Un'analisi alla volta.} Nella cronologia (figura~\ref{fig:cronologia}) l'elenco sta a sinistra e l'analisi scelta a destra; sul telefono si vede una sola delle due parti.
+  \item \textbf{Si impara provando.} Le 14 lezioni sono divise in quattro aree: trucchi psicologici, link falsi, intelligenza artificiale, casi studio. Ognuna ha un esercizio (figura~\ref{fig:esercizio}): trovare gli indizi in un messaggio, leggere un indirizzo, decidere come va avanti una storia, oppure spostare la soglia di URLearn e scoprire che nessuna posizione elimina tutti gli errori. Ogni segnale che l'analisi può trovare è collegato a una lezione: lo controlla un test automatico.
+  \item \textbf{Uso da tastiera e con lettori di schermo.} L'ordine di navigazione segue quello visivo, c'è un collegamento per saltare al contenuto e gli aggiornamenti della pagina vengono annunciati. Il carattere dei testi, Atkinson Hyperlegible, è disegnato per distinguere le lettere simili, come la O e lo zero: aiuta chi vede poco e fa notare gli indirizzi storpiati.
+  \item \textbf{Dal telefono al monitor grande.} Le stesse pagine si adattano da 320 a 2.560 pixel di larghezza.
+  \item \textbf{Una privacy che si legge.} L'informativa mostra prima le quattro cose essenziali e un messaggio prima e dopo il mascheramento; i dettagli si aprono a richiesta. Un test controlla che quell'esempio corrisponda a ciò che fa davvero il server.
+  \item \textbf{Nessun codice esterno.} Caratteri, disegni e script stanno sul nostro server: nessun altro sito viene a sapere che qualcuno sta usando URLearn. I testi ricevuti vengono mostrati come testo puro, mai come HTML: un messaggio che contiene codice malevolo non può essere eseguito.
+\end{itemize}
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=0.9\textwidth]{immagini/cronologia.png}
+\caption{La cronologia: in alto i filtri, a sinistra le analisi divise per giorno, a destra quella scelta.}
+\label{fig:cronologia}
+\end{figure}
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=0.56\textwidth]{immagini/esercizio.png}
+\caption{L'esercizio della lezione sulla paura, dopo aver trovato due indizi su quattro.}
+\label{fig:esercizio}
+\end{figure}
+
+\section{Cronologia e sessioni}
+
+Non c'è registrazione. Alla prima analisi il server crea una \emph{sessione anonima}, cioè un codice casuale salvato in un cookie che JavaScript non può leggere. Chi apre solo le pagine non lascia nessuna traccia. Ogni operazione sul database riceve la sessione: chi prova ad aprire un'analisi altrui riceve la stessa risposta di chi ne cerca una inesistente, così non può nemmeno sapere se esiste.
+
+Quando un'analisi viene riaperta il sistema non la ricalcola: mostra ciò che era stato salvato. Se invece l'utente incolla un contenuto già analizzato, vede subito il risultato precedente e può scegliere di ripeterlo. Un processo in sottofondo elimina ogni ora ciò che ha più di 90 giorni.
+
+\section{La sicurezza}
+
+La tabella~\ref{tab:sicurezza} riassume i rischi considerati e le contromisure.
+
+\begin{table}[H]
+\centering
+\caption{Rischi e contromisure.}
+\label{tab:sicurezza}
+\begin{tabular}{P{4.6cm} P{9.9cm}}
+\toprule
+\testa{Rischio} & \testa{Contromisura} \\
+\midrule
+Il server usato per visitare siti (SSRF) & Gli indirizzi non vengono mai aperti; due test verificano che i moduli di analisi non usino la rete \\
+Codice nascosto in un messaggio (XSS) & Testo mostrato sempre come testo; una politica del browser (CSP) che accetta solo gli script del sito \\
+Comandi nascosti nei dati (\emph{SQL injection}) & Query con parametri separati dal testo SQL \\
+Uso eccessivo & Al massimo 10 analisi al minuto per persona e 60 per indirizzo IP; richieste fino a 64 KB \\
+Intercettazione & Solo HTTPS con TLS 1.2 o 1.3; il cookie viaggia solo su connessioni cifrate \\
+Richieste da altri siti (CSRF) & Cookie con \codice{SameSite=Strict} \\
+Errori che rivelano dettagli & All'utente un messaggio generico, i dettagli solo nel terminale del server \\
+Dati persi a metà operazione & Ogni scrittura è una transazione: o riesce tutta, o non cambia nulla \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Avvio con Docker}
+
+Tutto il sistema si avvia con \codice{docker compose up -d -{}-build}. La costruzione installa le librerie nelle versioni esatte del progetto e inserisce nell'immagine sia i modelli addestrati sia il modello di embedding: una volta avviato, il sistema funziona anche senza Internet. L'immagine di Ollama è bloccata con la sua impronta digitale, così la dimostrazione usa sempre la stessa versione con cui sono state fatte le prove. Il server gira con un utente senza privilegi e non registra gli indirizzi IP dei visitatori.
+
+Su \codice{localhost} il certificato è creato da Caddy, e la prima volta il browser avvisa di non conoscerlo. Con un dominio vero Caddy ne ottiene da solo uno riconosciuto da tutti i browser.
+
+\section{Note dalla realizzazione}
+\label{sec:note}
+
+Durante lo sviluppo abbiamo annotato gli imprevisti e le decisioni che ne sono nate. La tabella~\ref{tab:note} li riporta in ordine di tempo; quelli che riguardano i modelli sono approfonditi nel capitolo~\ref{cap:validazione}.
+
+{\setlength{\tabcolsep}{5pt}
+\begin{xltabular}{\textwidth}{P{1.35cm} P{6.6cm} Y}
+\caption{Note dalla realizzazione (dicembre 2026).}
+\label{tab:note}\\
+\toprule
+\testa{Data} & \testa{Che cosa è successo} & \testa{Che cosa abbiamo fatto} \\
+\midrule
+\endfirsthead
+\toprule
+\testa{Data} & \testa{Che cosa è successo} & \testa{Che cosa abbiamo fatto} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+4 dic & In PhiUSIIL 58 siti comparivano sia tra i legittimi sia tra le truffe & Esclusi dall'addestramento \\
+7 dic & Il primo modello segnalava il 63\% dei siti legittimi con un sottodominio & Il modello ora valuta solo il dominio registrato (sezione~\ref{sec:scorciatoia}) \\
+7 dic & Due regole sbagliavano: l'estensione \codice{.cloud} sembrava un «icloud» storpiato, e «posted» conteneva «poste» & Regole corrette, con un test per ciascun caso \\
+7 dic & Addestrato solo su testi pubblici, il modello segnalava 9 messaggi italiani legittimi su 22 & Aggiunti 240 messaggi sintetici: errori scesi a 3 (sezione~\ref{sec:sintetici}) \\
+9 dic & 7 spiegazioni su 42 erano quelle di riserva: l'LLM non sempre rispettava il formato richiesto & Schema JSON obbligatorio e fatti ordinati per importanza: nelle prove successive, un messaggio alla volta, l'assistente le ha scritte tutte \\
+9 dic & Con 10 richieste nello stesso istante una spiegazione arrivava dopo 10,1 secondi & Il limite di 8 secondi ora vale per tutta l'operazione, attesa compresa: al massimo 8,0 secondi \\
+10 dic & Con un verdetto «Sicuro» l'assistente citava comunque «la frase più sospetta», confondendo il lettore & Con «Sicuro» quel fatto non viene più passato all'LLM \\
+10 dic & Un secondo gruppo di messaggi sintetici peggiorava il sistema & Esperimento scartato e documentato (sezione~\ref{sec:sintetici}) \\
+14 dic & La sessione nasceva alla prima visita, anche per chi leggeva soltanto & Ora nasce con la prima analisi: chi legge e basta non lascia tracce \\
+14 dic & I test fallivano su GitHub e non sul nostro computer & Una regola di \codice{.gitignore} escludeva le lezioni di Impara: corretta \\
+14 dic & Docker non riusciva a usare la scheda video & Aggiornato il sistema WSL di Windows; preparata anche una configurazione che usa l'Ollama del computer \\
+14 dic & L'etichetta «latest» di Ollama può cambiare versione senza avviso & Immagine bloccata alla versione usata nelle prove \\
+23 dic & L'interfaccia era monotona, la cronologia dispersiva, l'approfondimento poco visibile & Interfaccia ridisegnata per intero (sezione~\ref{sec:interfaccia}) \\
+23 dic & Nelle lezioni il pulsante per tornare all'analisi non compariva più: per riservatezza il browser non dice da quale pagina si arriva & La provenienza ora è scritta nell'indirizzo della lezione, e il pulsante c'è sempre \\
+23 dic & Nella pagina iniziale, premendo il disegno, non si apriva nulla: durante il clic il pulsante si spostava & Difetto scoperto da una prova automatica dell'intero percorso, e corretto \\
+23 dic & Nella cronologia, dopo un filtro, restava aperta un'analisi non più in elenco: si rischiava di eliminare quella sbagliata & L'analisi aperta è sempre una di quelle che si vedono nell'elenco \\
+23 dic & Dopo l'aggiornamento il browser mostrava le pagine nuove con lo stile vecchio, che aveva salvato & Stili e script hanno un indirizzo nuovo; il server chiede al browser di controllare sempre se un file è cambiato \\
+\end{xltabular}}

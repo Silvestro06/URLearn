@@ -1,0 +1,40 @@
+\chapter{Introduzione}
+
+\section{Il problema}
+
+Il \emph{phishing} è una truffa in cui qualcuno si finge una banca, un corriere o un ente pubblico per convincere la vittima a cliccare un link, a consegnare una password o a fare un pagamento. I numeri dicono che è un problema quotidiano: nel secondo trimestre del 2026 l'Anti-Phishing Working Group ha contato 1.069.681 attacchi nel mondo, il 10,1\% in più rispetto ai tre mesi precedenti~\cite{apwg}. In Italia, nel 2025, la Polizia Postale ha trattato 27.085 casi di criminalità informatica economico-finanziaria, con oltre 269 milioni di euro sottratti~\cite{polizia}.
+
+I filtri dei browser e della posta elettronica fermano una parte di questi attacchi, ma quando segnalano un pericolo raramente spiegano il perché. Chi riceve un SMS dubbio resta così con due domande: \emph{posso fidarmi?} e \emph{da che cosa avrei dovuto accorgermene?}
+
+\section{Obiettivi}
+
+URLearn è un'applicazione web in italiano che prova a rispondere a entrambe. L'utente incolla un link, il testo di un'email o di un SMS, oppure tutti e due, e ottiene:
+
+\begin{itemize}
+  \item \textbf{un verdetto}: Sicuro, Sospetto o Pericoloso, con un punteggio di rischio da 0 a 100 e l'elenco di che cosa fare;
+  \item \textbf{una spiegazione}: le parti sospette evidenziate nel testo e nell'indirizzo, i motivi e un riassunto in parole semplici scritto da un modello linguistico;
+  \item \textbf{un'occasione per imparare}: subito sotto il verdetto, la lezione sul trucco usato in quel messaggio, con un esercizio da provare.
+\end{itemize}
+
+La figura~\ref{fig:risultato} mostra il risultato per un messaggio che finge di arrivare da Poste Italiane.
+
+Tre scelte hanno guidato tutto il lavoro. La prima è la \textbf{riservatezza}: i dati personali vengono nascosti prima di ogni altra operazione e nessun testo lascia il server. La seconda è la \textbf{fedeltà}: la spiegazione può dire solo ciò che l'analisi ha davvero trovato. La terza è la \textbf{trasparenza sui limiti}: ogni risultato ricorda che si tratta di una stima e che può essere sbagliata.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{immagini/risultato.png}
+\caption{La pagina dei risultati per un messaggio di prova: il verdetto, la spiegazione in parole semplici, le azioni consigliate e la lezione sul trucco usato. Più in basso la pagina mostra il perché, pezzo per pezzo (figura~\ref{fig:perche}).}
+\label{fig:risultato}
+\end{figure}
+
+\section{I risultati in breve}
+
+Il sistema è completo e funziona su un normale computer con scheda video, avviato con un solo comando. Dei 44 requisiti definiti all'inizio del progetto, 40 sono soddisfatti, 1 lo è in parte, 1 non è stato raggiunto e 2 non sono stati affrontati (capitolo~\ref{cap:validazione}).
+
+\begin{itemize}
+  \item \textbf{Velocità}: con 10 persone collegate insieme, il 95\% dei verdetti arriva entro 0,18 secondi e la spiegazione più lenta in 8,8 secondi. I limiti erano 3 e 10 secondi.
+  \item \textbf{Fedeltà delle spiegazioni}: il 98\% delle frasi proposte dal modello linguistico corrisponde ai fatti dell'analisi; le altre vengono scartate prima di arrivare all'utente.
+  \item \textbf{Riconoscimento delle truffe}: su 60 messaggi italiani mai usati prima, il sistema riconosce 29 truffe su 30, ma segnala per errore 7 messaggi legittimi su 30. L'obiettivo di al massimo il 5\% di falsi allarmi \emph{non è raggiunto}, e sui soli link le truffe riconosciute sono il 53\%.
+\end{itemize}
+
+L'ultimo punto è il limite principale del progetto. Lo discutiamo con gli stessi dettagli dei risultati positivi, perché chi usa uno strumento di sicurezza deve sapere quanto può fidarsene.

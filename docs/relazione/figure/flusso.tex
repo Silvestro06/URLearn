@@ -1,0 +1,37 @@
+% Dal messaggio al verdetto e alla spiegazione
+\begin{tikzpicture}[
+  >={Stealth[length=2.2mm]},
+  passo/.style={draw=bordo, line width=0.6pt, rounded corners=3pt, fill=white, align=center,
+                font=\sffamily\footnotesize, text=inchiostro, inner sep=5pt, minimum height=1.25cm},
+  esito/.style={passo, fill=marchio, draw=marchio, text=white, font=\sffamily\footnotesize\bfseries},
+  freccia/.style={->, draw=bordo, line width=0.8pt},
+  nota/.style={font=\sffamily\scriptsize, text=tenue, align=center}]
+% prima riga: il verdetto
+\node[passo, text width=1.75cm] (input) at (0,0) {Link, testo\\o entrambi};
+\node[passo, text width=2.25cm] (masc) at (3.0,0) {Mascheramento\\dei dati personali};
+\node[passo, text width=3.55cm] (url) at (7.05,1.0) {\textbf{Indirizzi}\\LightGBM + 16 regole};
+\node[passo, text width=3.55cm] (txt) at (7.05,-1.0) {\textbf{Testo}\\embedding + classificatore\\+ 6 famiglie di regole};
+\node[passo, text width=1.95cm] (comb) at (11.05,0) {Combinazione\\dei punteggi};
+\node[esito, text width=1.55cm] (verd) at (14.0,0) {Verdetto e\\punteggio};
+\draw[freccia] (input) -- (masc);
+\draw[freccia] (masc.east) -- ++(0.32,0) |- (url.west);
+\draw[freccia] (masc.east) -- ++(0.32,0) |- (txt.west);
+\draw[freccia] (url.east) -- ++(0.28,0) |- (comb.west);
+\draw[freccia] (txt.east) -- ++(0.28,0) |- (comb.west);
+\draw[freccia] (comb) -- (verd);
+\node[nota, anchor=south] at (14.0,0.78) {subito: 0,2 s};
+% seconda riga: la spiegazione (da destra a sinistra)
+\node[passo, text width=1.95cm] (fatti) at (13.8,-3.3) {Fatti numerati\\(F0, F1, F2\dots)};
+\node[passo, text width=2.0cm] (llm) at (10.15,-3.3) {LLM locale\\(Qwen2.5 7B)};
+\node[passo, text width=2.75cm] (ctrl) at (6.05,-3.3) {Controllore:\\ogni frase deve\\corrispondere ai fatti};
+\node[esito, text width=2.1cm] (spieg) at (1.15,-3.3) {Spiegazione\\e consiglio};
+\node[passo, text width=2.75cm, dashed] (riserva) at (6.05,-5.55) {Testo automatico\\di riserva};
+\draw[freccia] (verd.south) -- (fatti.north -| verd.south);
+\draw[freccia] (fatti) -- (llm);
+\draw[freccia] (llm) -- (ctrl);
+\draw[freccia] (ctrl) -- node[nota, above]{frasi valide} (spieg);
+\draw[freccia, dashed] (llm.south) |- node[nota, pos=0.25, anchor=west, align=left]{LLM fermo\\o troppo lento} (riserva.east);
+\draw[freccia, dashed] (ctrl) -- node[nota, right]{nessuna frase valida} (riserva);
+\draw[freccia, dashed] (riserva.west) -| (spieg.south);
+\node[nota, anchor=south west] at (-0.13,-2.55) {dopo pochi secondi, in sottofondo};
+\end{tikzpicture}

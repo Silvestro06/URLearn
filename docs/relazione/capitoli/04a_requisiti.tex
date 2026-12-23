@@ -1,0 +1,127 @@
+% =====================================================================================
+% DOCUMENTO DEL GRUPPO «URLearn: Requisiti Progettuali del Sistema», riportato parola per parola.
+% NON MODIFICARE: rispetto all'originale cambiano solo i numeri delle sezioni.
+% =====================================================================================
+\section{Requisiti Progettuali del Sistema}
+\label{sec:requisiti}
+
+% ------------------------------------------------------------------------------------- 1
+\subsection{Requisiti}
+
+In seguito verranno illustrati i requisiti funzionali, relativi a cosa fa il sistema, come reagisce agli input e cosa fa in situazioni particolari, e non funzionali, relativi a come deve essere il sistema. La stesura dei requisiti è avvenuta seguendo le direttive dello standard ISO/IEC/IEEE 29148. I requisiti elencati di seguito sono organizzati in macro-aree, rispettando la classificazione proposta dallo standard ISO/IEC 25010/2023. I requisiti di tipo funzionale (indicati da ora in avanti con l'acronimo RF) sono raggruppati in base alla funzione che svolgono all'interno del sistema, mentre le altre macro-aree racchiudono i requisiti di tipo non funzionale (abbreviati in RNF d'ora in avanti).
+
+% ------------------------------------------------------------------------------------- 2
+\subsection{Requisiti Funzionali}
+
+\subsubsection{Analisi Multimodale}
+
+\requisito{RF-01 (Obbligatorio): Inserimento e avvio analisi di un URL.} Il sistema deve mettere a disposizione un campo di input testuale in cui l'utente inserisce una stringa corrispondente a un URL e un comando esplicito per avviarne l'analisi di sicurezza.
+
+\requisito{RF-02 (Obbligatorio): Inserimento e avvio analisi del testo.} Il sistema deve consentire all'utente di incollare o digitare il contenuto testuale di un'email o di un SMS e di avviarne l'analisi semantica tramite il modulo NLP.
+
+\requisito{RF-03 (Obbligatorio): Validazione formale dell'input e gestione errori.} Il sistema deve validare il formato sintattico e la lunghezza massima dell'input prima di invocare i modelli, bloccando l'invio in caso di non conformità e mostrando un messaggio di errore chiaro in lingua italiana.
+
+\requisito{RF-04 (Obbligatorio): Generazione del verdetto e punteggio di rischio.} Al termine dell'elaborazione, il sistema deve restituire un verdetto categorico scelto tra Sicuro, Sospetto o Pericoloso, accompagnato da un punteggio quantitativo di rischio normalizzato da 0 a 100.
+
+\requisito{RF-05 (Obbligatorio): Analisi multimodale combinata.} Quando l'utente fornisce contemporaneamente sia un URL sia un testo, il sistema deve combinare gli output dei modelli in un unico verdetto complessivo e in un unico punteggio di rischio.
+
+\subsubsection{Spiegazione e Trasparenza (XAI)}
+
+\requisito{RF-06 (Obbligatorio): Estrazione dei fattori determinanti.} Per ogni analisi completata, il sistema deve elencare i fattori principali che hanno influenzato la predizione, specificando per ciascuno se contribuisce ad aumentare o ridurre il rischio.
+
+\requisito{RF-07 (Obbligatorio): Spiegazione in linguaggio naturale non tecnico.} Il sistema deve generare una spiegazione testuale in lingua italiana che traduca i fattori tecnici in una sintesi discorsiva comprensibile a un utente non esperto.
+
+\requisito{RF-08 (Consigliato): Evidenziazione grafica contestuale.} Il sistema dovrebbe evidenziare visivamente le sottostringhe anomale dell'URL e le parole chiave critiche all'interno del testo analizzato.
+
+\requisito{RF-09 (Consigliato): Fedeltà della spiegazione.} Il sistema dovrebbe verificare che le affermazioni della spiegazione testuale corrispondano ai fattori matematici del modello, segnalando o rigenerando le inferenze non supportate.
+
+\requisito{RF-10 (Consigliato): Suggerimenti di sicurezza.} In base al livello di rischio, il sistema dovrebbe mostrare all'utente una lista ordinata di azioni pratiche consigliate, come evitare di cliccare o modificare tempestivamente le credenziali.
+
+\subsubsection{Gestione e Ottimizzazione della Cronologia}
+
+\requisito{RF-11 (Obbligatorio): Salvataggio automatico delle analisi.} Al completamento di ogni ispezione valida, il sistema deve salvare automaticamente nel registro dell'utente l'input, il timestamp, il verdetto, il punteggio e la sintesi XAI.
+
+\requisito{RF-12 (Consigliato): Consultazione e filtraggio della cronologia.} Il sistema dovrebbe consentire all'utente di visualizzare l'elenco paginato delle analisi salvate e di filtrarlo per intervallo di date e categoria di verdetto.
+
+\requisito{RF-13 (Obbligatorio): Riapertura del dettaglio completo.} Il sistema deve permettere all'utente di selezionare qualsiasi voce storica per riaprire la schermata completa dei risultati con la spiegazione XAI integrale.
+
+\requisito{RF-14 (Consigliato): Controllo preventivo nella cronologia.} Prima di avviare la richiesta, il sistema dovrebbe verificare se l'URL è già stato analizzato: in caso positivo, mostra subito l'esito salvato evitando elaborazioni ridondanti, offrendo comunque un comando per forzare una nuova analisi.
+
+\requisito{RF-15 (Obbligatorio): Cancellazione selettiva o totale.} Il sistema deve consentire all'utente di eliminare singole voci o di svuotare l'intero registro storico, garantendo il controllo sui propri dati.
+
+\subsubsection{Apprendimento e Interfaccia Utente}
+
+\requisito{RF-16 (Obbligatorio): Contenuti educativi.} La piattaforma metterà a disposizione una sezione dedicata alla formazione. Al suo interno gli utenti troveranno guide e casi studio per approfondire i bias cognitivi e i rischi legati all'IA.
+
+\requisito{RF-17 (Consigliato): Just-in-Time Learning.} Dalla spiegazione di un fattore di rischio, il sistema dovrebbe consentire di accedere direttamente all'unità formativa corrispondente, in modo da approfondire la minaccia individuata.
+
+\requisito{RF-18 (Obbligatorio): Identificazione dell'utente o della sessione.} Il sistema deve identificare il contesto dell'utente tramite account o sessione locale nel browser per associare e isolare la cronologia.
+
+\requisito{RF-19 (Obbligatorio): Localizzazione integrale in lingua italiana.} Tutti gli elementi dell'interfaccia, i messaggi di errore, le spiegazioni e i contenuti formativi devono essere presentati in lingua italiana.
+
+\requisito{RF-20 (Facoltativo): Segnalazione di verdetti errati.} Il sistema può mettere a disposizione un comando mediante il quale l'utente segnala un verdetto ritenuto errato, alimentando i log di feedback per futuri miglioramenti.
+
+% ------------------------------------------------------------------------------------- 3
+\subsection{Requisiti Non Funzionali e Analisi di Fattibilità}
+
+\subsubsection{Efficienza Prestazionale}
+
+\requisito{RNF-01 (Obbligatorio): Tempo di risposta per il verdetto.} Il verdetto sintetico deve comparire entro 3,0 secondi nel 95\% delle analisi ($P_{95} \le 3\,\mathrm{s}$).
+
+\requisito{RNF-02 (Obbligatorio): Visualizzazione asincrona della spiegazione.} Il verdetto viene mostrato subito, mentre la spiegazione testuale completa deve comparire entro 10,0 secondi.
+
+\requisito{RNF-03 (Obbligatorio): Gestione di utenza concorrente.} Il sistema deve supportare almeno 10 utenti simultanei in demo senza errori o degradazioni.
+
+\subsubsection{Qualità del Modello e Usabilità}
+
+\requisito{RNF-04 (Obbligatorio): Efficacia predittiva su dataset indipendente.} Il motore deve raggiungere una Recall $\ge$ 90\% e un tasso di falsi positivi $\le$ 5\%.
+
+\requisito{RNF-05 (Consigliato): Robustezza tramite divisione temporale.} Il modello dovrebbe essere valutato mediante \emph{temporal split} per testare la capacità di generalizzazione su minacce \emph{zero-day}.
+
+\requisito{RNF-06 (Consigliato): Tasso di fedeltà delle spiegazioni XAI.} Almeno il 90\% delle frasi della spiegazione deve trovare riscontro nei fattori matematici.
+
+\requisito{RNF-07 (Obbligatorio): Efficienza d'uso in massimo 3 passaggi.} Un utente non esperto deve completare l'analisi in massimo 3 azioni senza istruzioni.
+
+\requisito{RNF-08 (Consigliato): Soddisfazione percepita SUS.} L'interfaccia dovrebbe ottenere un punteggio SUS $\ge$ 68/100, certificando una usabilità superiore alla media di mercato.
+
+\requisito{RNF-09 (Consigliato): Accessibilità WCAG 2.1 livello AA.} L'interfaccia dovrebbe rispettare i criteri di accessibilità, garantendo contrasto cromatico $\ge$ 4.5~:~1 e navigazione da tastiera.
+
+\requisito{RNF-10 (Obbligatorio): Comprensibilità linguistica.} I testi devono evitare tecnicismi informatici non accompagnati da definizioni o messaggi esplicativi.
+
+\requisito{RNF-11 (Obbligatorio): Adattabilità cross-browser} Il layout deve adattarsi a desktop e mobile sulle versioni recenti di Chrome, Firefox, Safari ed Edge.
+
+\subsubsection{Sicurezza, Privacy e Affidabilità}
+
+\requisito{RNF-12 (Obbligatorio): Cifratura delle comunicazioni.} Tutte le comunicazioni devono avvenire esclusivamente tramite protocollo HTTPS (TLS 1.2 o superiore).
+
+\requisito{RNF-13 (Obbligatorio): Analisi passiva e prevenzione SSRF.} Il server non deve visitare né eseguire contenuti degli URL analizzati, effettuando un'analisi puramente lessicale.
+
+\requisito{RNF-14 (Obbligatorio): Protezione dati e limitazione richieste.} È obbligatorio filtrare ogni input fornito dall'utente per bloccare eventuali tentativi di iniezione di codice nocivo. Inoltre, la piattaforma dovrà applicare un tetto massimo al numero di operazioni effettuabili dal singolo utente in un determinato arco di tempo.
+
+\requisito{RNF-15 (Obbligatorio): Gestione sicura delle credenziali.} Chiavi API e credenziali devono essere esterne al codice tramite variabili d'ambiente.
+
+\requisito{RNF-16 (Obbligatorio): Conformità GDPR.} Il sistema deve garantire minimizzazione dei dati, informativa, cancellazione su richiesta e retention limitata a 90 giorni.
+
+\requisito{RNF-17 (Obbligatorio): Riservatezza dei testi verso terze parti.} I testi inviati a servizi LLM esterni non devono contenere dati personali non mascherati.
+
+\requisito{RNF-18 (Obbligatorio): Degradazione elegante in caso di guasto LLM.} Se l'LLM non risponde, il sistema mostra comunque verdetto e fattori tramite template predefiniti.
+
+\requisito{RNF-19 (Obbligatorio): Integrità della cronologia.} In caso di errori operativi, il sistema garantisce che non vi sia alcuna perdita dei dati salvati nello storico.
+
+\requisito{RNF-20 (Obbligatorio): Trasparenza.} L'interfaccia deve indicare che il verdetto è una stima probabilistica soggetta a margine d'errore.
+
+\requisito{RNF-21 (Obbligatorio): Versionamento e CI.} Codice versionato su Git con pull request revisionate e test automatici eseguiti da una pipeline di CI.
+
+\requisito{RNF-22 (Obbligatorio): Disaccoppiamento architetturale.} Il nucleo di analisi deve essere disaccoppiato dall'interfaccia tramite API REST documentate.
+
+\requisito{RNF-23 (Obbligatorio): Riproducibilità scientifica.} Dataset, parametri, seed e versioni dei modelli devono essere rigorosamente documentati.
+
+\requisito{RNF-24 (Obbligatorio): Vincolo economico open source.} Utilizzo esclusivo di software open source.
+
+% ------------------------------------------------------------------------------------- 4
+\subsection{Ambito Escluso}
+
+La versione corrente esclude esplicitamente lo sviluppo di estensioni native per browser, l'analisi attiva della struttura DOM o HTML delle pagine web di destinazione, il rilevamento di attacchi vocali o tracce audio, l'identificazione di deepfake audio/video, il blocco automatico della navigazione di rete tramite firewall o proxy e la realizzazione di applicazioni mobile native per iOS e Android.
+% =====================================================================================
+% FINE DEL DOCUMENTO DEL GRUPPO
+% =====================================================================================

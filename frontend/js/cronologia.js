@@ -24,6 +24,9 @@ const boxRisultato = document.getElementById("risultato");
 let paginaCorrente = 1;
 let vociMostrate = [];
 let analisiAperta = null;
+// Quante volte abbiamo chiesto un elenco e un'analisi: se arrivano due risposte, conta solo quella dell'ultima richiesta
+let richiesteElenco = 0;
+let richiesteAnalisi = 0;
 
 function mostraErrore(testo) {
   boxErrore.replaceChildren(icona("attenzione"), testo);
@@ -81,6 +84,7 @@ moduloFiltri.addEventListener("change", async () => {
   }
   paginaCorrente = 1;
   await caricaElenco();
+  await allineaDettaglio();
 });
 moduloFiltri.addEventListener("submit", (evento) => evento.preventDefault());
 
@@ -133,7 +137,9 @@ function segnaAperta() {
 async function caricaElenco() {
   const parametri = new URLSearchParams({ pagina: paginaCorrente, per_pagina: PER_PAGINA });
   for (const [nome, valore] of Object.entries(leggiFiltri())) if (valore) parametri.set(nome, valore);
+  const richiesta = ++richiesteElenco;
   const { ok, dati } = await chiediAlServer(`/api/history?${parametri}`);
+  if (richiesta !== richiesteElenco) return; // nel frattempo i filtri sono cambiati di nuovo
   if (!ok) { mostraErrore(dati.errore); return; }
   boxErrore.hidden = true;
   // Se la pagina è rimasta vuota (abbiamo eliminato l'unica voce dell'ultima pagina), torniamo indietro di una
@@ -146,8 +152,14 @@ async function caricaElenco() {
   disegnaElenco(dati);
 }
 
-paginaPrecedente.addEventListener("click", () => { paginaCorrente -= 1; caricaElenco().then(() => titoloElenco.focus()); });
-paginaSuccessiva.addEventListener("click", () => { paginaCorrente += 1; caricaElenco().then(() => titoloElenco.focus()); });
+async function cambiaPagina(passo) {
+  paginaCorrente += passo;
+  await caricaElenco();
+  titoloElenco.focus();
+  await allineaDettaglio();
+}
+paginaPrecedente.addEventListener("click", () => cambiaPagina(-1));
+paginaSuccessiva.addEventListener("click", () => cambiaPagina(1));
 
 // ---------------------------------------------------------------- L'analisi scelta (RF-13)
 
@@ -156,16 +168,29 @@ function chiudiAnalisi() {
   contenitore.classList.remove("con-dettaglio");
   testaDettaglio.hidden = true;
   segnaAperta();
-  const vuota = vociMostrate.length === 0 && !filtriAttivi();
-  boxRisultato.replaceChildren(crea("div", "vuoto",
-    creaImmagine("img/lezioni/caso_mamma.svg"),
-    crea("h2", "", vuota ? "Qui troverai le tue analisi" : "Scegli un'analisi dall'elenco"),
-    crea("p", "", vuota ? "Ogni messaggio o link che controlli resta qui per 90 giorni, con la sua spiegazione."
-      : "Vedrai il verdetto, le parti evidenziate e la spiegazione completa.")));
+  let [titolo, testo] = ["Scegli un'analisi dall'elenco", "Vedrai il verdetto, le parti evidenziate e la spiegazione completa."];
+  if (vociMostrate.length === 0) {
+    [titolo, testo] = filtriAttivi()
+      ? ["Qui non c'è niente da mostrare", "Per rivedere tutte le analisi scegli «Tutte» e «Sempre»."]
+      : ["Qui troverai le tue analisi", "Ogni messaggio o link che controlli resta qui per 90 giorni, con la sua spiegazione."];
+  }
+  boxRisultato.replaceChildren(crea("div", "vuoto", creaImmagine("img/lezioni/caso_mamma.svg"),
+    crea("h2", "", titolo), crea("p", "", testo)));
+}
+
+// Elenco e analisi affiancati devono parlare della stessa cosa: se un filtro o un cambio di pagina nasconde l'analisi
+// aperta, si apre la prima dell'elenco. Così "Elimina questa analisi" non riguarda mai una voce che non si vede.
+async function allineaDettaglio() {
+  if (!SCHERMO_LARGO.matches || vociMostrate.some((voce) => voce.id === analisiAperta)) return;
+  window.history.replaceState(null, "", "cronologia.html");
+  if (vociMostrate.length > 0) await apriAnalisi(vociMostrate[0].id, false);
+  else chiudiAnalisi();
 }
 
 async function apriAnalisi(id, spostaAttenzione = true) {
+  const richiesta = ++richiesteAnalisi;
   const { ok, stato, dati } = await chiediAlServer(`/api/analyses/${id}`);
+  if (richiesta !== richiesteAnalisi) return; // nel frattempo è stata scelta un'altra analisi
   if (!ok) {
     chiudiAnalisi();
     mostraErrore(stato === 404 ? "Questa analisi non c'è più: forse è stata eliminata, ha più di 90 giorni "
@@ -205,7 +230,7 @@ document.getElementById("pulsante-elimina").addEventListener("click", async () =
   window.history.replaceState(null, "", "cronologia.html");
   chiudiAnalisi();
   await caricaElenco();
-  if (SCHERMO_LARGO.matches && vociMostrate.length > 0) await apriAnalisi(vociMostrate[0].id, false);
+  await allineaDettaglio();
   titoloElenco.focus(); // il pulsante premuto non c'è più: l'attenzione va sull'elenco
 });
 

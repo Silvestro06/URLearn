@@ -56,5 +56,7 @@ HEALTHCHECK --interval=30s --timeout=5s --start-period=120s --retries=3 \
 # --proxy-headers e --forwarded-allow-ips: il server crede a Caddy sull'indirizzo IP di chi si
 #   collega (serve al limite di analisi per indirizzo, RNF-14). Solo Caddy raggiunge il server.
 # --no-access-log: il server non scrive nei log gli indirizzi IP dei visitatori (RNF-16).
+# --no-server-header: le risposte non dicono che dietro c'è uvicorn (Python): dall'esterno si vede
+#   solo Caddy, la porta d'ingresso. Un'informazione in meno per chi cerca punti deboli.
 CMD ["uvicorn", "backend.main:app", "--host", "0.0.0.0", "--port", "8000", \
-     "--proxy-headers", "--forwarded-allow-ips", "*", "--no-access-log"]
+     "--proxy-headers", "--forwarded-allow-ips", "*", "--no-access-log", "--no-server-header"]

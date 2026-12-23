@@ -1,0 +1,255 @@
+\chapter{Validazione}
+\label{cap:validazione}
+
+Abbiamo verificato il sistema su piani diversi: i test automatici controllano che il codice faccia ciò che deve, le prove di carico che lo faccia abbastanza in fretta, le valutazioni sui dati che i modelli servano davvero a riconoscere le truffe. L'ultima parte del capitolo confronta i risultati con ognuno dei 44 requisiti.
+
+\section{Test automatici}
+\label{sec:test}
+
+I test sono 268 e si eseguono in meno di 15 secondi (tabella~\ref{tab:test}). Non richiedono i modelli addestrati né l'LLM, sostituiti da versioni finte: così girano ovunque, anche su GitHub.
+
+\begin{table}[H]
+\centering
+\caption{I test automatici per area.}
+\label{tab:test}
+\begin{tabular}{P{10.4cm} R{1.6cm}}
+\toprule
+\testa{Area} & \testa{Test} \\
+\midrule
+Analisi di indirizzi e testi: caratteristiche, regole, punteggio, evidenziazione & 56 \\
+API, database e cronologia & 30 \\
+Spiegazione dell'assistente e controllore delle frasi & 25 \\
+Sicurezza: intestazioni, limiti, input, analisi passiva & 25 \\
+Strumenti e configurazione: prova di carico, Docker, HTTPS & 17 \\
+Dati di addestramento e di prova & 13 \\
+Mascheramento dei dati personali & 8 \\
+Contenuti ed esercizi della sezione Impara & 5 \\
+Pagine del sito: struttura, collegamenti, disegni, privacy, leggibilità dei colori & 89 \\
+\midrule
+\textbf{Totale} & \textbf{268} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Prestazioni}
+
+Uno strumento scritto per il progetto simula 10 persone che partono nello stesso istante, ognuna con la propria sessione. Per tre minuti ciascuna ripete lo stesso giro: chiede un'analisi, aspetta la spiegazione, apre la cronologia e legge per 10--20 secondi. Nessun risultato viene preso dalla cronologia: è il caso più pesante. Il computer ha 32 GB di memoria e una scheda NVIDIA RTX A2000 da 12 GB.
+
+\begin{table}[H]
+\centering
+\caption{Prove di carico con 10 persone insieme (14 dicembre 2026).}
+\label{tab:carico}
+\begin{tabular}{P{5.4cm} R{2.5cm} R{2.5cm} R{2.5cm}}
+\toprule
+ & \testa{Senza Docker} & \testa{Docker, prova 1} & \testa{Docker, prova 2} \\
+\midrule
+Analisi completate & 86 & 101 & 105 \\
+Errori & 0 & 0 & 0 \\
+Verdetto, 95° percentile & 0,18 s & 0,16 s & 0,18 s \\
+Spiegazione, valore tipico & 7,80 s & 3,46 s & 2,93 s \\
+Spiegazione, la più lenta & 8,44 s & 8,69 s & 8,78 s \\
+Scritte dall'assistente IA & 56\% & 94\% & 95\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+I tre requisiti di prestazione sono rispettati (tabella~\ref{tab:carico}): il verdetto con ampio margine, la spiegazione con poco più di un secondo. La prova ha anche messo in luce un comportamento da migliorare: nella prima esecuzione quasi metà delle spiegazioni era quella di riserva, perché l'LLM non finiva entro gli 8 secondi concessi. Nella configurazione con Docker, che è quella della dimostrazione, l'assistente ne scrive almeno il 94\%. Le due prove con Docker danno risultati quasi uguali.
+
+\section{Il modello per gli indirizzi}
+
+\subsection{Una scorciatoia nei dati}
+\label{sec:scorciatoia}
+
+Il primo modello sembrava affidabile: sul test ricavato dallo stesso dataset dava solo il 4,5\% di falsi allarmi. Alla prima prova su siti indipendenti i falsi allarmi sono saliti al 30,4\%, e al 63,2\% per i siti con un sottodominio, come \codice{mail.google.com}.
+
+La causa era nei dati. In PhiUSIIL i siti legittimi sono quasi tutti pagine principali senza sottodomini, mentre quelli di phishing ne hanno spesso. Il modello aveva imparato la regola «sottodominio uguale truffa»: quella sola caratteristica pesava per il 41\% nelle sue decisioni. È esattamente lo \emph{shortcut learning} descritto nella sezione~\ref{sec:trappole}.
+
+Abbiamo corretto il problema in tre modi: il modello ora guarda solo il dominio registrato, l'addestramento include circa 200.000 siti legittimi poco noti, e tutto il resto dell'indirizzo è valutato da regole esplicite. Ogni nuova versione è stata provata su indirizzi mai usati prima (tabella~\ref{tab:versioni} e figura~\ref{fig:prove-url}).
+
+\begin{figure}[H]
+\centering
+\input{figure/prove_url}
+\caption{Quattro prove indipendenti sugli indirizzi, dal 7 al 10 dicembre 2026. In evidenza l'ultima, con la versione finale. Dalla seconda prova in poi sono esclusi i sottodomini tecnici, che nessuno riceve in un messaggio.}
+\label{fig:prove-url}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{Le quattro versioni dell'analisi degli indirizzi.}
+\label{tab:versioni}
+\begin{tabular}{P{2.1cm} P{1.6cm} P{10.6cm}}
+\toprule
+\testa{Prova} & \testa{Versione} & \testa{Che cosa cambia} \\
+\midrule
+1ª, 7 dic & 1 & Il modello guarda l'intero nome del sito; i punti delle regole sono fissati prima della prova \\
+2ª, 7 dic & 2 & Il modello guarda solo il dominio registrato; nuove regole su marchi storpiati, hosting gratuito e troppi sottodomini \\
+3ª, 8 dic & 3 & 200.000 siti legittimi in più nell'addestramento; due errori corretti; regole sulle email nel link e sulle cartelle di WordPress \\
+4ª, 10 dic & 3.1 & Soglia del modello al 4\% di falsi allarmi; corretti i domini ufficiali dei marchi, senza regole nuove \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+L'elenco dei sottodomini tecnici da escludere è stato deciso prima di eseguire la seconda prova, per non scegliere i dati in base al risultato.
+
+I falsi allarmi sono scesi dal 30,4\% al 6,5\%, ma il prezzo è alto: tolta la scorciatoia, le truffe riconosciute sono passate dall'87,3\% al 53,4\%. Il primo valore era illusorio: un modello che sospetta di ogni sottodominio trova molte truffe, insieme a un gran numero di siti innocenti.
+
+\subsection{Il risultato finale}
+
+L'ultima prova usa la versione definitiva del modello e delle regole su 6.860 indirizzi mai visti prima (tabella~\ref{tab:url}).
+
+\begin{table}[H]
+\centering
+\caption{Prova finale sugli indirizzi (10 dicembre 2026).}
+\label{tab:url}
+\begin{tabular}{P{6.6cm} R{2.0cm} R{2.6cm} R{2.9cm}}
+\toprule
+\testa{Gruppo} & \testa{Indirizzi} & \testa{Segnalati} & \testa{Solo il modello} \\
+\midrule
+Phishing, da OpenPhish & 296 & \textbf{53,4\%} & 8,8\% \\
+\midrule
+Legittimi, pagina principale & 2.672 & 6,8\% & 6,7\% \\
+Legittimi, con percorso & 2.652 & 7,3\% & 6,6\% \\
+Legittimi, con sottodominio & 1.180 & 4,5\% & 4,1\% \\
+Legittimi, scritti a mano & 60 & 0,0\% & 0,0\% \\
+\textbf{Legittimi, totale} & 6.564 & \textbf{6,5\%} & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+L'ultima colonna della tabella~\ref{tab:url} dice una cosa importante: sul phishing appena nato il lavoro lo fanno soprattutto le regole. Il motivo si capisce leggendo gli errori: tra le 138 truffe sfuggite, quelle con il punteggio più basso usano in gran parte servizi di hosting legittimi, siti violati o link accorciati. In quei casi il nome del dominio è davvero normale. Senza visitare la pagina, cosa che il requisito RNF-13 vieta per sicurezza, l'indirizzo da solo non contiene abbastanza informazioni.
+
+\section{Il sistema completo sui messaggi}
+
+La prova più importante riguarda i messaggi interi, come li incolla un utente. La tabella~\ref{tab:messaggi} confronta il solo modello del testo con il sistema completo, che analizza anche i link.
+
+\begin{table}[H]
+\centering
+\caption{Risultati sui messaggi italiani. L'insieme v3 è il test finale, usato una sola volta.}
+\label{tab:messaggi}
+\begin{tabular}{P{4.2cm} R{1.55cm} R{1.55cm} R{1.75cm} R{1.75cm} R{2.0cm}}
+\toprule
+ & \multicolumn{2}{c}{\testa{Solo testo}} & \multicolumn{2}{c}{\testa{Sistema completo}} & \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+\testa{Insieme} & \testa{Recall} & \testa{Falsi all.} & \testa{Recall} & \testa{Falsi all.} & \testa{Messaggi} \\
+\midrule
+v1, sviluppo & 90,0\% & 13,6\% & 100,0\% & 13,6\% & 42 \\
+v2, sviluppo & 75,0\% & 35,0\% & 80,0\% & 35,0\% & 40 \\
+\textbf{v3, test finale} & 66,7\% & 23,3\% & \textbf{96,7\%} & \textbf{23,3\%} & 60 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Analizzare insieme testo e link funziona.} Nel test finale la recall passa dal 66,7\% al 96,7\%: 29 truffe su 30, contro le 20 riconosciute leggendo solo il testo. L'unica sfuggita è una falsa offerta di lavoro senza link. Il dato va letto con prudenza: 27 truffe su 30 contengono un link, mentre nessuno dei messaggi legittimi ne contiene.
+
+\textbf{I falsi allarmi restano troppi.} Sette messaggi legittimi su 30 vengono segnalati, contro il massimo del 5\% richiesto. Gli errori si somigliano: due ricevute di pagamento, due codici temporanei, un addebito sulla carta, un preventivo, un pacco da ritirare. Sono messaggi legittimi che parlano di soldi, codici e consegne, cioè degli stessi argomenti delle truffe. I dati di addestramento, quasi tutti in inglese, contengono pochi esempi di questo tipo.
+
+Con 30 messaggi per classe l'incertezza è ampia: l'intervallo di confidenza al 95\% va dall'83\% al 99\% per la recall e dal 12\% al 41\% per i falsi allarmi. Anche nel caso più favorevole, l'obiettivo del 5\% non è raggiunto.
+
+\subsection{Perché un modello multilingue}
+
+Sul test inglese il modello di confronto, che conosce solo le parole (TF-IDF), è addirittura migliore: 98,3\% di recall e 3,7\% di falsi allarmi, contro 93,3\% e 5,9\%. In italiano la situazione si capovolge: sui messaggi v1 il confronto segnala per errore il 31,8\% dei legittimi, il modello multilingue il 13,6\%; sui messaggi v2, 50,0\% contro 35,0\%. Guardando solo il primo test avremmo scelto il modello sbagliato.
+
+\subsection{I messaggi sintetici: una volta utili, una volta no}
+\label{sec:sintetici}
+
+Anche nei testi c'era una scorciatoia. La prima versione, addestrata solo su email e SMS pubblici, segnalava 9 dei 22 messaggi legittimi dell'insieme v1, il 40,9\%: codici di verifica, acquisti con carta, conferme d'ordine, bollette. Nei dataset pubblici queste notifiche quasi non esistono, e il modello aveva imparato che un'azienda che parla di conti e pagamenti è una truffa. Abbiamo quindi generato con Qwen 240 messaggi in cinque lingue, metà legittimi e metà di phishing \emph{sugli stessi argomenti}. I falsi allarmi su v1 sono scesi al 13,6\%.
+
+Tre giorni dopo ci abbiamo riprovato con altre 377 notifiche, più varie. Sull'insieme v2 i falsi allarmi sono scesi di poco, dal 35\% al 30\%, mentre la recall è crollata dall'80\% al 60\%. L'esperimento è stato scartato; il codice per ripeterlo è nel repository.
+
+\section{Le spiegazioni}
+
+Il 10 dicembre l'assistente ha spiegato tutti i 142 messaggi di prova. Ha proposto 253 frasi: 248, il \textbf{98\%}, hanno superato il controllo di fedeltà, contro il 90\% richiesto. Le 5 scartate nominavano qualcosa che non era nei fatti. Il tempo medio è stato di 4,2 secondi, il massimo di 5,2. Il giorno prima, nella versione iniziale, l'assistente aveva spiegato 35 messaggi su 42: le correzioni sono descritte nella tabella~\ref{tab:note}.
+
+C'è un caso limite. Nella prova del 9 dicembre, con 10 richieste nello \emph{stesso istante}, l'assistente ne ha completate 2 entro il tempo concesso; le altre 8 hanno ricevuto la spiegazione di riserva. Nelle prove di carico, dove ogni persona legge tra un'analisi e l'altra, con Docker la quota dell'assistente è di almeno il 94\%.
+
+Il controllore garantisce che le frasi siano \emph{fondate}, non che siano \emph{belle}: rileggendole abbiamo trovato qualche formulazione goffa, come «aumenta la sospettosità». Il giudizio di lettori umani sulla chiarezza è uno degli sviluppi previsti: il file con le spiegazioni da valutare è già nel repository.
+
+\section{Accessibilità, browser e dispositivi}
+\label{sec:accessibilita}
+
+Abbiamo controllato le sei pagine del sito con axe-core~4.14, uno strumento che verifica in automatico le regole WCAG di livello A e AA, tra cui il contrasto dei colori. Le situazioni provate sono 104, metà su uno schermo da computer e metà su uno da telefono: i tre verdetti, gli errori, la cronologia vuota, la finestra di conferma, ogni lezione prima e dopo l'esercizio. Nessuna presenta violazioni.
+
+Una seconda prova ripete in automatico un percorso completo, dalla pagina iniziale alla cancellazione dei dati, prima con il mouse e poi con la sola tastiera: tutti i 44 controlli sono superati. Da 320 a 2.560 pixel di larghezza nessuna pagina richiede di scorrere in orizzontale; su tablet e computer nemmeno raddoppiando la grandezza dei testi nel browser.
+
+Pagine, analisi, cronologia ed esercizi funzionano allo stesso modo in Chrome~158, in Firefox~162 e in WebKit, il motore di Safari (WebKitGTK~2.52). Edge usa il motore di Chrome, ma non l'abbiamo provato, e mancano una prova su un iPhone e una con un lettore di schermo: un controllo automatico non trova tutti i problemi.
+
+\section{Connessione sicura}
+
+Con il sistema avviato in Docker, una richiesta a \codice{http://} viene rimandata a \codice{https://} con il codice 308. La connessione usa TLS~1.3 e tutte le risposte contengono le intestazioni di sicurezza previste. Dall'esterno risponde solo \codice{caddy}.
+
+\section{Lo stato dei requisiti}
+\label{sec:tracciabilita}
+
+La tabella~\ref{tab:tracciabilita} riporta l'esito di ogni requisito. Tutti i 13 requisiti funzionali obbligatori sono soddisfatti; tra i 20 non funzionali obbligatori, uno non è stato raggiunto (RNF-04) e uno è verificato solo in parte (RNF-11). Le difficoltà su questi obiettivi sono state comunicate ai docenti nel corso del progetto.
+
+{\setlength{\tabcolsep}{4pt}
+\begin{xltabular}{\textwidth}{P{1.85cm} Y P{2.75cm} P{5.05cm}}
+\caption{Tracciabilità dei requisiti. (C) indica i requisiti consigliati, (F) quello facoltativo; gli altri sono obbligatori.}
+\label{tab:tracciabilita}\\
+\toprule
+\testa{Codice} & \testa{Requisito} & \testa{Esito} & \testa{Prova} \\
+\midrule
+\endfirsthead
+\toprule
+\testa{Codice} & \testa{Requisito} & \testa{Esito} & \testa{Prova} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+RF-01 & Analisi di un link & \esitook & Test delle API, dimostrazione \\
+RF-02 & Analisi di un testo & \esitook & Test delle API, dimostrazione \\
+RF-03 & Controllo dell'input ed errori in italiano & \esitook & Test su validazione e messaggi \\
+RF-04 & Verdetto e punteggio 0--100 & \esitook & Test su soglie e punteggi \\
+RF-05 & Analisi combinata & \esitook & Tabella~\ref{tab:messaggi} \\
+RF-06 & Fattori determinanti, con il loro effetto & \esitook & Valori SHAP e occlusione \\
+RF-07 & Spiegazione in linguaggio semplice & \esitook & 142 messaggi spiegati \\
+RF-08 (C) & Evidenziazione nel testo e nel link & \esitook & Figura~\ref{fig:perche} \\
+RF-09 (C) & Controllo di fedeltà della spiegazione & \esitook & Controllore, 25 test \\
+RF-10 (C) & Lista ordinata di azioni consigliate & \esitook & Tre o quattro azioni, diverse per ogni verdetto \\
+RF-11 & Salvataggio automatico & \esitook & Test su database e API \\
+RF-12 (C) & Cronologia con filtri e pagine & \esitook & Test delle API \\
+RF-13 & Riapertura del dettaglio completo & \esitook & Test sulla cronologia \\
+RF-14 (C) & Controllo preventivo & \esitook & Test delle API \\
+RF-15 & Cancellazione singola o totale & \esitook & Test su database e API \\
+RF-16 & Contenuti educativi & \esitook & 14 lezioni con esercizi, in 4 aree \\
+RF-17 (C) & Collegamento dal segnale alla lezione & \esitook & Test: nessun segnale senza lezione \\
+RF-18 & Sessione dell'utente & \esitook & Test sull'isolamento tra sessioni \\
+RF-19 & Interfaccia in italiano & \esitook & Tutte le pagine e i messaggi \\
+RF-20 (F) & Segnalazione di verdetti errati & \esitoassente & Sviluppo futuro \\
+\midrule
+RNF-01 & Verdetto entro 3 s nel 95\% dei casi & \esitook & 0,18 s con 10 utenti \\
+RNF-02 & Spiegazione entro 10 s & \esitook & Al massimo 8,78 s \\
+RNF-03 & 10 utenti insieme & \esitook & Nessun errore in 292 analisi \\
+RNF-04 & Recall $\ge$ 90\% e falsi allarmi $\le$ 5\% & \esitono & Messaggi: 96,7\% e 23,3\%. Indirizzi: 53,4\% e 6,5\% \\
+RNF-05 (C) & Divisione temporale & \esitook & Addestramento 2023, prova dicembre 2026 \\
+RNF-06 (C) & Fedeltà delle frasi $\ge$ 90\% & \esitook & 98\% (248 su 253) \\
+RNF-07 & Analisi in 3 azioni al massimo & \esitook & 3 azioni: scegliere, incollare, premere \\
+RNF-08 (C) & Usabilità: punteggio SUS $\ge$ 68 & \esitoassente & Nessun test con utenti: sviluppo futuro \\
+RNF-09 (C) & Accessibilità WCAG 2.1 AA & \esitook & Nessuna violazione in 104 situazioni \\
+RNF-10 & Testi comprensibili & \esitook & Termini tecnici sempre spiegati \\
+RNF-11 & Browser e dispositivi diversi & \esitoparte & Da 320 a 2.560 pixel; Chrome, Firefox, motore di Safari. Mancano Edge e un iPhone \\
+RNF-12 & Solo HTTPS, TLS 1.2 o superiore & \esitook & TLS 1.3, HTTP rinviato a HTTPS \\
+RNF-13 & Analisi passiva & \esitook & Test con la rete bloccata \\
+RNF-14 & Input filtrato e limite di richieste & \esitook & 25 test di sicurezza \\
+RNF-15 & Impostazioni fuori dal codice & \esitook & Nessuna credenziale nel codice \\
+RNF-16 & GDPR & \esitook & Mascheramento, informativa, 90 giorni \\
+RNF-17 & Nessun dato personale a terzi & \esitook & LLM locale, dati già mascherati \\
+RNF-18 & Funzionamento senza LLM & \esitook & Spiegazione di riserva, test \\
+RNF-19 & Nessuna perdita di dati & \esitook & Transazioni, test sugli errori \\
+RNF-20 & Avviso sul margine di errore & \esitook & In ogni pagina dei risultati \\
+RNF-21 & Git, pull request, test automatici & \esitook & GitHub Actions \\
+RNF-22 & API REST documentate & \esitook & Documentazione interattiva \\
+RNF-23 & Riproducibilità & \esitook & Semi, versioni e risultati salvati \\
+RNF-24 & Solo software open source & \esitook & Tabella~\ref{tab:stack} \\
+\end{xltabular}}
+
+\section{Limiti della validazione}
+
+\begin{itemize}
+  \item \textbf{I messaggi di prova sono pochi}, 60 nel test finale. Poiché nessuno di quelli legittimi contiene un link, i falsi allarmi in questo caso sono stimati solo dalla prova sugli indirizzi.
+  \item \textbf{Il phishing di OpenPhish è una fotografia di pochi giorni}, e i siti legittimi della prova sono scelti da una classifica: rappresentano solo in parte ciò che riceve una persona comune.
+  \item \textbf{I dati di addestramento sono quasi tutti in inglese} e descrivono solo in parte i messaggi che riceve un utente italiano (sezione~\ref{sec:dati}).
+  \item \textbf{Dei messaggi lunghi il modello legge solo l'inizio}: un segnale in fondo al testo viene visto dalle regole, non dal modello.
+  \item \textbf{Manca la voce degli utenti.} Non abbiamo misurato se le persone capiscono le spiegazioni, né se dopo averle lette riconoscono meglio una truffa.
+  \item \textbf{La fedeltà è misurata dal nostro stesso controllore}: è una verifica rigorosa ma interna.
+\end{itemize}

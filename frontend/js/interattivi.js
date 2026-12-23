@@ -253,10 +253,10 @@ function provaSoglia(prova, campo) {
     valore.textContent = cursore.value;
     linea.style.left = `${soglia}%`;
     prova.messaggi.forEach((m, i) => punti[i].classList.toggle("segnalato", m.punteggio >= soglia));
-    fermate.replaceChildren(icona("croce"), crea("span", "", crea("strong", "", `${presi} truffe su ${truffe.length} `),
-      sfuggite === 0 ? "segnalate: tutte" : `segnalate, ${sfuggite === 1 ? "1 sfuggita" : `${sfuggite} sfuggite`}`));
-    allarmi.replaceChildren(icona("spunta"), crea("span", "", crea("strong", "", `${falsi} messaggi veri su ${veri.length} `),
-      falsi === 0 ? "segnalati per errore: nessun falso allarme" : "segnalati per errore: falsi allarmi"));
+    fermate.replaceChildren(icona("croce"), crea("span", "", crea("strong", "", `Truffe segnalate: ${presi} su ${truffe.length}. `),
+      sfuggite === 0 ? "Nessuna sfuggita." : `Sfuggite: ${sfuggite}.`));
+    allarmi.replaceChildren(icona("spunta"), crea("span", "", crea("strong", "", `Falsi allarmi: ${falsi} su ${veri.length} messaggi veri. `),
+      falsi === 0 ? "Nessuno segnalato per errore." : ""));
   }
   cursore.addEventListener("input", aggiorna);
   aggiorna();

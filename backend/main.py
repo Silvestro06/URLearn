@@ -79,7 +79,7 @@ async def ciclo_di_vita(app: FastAPI):
 app = FastAPI(
     title="URLearn API",
     description="API per l'analisi di URL e testi sospetti di phishing",
-    version="0.10.0",
+    version="1.0.0",
     lifespan=ciclo_di_vita,
 )
 

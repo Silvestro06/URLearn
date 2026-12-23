@@ -76,7 +76,9 @@ def test_collegamenti_e_file_esistono(pagina):
     indirizzi = [a.get("href") or a.get("src") for a in lettore.tutti("a", "link", "img", "script")]
     for indirizzo in indirizzi:
         parti = urlsplit(indirizzo)
-        if parti.scheme:                                             # un altro sito: solo https, e solo da cliccare
+        if parti.scheme == "mailto":                                 # un indirizzo email da scrivere
+            assert re.fullmatch(r"[\w.+-]+@[\w-]+(\.[\w-]+)+", parti.path), indirizzo
+        elif parti.scheme:                                           # un altro sito: solo https, e solo da cliccare
             assert parti.scheme == "https"
             assert any(a.get("href") == indirizzo and "noopener" in a.get("rel", "") for a in lettore.tutti("a"))
         elif parti.path:
@@ -159,8 +161,9 @@ def test_l_esempio_della_privacy_e_quello_vero():
 def test_l_informativa_dice_le_cose_essenziali():                    # GDPR, articolo 13
     testo = " ".join((FRONTEND / "privacy.html").read_text(encoding="utf-8").split())
     for parola in ("titolare del trattamento", "90 giorni", "urlearn_sessione", "articolo 6", "Garante",
-                   "indirizzo IP", "intelligenza artificiale", "Ultimo aggiornamento"):
+                   "indirizzo IP", "intelligenza artificiale", "Ultimo aggiornamento", "mailto:"):
         assert parola in testo, parola
+    assert not re.search(r"\[[a-z][^\]]*\]", testo)                  # niente parti rimaste da completare
 
 
 # ---------------------------------------------------------------- Leggibilità dei colori (RNF-09, WCAG 2.1 AA)

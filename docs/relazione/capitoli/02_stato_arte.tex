@@ -1,0 +1,168 @@
+\chapter{Stato dell'arte, background e contesto}
+\label{cap:stato}
+
+% =====================================================================================
+% DOCUMENTO DEL GRUPPO: testo già verificato e consegnato. NON MODIFICARE.
+% =====================================================================================
+\section{L'importanza della collaborazione tra Uomo e IA (User Needs)}
+\label{sec:user-needs}
+
+Sebbene l'utente rappresenti l'ultimo anello decisionale nella catena di difesa contro il phishing, la letteratura recente dimostra come sia irrealistico affidarsi esclusivamente alla sua capacità di riconoscimento autonomo. Da un lato, gli studi sui fattori psicologici e comportamentali evidenziano che variabili individuali, quali lo stile decisionale, risk-taking e il carico cognitivo, influenzano criticamente la vulnerabilità dell'utente in ogni fase dell'attacco~\cite{abroshan}. Dall'altro lato, la complessità tecnica degli attacchi odierni, migliorati da tecniche di offuscamento e da modelli di Intelligenza Artificiale generativa capaci di produrre comunicazioni prive dei classici errori grammaticali~\cite{alsammak,schmitt}, rende impossibile per un essere umano rimanere costantemente al passo con l'evoluzione delle minacce.
+
+Si rende pertanto indispensabile affiancare all'utente dei sistemi di rilevamento automatizzati (\emph{phishing detector}) che operino in tempo reale a suo supporto. Tuttavia, delegare interamente la sicurezza a un algoritmo autonomo e silenzioso risulta altrettanto fallimentare: come evidenziato dalle indagini di Thomopoulos et al.~\cite{thomopoulos} e dalla revisione di Alsammak et al.~\cite{alsammak}, quando un sistema di difesa opera come una ``black-box'' che blocca o segnala un contenuto senza esplicitarne i motivi, la fiducia nell'utente cala e vi è una progressiva abitudine a ignorare gli avvisi. Risulta quindi prioritario coniugare la potenza predittiva dell'automazione con una \textbf{costante consapevolezza dell'utente}, validando gli indizi di minaccia mostrati sull'interfaccia utente (UI) secondo modelli cognitivi umani~\cite{thomopoulos} e trasformando ogni rilevamento in un'opportunità di apprendimento.
+
+\section{Panoramica Tecnologica e Analisi dei Competitor (Stato dell'arte)}
+\label{sec:panoramica}
+
+\subsection{Metodologia di Ricerca}
+
+Per costruire lo Stato dell'Arte e l'analisi del \emph{Related Work} è stata condotta una revisione della letteratura scientifica recente, con particolare focus sul periodo 2021--2026, per intercettare l'impatto dell'IA generativa e dei modelli di Deep Learning più avanzati. La ricerca è stata effettuata interrogando le principali banche dati accademiche di informatica e sicurezza informatica: \textbf{IEEE Xplore}, \textbf{Scopus}, \textbf{SpringerLink} e \textbf{Google Scholar}.
+
+Il processo di selezione degli articoli ha seguito tre criteri principali:
+
+\begin{enumerate}
+  \item Studi che analizzano l'evoluzione delle architetture di rilevamento dal paradigma statico (blacklist ed euristiche) al Machine Learning e Deep Learning.
+  \item Lavori che valutano i limiti operativi dei modelli attuali in termini di interpretabilità (\emph{Black-Box}).
+  \item Ricerche interdisciplinari (\emph{Human-Centered Security}) che indagano il rapporto tra fattori cognitivi dell'utente, fiducia negli avvisi di sicurezza (UI) ed \emph{Explainable AI} (XAI).
+\end{enumerate}
+
+Per interrogare i database sono state costruite e applicate quattro stringhe di ricerca booleane. Ogni stringa è stata adattata in base alla sintassi richiesta dalle varie banche dati:
+
+\begin{itemize}
+  \item \textbf{Query 1 (Evoluzione ML/DL e NLP nel Phishing Detection):}\\
+  {\small\ttfamily\raggedright ("phishing detection" OR "malicious URL detection") AND ("Machine Learning" OR "Deep Learning") AND ("review" OR "survey")\par}
+  \item \textbf{Query 2 (Phishing Generativo e Limiti delle difese tradizionali):}\\
+  {\small\ttfamily\raggedright ("generative AI" OR "LLM") AND "phishing" AND ("detection" OR "evasion")\par}
+  \item \textbf{Query 3 (Explainable AI, Black-Box e Fiducia dell'Utente):}\\
+  {\small\ttfamily\raggedright ("phishing detection") AND ("Explainable AI" OR "XAI" OR "interpretability" OR "black-box") AND "user trust"\par}
+  \item \textbf{Query 4 (Fattori Cognitivi, Comportamentali e Interfaccia Utente):}\\
+  {\small\ttfamily\raggedright "phishing susceptibility" AND ("decision-making" OR "user interface" OR "human behaviour")\par}
+\end{itemize}
+
+\subsection{Perché è necessario combinare ML, DL e IA nel rilevamento moderno}
+
+L'evoluzione del panorama delle minacce web ha reso obsoleti i meccanismi di difesa precedentemente usati. Oggi le campagne di phishing sfruttano infrastrutture effimere (domini \emph{zero-day} attivi per poche ore), comportamenti imprevedibili e tecniche di ingegneria sociale automatizzate tramite \emph{Large Language Models} (LLM), come documentato da Schmitt e Flechais~\cite{schmitt}.
+
+In questo scenario, la cooperazione tra \textbf{Machine Learning (ML)}, \textbf{Deep Learning (DL)} e tecniche avanzate di \textbf{Intelligenza Artificiale} non rappresenta più una semplice opzione migliorativa, ma un requisito strutturale.
+
+Innanzitutto, a differenza delle firme statiche, i modelli di ML e DL apprendono pattern strutturali ricorrenti, consentendo di identificare in modo efficace minacce di tipo Zero-Day mai osservate in precedenza nei database noti. In secondo luogo, l'approccio garantisce un'analisi multi-livello che unisce struttura e semantica: mentre gli algoritmi di ML e le reti neurali eccellono nell'ispezionare la sintassi dell'URL e i metadati tecnici, i modelli basati su architettura Transformer permettono di comprendere a fondo il contesto semantico e l'intento manipolatorio del testo~\cite{ade,alsammak}. Infine, l'adattabilità e l'interazione umana completano il quadro, poiché l'IA moderna non solo permette di classificare la minaccia con un'accuratezza superiore al 95\%~\cite{ade}, ma, attraverso moduli di Explainable AI (XAI), è in grado di estrarre i fattori determinanti della predizione per comunicarli in modo trasparente all'utente finale.
+
+\subsection{Evoluzione delle Tecnologie e Analisi Critica dei Competitor}
+
+Analizzando la letteratura attuale~\cite{ade,alsammak} e le soluzioni commerciali o open-source attualmente disponibili sul mercato, è possibile classificare i sistemi esistenti in quattro tipi di tecnologie, ciascuna caratterizzata da specifici limiti operativi che il nostro progetto mira a superare:
+
+\begin{itemize}
+  \item \textbf{Sistemi basati su Blacklist (es. Google Safe Browsing, PhishTank, OpenPhish):}\\
+  Rappresentano lo standard industriale integrato nei principali browser web. Funzionano confrontando l'URL visitato con elenchi aggiornati di siti malevoli noti.\\
+  Offrono protezione nulla contro gli attacchi \emph{zero-day} appena generati. Inoltre, mostrano all'utente un avviso generico (la classica schermata rossa standard) privo di spiegazioni contestuali sul perché quel singolo link o messaggio sia ingannevole.
+  \item \textbf{Filtri basati su Regole ed Euristiche:}\\
+  Analizzano la pagina o il messaggio applicando regole predefinite, come la presenza di form di login su domini non sicuri, parole chiave sospette, anomalie lessicali nell'URL.\\
+  Come sottolineato da Alsammak et al.~\cite{alsammak}, vengono facilmente elusi dagli attaccanti tramite tecniche di offuscamento lessicale, manipolazione del dominio (es. \emph{typosquatting}) e generazione dinamica dei contenuti, producendo inoltre un elevato tasso di falsi positivi.
+  \item \textbf{Machine Learning Tradizionale (es. classificatori Random Forest, SVM, XGBoost):}\\
+  Superano la rigidità delle blacklist addestrando modelli statistici su decine di caratteristiche tabellari.\\
+  Dipendono strettamente dall'estrazione manuale delle caratteristiche da parte degli sviluppatori, come lunghezza dell'URL, età del dominio o frequenza dei caratteri speciali~\cite{alsammak}. Di conseguenza, non riescono a cogliere dipendenze sequenziali sottili nei caratteri né il significato semantico di un'email di \emph{spear-phishing}.
+  \item \textbf{Deep Learning, Modelli Ibridi e NLP:}\\
+  Costituiscono la frontiera più avanzata. Come evidenziato dalle meta-analisi di Ade e Tijare~\cite{ade} e Alsammak et al.~\cite{alsammak}, le reti RNN-LSTM (reti neurali ricorrenti) e BiLSTM (bidirezionali) catturano le relazioni sequenziali nei caratteri dell'URL, le CNN (e sistemi ibridi come DEPHIDES~\cite{dephides}) estraggono pattern automatici senza \emph{feature engineering} manuale, mentre i modelli Transformer (es. RoBERTa) analizzano la semantica profonda del testo superando il 95\% di accuratezza~\cite{ade}.
+\end{itemize}
+
+Nonostante le eccellenti metriche sperimentali, la letteratura evidenzia tre gravi criticità nel modo in cui queste tecnologie vengono impiegate al giorno d'oggi: la loro natura "black-box" priva di interpretabilità, che porta l'utente a ricevere verdetti poco chiari senza comprendere quali elementi abbiano innescato l'allarme e riducendo così la fiducia nel sistema~\cite{ade,alsammak}; un elevato overhead computazionale associato a problemi di latenza, in quanto l'uso di architetture complesse o modelli Transformer non ottimizzati richiede ingenti risorse che ostacolano l'esecuzione in tempo reale su client leggeri come estensioni browser o dispositivi mobili~\cite{ade,alsammak,dephides}; infine, la maggior parte dei sistemi analizza un solo elemento alla volta (come solo l'URL o solo il testo), anziché combinare testo, link e struttura della pagina; in più, questi avvisi non vengono progettati pensando all'utente, mancando così l'opportunità di spiegare il pericolo in modo chiaro ed educativo.~\cite{ade,thomopoulos,streiber}.
+
+\subsection{Sintesi Comparativa e Posizionamento del Progetto}
+
+La Tabella~\ref{tab:confronto} sintetizza il confronto tra gli approcci esistenti nello stato dell'arte e il posizionamento della soluzione progettuale proposta.
+
+\begin{table}[t]
+\centering
+\caption{Confronto tra le tecnologie di rilevamento esistenti e la soluzione proposta.}
+\label{tab:confronto}
+\begin{tabular}{P{2.95cm} P{2.65cm} P{2.65cm} P{2.55cm} P{2.8cm}}
+\toprule
+\testa{Approccio / Tecnologia} & \testa{Rilevamento Zero-Day} & \testa{Analisi Contesto e Semantica} & \testa{Costo Computazionale Client} & \testa{Spiegabilità (XAI) e Utente} \\
+\midrule
+\textbf{Blacklist} (Safe Browsing, PhishTank) & Assente (solo minacce note) & Assente & Molto basso & Assente (avviso statico generico) \\
+\midrule
+\textbf{Euristiche e Regole} (filtri gateway classici) & Basso (aggirabile con offuscamento) & Assente (solo sintassi base) & Basso & Bassa (regole rigide non contestuali) \\
+\midrule
+\textbf{ML Tradizionale} (SVM, Random Forest) & Medio (limitato a feature manuali) & Assente & Basso / Medio & Bassa (metriche tecniche non tradotte) \\
+\midrule
+\textbf{DL/NLP Attuali} (LSTM, DEPHIDES, RoBERTa) & Alto (> 95\% accuratezza) & Alta (sequenziale e testuale) & Alto (critico in real-time) & Critica (Black-Box opaca) \\
+\midrule
+\textbf{La Nostra Proposta} (Web App IA Multimodale + XAI) & Alto (ML/DL combinati) & Alta (Multimodale) & Ottimizzato per Real-Time (Web App) & Alta (XAI + UI User-Friendly, Storico e Hub Educativo) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Come il nostro progetto supera i limiti attuali}
+
+Il nostro progetto si inserisce esattamente nelle direzioni di ricerca future tracciate da Ade e Tijare~\cite{ade} e da Alsammak et al.~\cite{alsammak}, nel pieno rispetto dei confini etici e normativi europei sull'IA affidabile discussi da Streiber e Pöhn~\cite{streiber}. Invece di proporre l'ennesimo classificatore \emph{black-box} focalizzato esclusivamente sull'incremento marginale dell'accuratezza sperimentale, la nostra architettura migliora l'impiego di ML, DL e IA su tre fronti complementari:
+
+\begin{enumerate}
+  \item \textbf{Approccio Ibrido e Multimodale Leggero:} Combiniamo l'analisi strutturale e lessicale dell'URL con l'analisi semantica del testo, bilanciando il carico computazionale per garantire risposte in tempo reale compatibili con la navigazione quotidiana dell'utente su browser o client leggeri~\cite{alsammak}.
+  \item \textbf{Apertura della Black-Box tramite Explainable AI (XAI):} Affianchiamo al motore di rilevamento uno strato di interpretabilità che individua gli elementi specifici di rischio (es. anomalie nel dominio, pattern di urgenza) e li traduce in spiegazioni testuali comprensibili~\cite{ade,alsammak}.
+  \item \textbf{Design User-friendly e Cognitivo:} Integrando le evidenze di Thomopoulos et al.~\cite{thomopoulos} e Abroshan et al.~\cite{abroshan}, progettiamo l'interfaccia utente affinché gli indizi di minaccia siano visivamente chiari, calibrino la fiducia dell'utente nello strumento e favoriscano l'apprendimento senza degradare l'esperienza d'uso.
+\end{enumerate}
+
+\subsection{Implementazione Applicativa: I Nostri Punti di Forza}
+
+Per tradurre concretamente questi principi teorici e architetturali in uno strumento accessibile ed efficace, il nostro progetto verrà realizzato sotto forma di una \textbf{Web App} interattiva. Oltre al motore di rilevamento basato su IA spiegabile (XAI), la piattaforma integrerà tre caratteristiche distintive progettate attorno alle esigenze dell'utente finale:
+
+\begin{itemize}
+  \item \textbf{Una cronologia delle ricerche di URL:} Un registro consultabile e strutturato di tutti gli URL e i contenuti precedentemente analizzati dall'utente, corredato dall'esito della valutazione, dal livello di rischio rilevato e dalla sintesi delle motivazioni XAI.
+  \item \textbf{Una sezione di apprendimento sul phishing per abbattere l'analfabetizzazione digitale:} Un modulo formativo dedicato con guide interattive, casi studio reali, spiegazioni sui bias cognitivi sfruttati dagli attaccanti e approfondimenti sulle nuove minacce generate dall'IA, pensato specificamente per colmare il divario di competenze informatiche degli utenti meno esperti.
+  \item \textbf{Un'interfaccia user-friendly:} Un design visivo intuitivo, chiaro e accessibile, privo di tecnicismi complessi, progettato per guidare l'utente nella comprensione del rischio in maniera semplificata.
+\end{itemize}
+
+\textbf{Perché queste caratteristiche rappresentano dei Punti di Forza?}
+
+L'integrazione di tali funzionalità all'interno di un'architettura Web App risponde in modo puntuale alle lacune evidenziate nella letteratura scientifica e conferisce al progetto dei punti di forza strategici rispetto ai competitor attuali:
+
+\begin{enumerate}
+  \item \textbf{Architettura Web App --- Azzeramento dell'Overhead sul Client e Accessibilità Multipiattaforma:} La scelta di sviluppare una Web App risolve direttamente il problema del costo computazionale e della latenza sui dispositivi utente segnalato da Ade e Tijare~\cite{ade} e Alsammak et al.~\cite{alsammak}. Sottoponendo l'attività dei modelli complessi di Machine Learning, Deep Learning e NLP all'infrastruttura server, l'utente ottiene analisi in tempo reale da qualsiasi dispositivo (PC, smartphone o tablet) e sistema operativo, senza dover installare software pesanti e senza rallentare il browser. Inoltre, l'architettura centralizzata permette di aggiornare continuamente i modelli predittivi contro le minacce \emph{zero-day} e il phishing polimorfico~\cite{schmitt} in modo immediato e trasparente per tutti gli utenti.
+  \item \textbf{Cronologia delle Ricerche di URL:} La presenza di una cronologia delle ricerche trasforma l'analisi puntuale in un processo di monitoraggio continuo. Questo rappresenta un importante punto di forza poiché garantisce efficienza e consultazione rapida consentendo all'utente di verificare istantaneamente se un link sospetto sia già stato ispezionato in precedenza per evitare analisi ridondanti, facilita l'individuazione di campagne mirate permettendo di confrontare nel tempo URL simili per aumentare la consapevolezza sulle minacce ricorrenti, e favorisce infine una riflessione post-analisi che offre la possibilità di rileggere a mente fredda le spiegazioni XAI associate agli URL passati, migliorando così l'impatto delle decisioni prese sotto pressione o in fretta (fattori di decision-making e risk-taking evidenziati da Abroshan et al.~\cite{abroshan}).
+  \item \textbf{Sezione di Apprendimento sul Phishing:} La maggior parte dei sistemi di sicurezza sul mercato adotta un approccio puramente passivo: blocca o segnala la minaccia, ma lascia l'utente esattamente con le stesse lacune conoscitive di prima. Integrare una sezione dedicata all'apprendimento permette di combattere alla radice l'\textbf{analfabetizzazione digitale}, che la letteratura identifica come uno dei principali fattori di vulnerabilità demografica e comportamentale~\cite{abroshan,schmitt}. Affiancando al \emph{just-in-time learning} (la spiegazione XAI fornita al momento dell'analisi di un URL) un percorso educativo strutturato e sempre accessibile, la Web App trasforma l'utente da bersaglio passivo a soggetto consapevole, capace di riconoscere autonomamente le leve di manipolazione psicologica e ingegneria sociale.
+  \item \textbf{Interfaccia User-Friendly:} Come dimostrato da Thomopoulos et al.~\cite{thomopoulos} e Alsammak et al.~\cite{alsammak}, anche l'algoritmo di rilevamento più accurato fallisce se la sua interfaccia è confusa, allarmistica o difficile da interpretare. Il sistema riduce il carico cognitivo traducendo le probabilità matematiche del modello IA in indicatori visivi immediati (evidenziando graficamente le parti anomale dell'URL e spiegazioni in linguaggio naturale), contrastando così il fenomeno della warning fatigue (ovvero l'abitudine a ignorare gli avvisi di sicurezza ripetitivi o incomprensibili) e costruendo al contempo una fiducia calibrata nello strumento che garantisce l'inclusività d'uso anche per gli utenti privi di competenze tecniche, nel pieno rispetto dei principi europei di trasparenza e centralità umana nell'Intelligenza Artificiale~\cite{streiber}.
+\end{enumerate}
+
+Unendo rilevamento XAI in tempo reale, storico delle ispezioni e formazione continua all'interno di un'unica Web App dal design intuitivo, il progetto crea un circolo virtuoso tra \textbf{protezione immediata} ed \textbf{educazione a lungo termine}: l'utente utilizza l'app per verificare un URL sospetto, comprende l'esito grazie all'interfaccia chiara, ritrova le proprie analisi nella cronologia e approfondisce i concetti nella sezione di apprendimento.
+% =====================================================================================
+% FINE DEL DOCUMENTO DEL GRUPPO
+% =====================================================================================
+
+\section{Background}
+\label{sec:background}
+
+\subsection{Concetti di base}
+
+\begin{description}[style=nextline, leftmargin=1.5em]
+  \item[Gradient boosting e LightGBM] Molti alberi di decisione semplici, costruiti uno dopo l'altro: ognuno corregge gli errori dei precedenti. LightGBM ne è una versione molto efficiente~\cite{ke}.
+  \item[Valori SHAP] Per ogni previsione, dicono di quanto ciascuna caratteristica ha spinto il risultato verso «phishing» o verso «legittimo». Sommati al valore medio del modello, i contributi ricostruiscono esattamente la previsione~\cite{lundberg17,lundberg20}.
+  \item[Embedding di frasi] Un modello trasforma un testo in un elenco di numeri, in modo che frasi con significato simile abbiano numeri simili, anche in lingue diverse~\cite{reimers}. Permette di addestrare su testi inglesi e usare il risultato in italiano.
+  \item[Modello linguistico locale] Un LLM eseguito sul proprio computer invece che su un servizio esterno. Usiamo Qwen2.5 da 7 miliardi di parametri~\cite{qwen}.
+  \item[Recall, falsi allarmi, precisione] La \emph{recall} è la quota di truffe riconosciute. Il \emph{tasso di falsi allarmi} (o di falsi positivi) è la quota di contenuti legittimi segnalati per errore. La \emph{precisione} è la quota di segnalazioni corrette. Recall e falsi allarmi crescono insieme: abbassando la soglia si scoprono più truffe, ma si disturbano più utenti.
+\end{description}
+
+\subsection{Spiegare il verdetto e insegnare nel momento giusto}
+
+Desolda e colleghi hanno progettato finestre di avviso che spiegano \emph{quale} caratteristica rende sospetto un sito~\cite{desolda}. In un esperimento con 300 partecipanti, avvisi che interrompono la lettura dell'email e la motivano hanno protetto gli utenti meglio di quelli in uso~\cite{buono}; uno studio del 2025 con 750 persone indica che anche le spiegazioni scritte da un LLM possono svolgere questo ruolo~\cite{cau}. Resta un rischio: un modello linguistico può scrivere un motivo credibile ma \emph{falso}. Per questo in URLearn un controllore verifica che ogni frase corrisponda ai fatti calcolati (sezione~\ref{sec:controllore}).
+
+Anche la formazione aiuta. In uno studio con 1.001 persone i materiali educativi hanno ridotto del 40\% la tendenza a inserire dati in pagine di phishing~\cite{sheng}, e si impara di più quando la spiegazione arriva subito dopo l'errore, dentro l'attività che si sta svolgendo~\cite{kumaraguru}. È il principio da cui nasce il collegamento «Approfondisci».
+
+\subsection{Le trappole della valutazione}
+\label{sec:trappole}
+
+Un'accuratezza molto alta in laboratorio non garantisce lo stesso risultato nel mondo reale. Arp e colleghi hanno analizzato 30 articoli di sicurezza informatica pubblicati nelle conferenze più importanti e hanno trovato errori ricorrenti: campioni non rappresentativi, dati di test che influenzano le scelte, correlazioni senza significato~\cite{arp}. Geirhos e colleghi chiamano \emph{shortcut learning} il caso più insidioso: il modello trova una scorciatoia che funziona nel dataset ma non nel mondo reale~\cite{geirhos}.
+
+È un avvertimento che ci è servito: nel capitolo~\ref{cap:validazione} mostriamo le scorciatoie che abbiamo trovato nei nostri dati e come le abbiamo eliminate.
+
+\section{Contesto}
+\label{sec:contesto}
+
+\subsection{La diffusione del phishing}
+
+Nel secondo trimestre del 2026 gli attacchi contati dall'Anti-Phishing Working Group sono stati oltre un milione, e giugno 2026 è stato il mese peggiore da aprile 2023, con 425.808 attacchi~\cite{apwg}. Per l'Italia, il Rapporto Clusit 2026 attribuisce al phishing e all'ingegneria sociale il 12,4\% degli incidenti gravi del 2025, il 66\% in più in un anno~\cite{clusit}.
+
+A rendere il fenomeno difficile da contrastare è anche la velocità: uno studio su larga scala ha misurato che una campagna dura in media 21 ore dalla prima all'ultima vittima, e che almeno il 7,42\% di chi visita una pagina falsa consegna le proprie credenziali~\cite{oest}. Quando un indirizzo finisce negli elenchi dei siti pericolosi, spesso il danno è già fatto.
+
+\subsection{Il quadro normativo}
+
+Un messaggio incollato in URLearn può contenere dati personali, quindi si applica il \textbf{GDPR}~\cite{gdpr}: raccogliere solo i dati necessari, informare l'utente, conservarli per un tempo limitato, cancellarli su richiesta. Il \textbf{regolamento europeo sull'intelligenza artificiale}~\cite{aiact} chiede, tra l'altro, che le persone sappiano quando interagiscono con un sistema di IA. Per l'accessibilità il riferimento sono le linee guida \textbf{WCAG~2.1}~\cite{wcag}. Questi vincoli compaiono tra i requisiti del progetto.
