@@ -1,0 +1,89 @@
+/* La pagina Cronologia: l'elenco a sinistra, l'analisi scelta a destra. */
+
+.cronologia-testa {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  padding-block: clamp(0.5rem, 1.5vh, 1.25rem) clamp(1.5rem, 3.5vh, 2.5rem);
+}
+.cronologia-testa p { margin-top: 0.5rem; font-size: 1.12em; }
+main > .dentro > .errore, main > .dentro > .annuncio { margin-top: 1.25rem; }
+
+.cronologia {
+  display: grid;
+  grid-template-columns: minmax(20rem, 25rem) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(1.25rem, 2.2vw, 2.25rem);
+  padding-block: clamp(1.25rem, 2.5vw, 2rem) 3rem;
+}
+
+/* ---------- Filtri: due domande in una barra. Sul telefono stanno chiusi, per lasciare spazio all'elenco ---------- */
+.elenco { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+#modulo-filtri { margin-top: clamp(1.25rem, 2.5vw, 2rem); padding: 1rem clamp(1.1rem, 2vw, 1.6rem) 1.15rem; }
+#modulo-filtri summary { display: flex; align-items: center; gap: 0.6rem; font-weight: 750; cursor: pointer; list-style: none; }
+#modulo-filtri summary::-webkit-details-marker { display: none; }
+#modulo-filtri summary::after { content: "Apri"; margin-left: auto; font-weight: 650; text-decoration: underline; }
+#modulo-filtri details[open] summary::after { content: "Chiudi"; }
+#modulo-filtri details[open] summary { margin-bottom: 1rem; }
+.filtri { display: flex; flex-wrap: wrap; gap: 1rem clamp(1.5rem, 4vw, 4rem); }
+.filtri fieldset { min-width: 0; padding: 0; border: none; }
+.filtri legend { margin-bottom: 0.5rem; padding: 0; font-weight: 750; }
+.scelte { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+.scelta { position: relative; cursor: pointer; }
+/* Il pallino vero c'è ancora (serve alla tastiera e ai lettori di schermo): copre tutta la scelta, trasparente */
+.scelta input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.scelta span {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 2.5rem;
+  padding: 0.2rem 0.85rem;
+  border: 2px solid var(--bordo);
+  border-radius: 2rem;
+  background: var(--bianco);
+  font-weight: 650;
+}
+.scelta span .icona { width: 1.05em; height: 1.05em; }
+.scelta:hover span { border-color: var(--notte); }
+.scelta input:checked + span { border-color: var(--notte); background: var(--notte); color: var(--bianco); }
+.scelta-pericoloso input:checked + span { border-color: var(--pericoloso); background: var(--pericoloso); }
+.scelta-sospetto input:checked + span { border-color: var(--notte); background: var(--sospetto); color: var(--notte); }
+.scelta-sicuro input:checked + span { border-color: var(--sicuro); background: var(--sicuro); }
+.scelta input:focus-visible + span { outline: 3px solid var(--notte); outline-offset: 2px; }
+.scelta-date { display: grid; grid-template-columns: repeat(2, minmax(0, 11rem)); gap: 0.75rem; margin-top: 0.8rem; }
+.scelta-date label { font-weight: 650; }
+.scelta-date input { width: 100%; min-height: 2.8rem; margin-top: 0.2rem; padding: 0.4rem 0.6rem; border: 2px solid var(--bordo); border-radius: 0.6rem; background: var(--bianco); color: inherit; font: inherit; }
+
+/* ---------- Elenco, diviso per giorno ---------- */
+.elenco h2 { font-size: 1.25rem; }
+#lista { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+.giorno { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.55rem; }
+.giorno h3 { font-size: 1.02rem; color: var(--notte-tenue); }
+/* L'analisi aperta: bordo e fondo pieni, così l'occhio va subito lì */
+.voce[aria-current="true"] { border-color: var(--notte); background: var(--notte); color: var(--bianco); }
+.voce[aria-current="true"] .voce-quando { color: var(--bianco); }
+
+.paginazione { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; font-weight: 650; }
+#pulsante-svuota { margin-top: 0.75rem; }
+
+/* ---------- L'analisi scelta ---------- */
+.dettaglio-testa { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; }
+.dettaglio-testa p { font-size: 1.15em; font-weight: 750; }
+#torna-elenco { display: none; margin-bottom: 1rem; }
+.vuoto { display: grid; justify-items: center; gap: 1rem; padding: clamp(1.5rem, 5vw, 4rem); border-radius: 1.1rem; background: var(--bianco); text-align: center; }
+.vuoto img { width: min(22rem, 80%); border-radius: 1.1rem; }
+
+@media (min-width: 64.01rem) {
+  #modulo-filtri summary { display: none; }
+  /* L'elenco resta fermo mentre si scorre l'analisi */
+  .elenco { position: sticky; top: 1rem; max-height: calc(100vh - 2rem); overflow-y: auto; padding: 4px; margin: -4px; }
+}
+@media (max-width: 64rem) {
+  /* Una cosa alla volta: o l'elenco, o l'analisi */
+  .cronologia { grid-template-columns: minmax(0, 1fr); }
+  main:not(.con-dettaglio) .dettaglio { display: none; }
+  main.con-dettaglio .elenco, main.con-dettaglio #modulo-filtri { display: none; }
+  #torna-elenco { display: inline-flex; }
+}

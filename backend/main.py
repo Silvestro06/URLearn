@@ -1,4 +1,5 @@
 import math
+import mimetypes
 import os
 import threading
 from contextlib import asynccontextmanager
@@ -293,6 +294,12 @@ def svuota_cronologia(id_sessione: str | None = Depends(sessione_corrente)):
     """Elimina TUTTE le analisi del visitatore (RF-15, RNF-16: cancellazione su richiesta)."""
     return {"eliminate": db.svuota_cronologia(id_sessione)}
 
+
+# Su alcuni PC Windows il tipo di questi file è registrato in modo sbagliato, e Python lo legge da lì: il browser
+# si rifiuterebbe di usare gli script o di mostrare i disegni. Lo dichiariamo noi, uguale su ogni computer.
+for estensione, tipo in {".js": "text/javascript", ".css": "text/css", ".svg": "image/svg+xml",
+                         ".woff2": "font/woff2"}.items():
+    mimetypes.add_type(tipo, estensione)
 
 # Deve stare IN FONDO: serve i file del sito (HTML, CSS, JS) per tutti gli altri indirizzi.
 app.mount("/", StaticFiles(directory=CARTELLA_FRONTEND, html=True), name="frontend")

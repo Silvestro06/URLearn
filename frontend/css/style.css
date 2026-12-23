@@ -1,438 +1,278 @@
-/* Colori in un unico posto: se vuoi cambiarli, cambi solo qui */
+/* =====================================================================================
+   URLearn: lo stile comune a tutte le pagine (caratteri, colori, testata, pulsanti, piè di pagina).
+   Le parti usate da una sola pagina stanno negli altri file della cartella css.
+   ===================================================================================== */
+
+/* ---------- Caratteri ----------
+   I file sono sul nostro server: nessuna richiesta a servizi esterni (privacy, RNF-16).
+   Atkinson Hyperlegible è disegnato per distinguere bene le lettere simili (1, l, I oppure 0, O):
+   aiuta chi vede poco e fa notare gli indirizzi storpiati. */
+@font-face {
+  font-family: "Atkinson Next";
+  src: url("../fonts/atkinson-next.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Atkinson Mono";
+  src: url("../fonts/atkinson-mono.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Bowlby One";
+  src: url("../fonts/bowlby-one.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+/* ---------- Colori e misure in un unico posto: se vuoi cambiarli, cambi solo qui ----------
+   Il test tests/test_pagine.py controlla che i testi restino leggibili (contrasto almeno 4,5:1, RNF-09). */
 :root {
-  --sfondo: #f6f7f9;
-  --testo: #1d2430;
-  --primario: #0b5c8a;
-  --errore: #a4161a;
-  --bordo: #8a94a6;
+  --notte: #3b1033;             /* testo e titoli */
+  --notte-tenue: #6d4a64;       /* testo secondario */
   --bianco: #ffffff;
+  --pesca: #fff3e8;             /* sfondo delle pagine */
+  --pesca-forte: #ffe0c4;       /* cielo della pagina iniziale, riquadri */
+  --bordo: #96788f;             /* bordi dei campi da compilare */
+  --linea: #f0cfb4;             /* linee sottili che separano */
+
+  --mandarino: #ff8b1f;         /* la modalità Analizza */
+  --arancio-scuro: #a94300;     /* collegamenti e testi arancioni su sfondo chiaro */
+  --fucsia: #b0127b;            /* la modalità Impara */
+  --fucsia-scuro: #7e0a57;
+  --fucsia-chiaro: #ffe1f1;
+  --sole: #ffc93c;
+  --corallo: #ff6b4a;
+  --viola: #7b2fa8;
+  --acqua: #0b756c;             /* consigli e difese */
+  --acqua-chiara: #d8f5ee;
+
+  /* I tre verdetti */
+  --sicuro: #177245;
+  --sicuro-chiaro: #dcf5e4;
+  --sospetto: #ffc93c;
+  --sospetto-scuro: #8a4b00;
+  --sospetto-chiaro: #ffefc7;
+  --pericoloso: #cc2310;
+  --pericoloso-chiaro: #ffe2dc;
+
+  --titoli: "Bowlby One", "Arial Black", Impact, sans-serif;
+  --testo: "Atkinson Next", system-ui, "Segoe UI", Roboto, sans-serif;
+  --indirizzi: "Atkinson Mono", Consolas, "Courier New", monospace;
+
+  --lato: clamp(1rem, 4vw, 4.5rem);   /* margine ai lati: cresce con la finestra */
+  --larghezza: clamp(88rem, 76vw, 116rem);   /* larghezza massima del contenuto: cresce sui monitor grandi */
 }
 
 * { box-sizing: border-box; }
 
+/* L'attributo hidden vince sempre, anche sugli elementi a cui diamo display: grid o flex */
+[hidden] { display: none !important; }
+
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
 body {
   margin: 0;
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  font-size: 1.125rem;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;       /* il piè di pagina resta in fondo anche se il contenuto è poco */
+  font-family: var(--testo);
+  font-size: clamp(1.0625rem, 0.98rem + 0.3vw, 1.1875rem);
   line-height: 1.5;
-  background: var(--sfondo);
-  color: var(--testo);
+  background: var(--pesca);
+  color: var(--notte);
+  overflow-wrap: break-word;    /* una parola troppo lunga va a capo invece di uscire dallo schermo */
+}
+main { flex: 1; }
+
+h1, h2, h3, h4, h5, h6, p, ul, ol, dl, dd, figure, blockquote, fieldset { margin: 0; }
+h1, h2, h3 { text-wrap: balance; }
+h1, .titolone {
+  font-family: var(--titoli);
+  font-weight: 400;             /* il carattere ha un solo spessore, già molto forte */
+  font-size: min(clamp(2rem, 1.2rem + 3vw, 4rem), 11vw);   /* 11vw: non esce dal telefono nemmeno con il testo ingrandito */
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+}
+h2 { font-size: clamp(1.4rem, 1.2rem + 0.8vw, 1.9rem); line-height: 1.2; font-weight: 800; }
+h3 { font-size: 1.2rem; line-height: 1.3; font-weight: 750; }
+h4, h5, h6 { font-size: 1.05rem; line-height: 1.35; font-weight: 750; }
+/* Il titolo di una sezione, uguale in ogni pagina anche quando il suo livello (h2, h3) cambia */
+.titolo-sezione { font-size: clamp(1.35rem, 1.2rem + 0.6vw, 1.75rem); line-height: 1.2; font-weight: 800; }
+ul, ol { padding-left: 1.4em; }
+a { color: var(--arancio-scuro); text-underline-offset: 0.18em; }
+strong { font-weight: 750; }
+code, .indirizzo { font-family: var(--indirizzi); overflow-wrap: anywhere; }
+img, svg { display: block; max-width: 100%; }
+.icona { width: 1.35em; height: 1.35em; flex: none; }
+
+/* Una fascia larga quanto la finestra, con il contenuto centrato e margini che si adattano */
+.dentro {
+  width: 100%;
+  max-width: calc(var(--larghezza) + 2 * var(--lato));
+  margin-inline: auto;
+  padding-inline: var(--lato);
 }
 
-/* ---------- Intestazione con il menu (Tappa 8) ---------- */
-.intestazione {
-  background: var(--primario);
-  color: var(--bianco);
-  padding: 0.75rem 1rem;
-  display: flex;
-  flex-wrap: wrap;            /* su schermi stretti il menu va sotto il nome */
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem 1.5rem;
+/* ---------- Accessibilità ---------- */
+/* Contorno doppio, scuro e chiaro: si vede su ogni colore quando si naviga con la tastiera */
+:focus-visible {
+  outline: 3px solid var(--notte);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 7px var(--bianco);
+  border-radius: 0.35rem;
 }
-.nome-sito {
-  color: var(--bianco);
-  font-size: 1.5rem;
-  font-weight: 800;
-  text-decoration: none;
-}
-.menu {
-  list-style: none;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem 1.25rem;
-  margin: 0;
-  padding: 0;
-}
-.menu a { color: var(--bianco); font-weight: 600; text-decoration: none; }
-.menu a:hover { text-decoration: underline; }
-/* La pagina in cui ti trovi: sottolineata, così si riconosce anche senza colori */
-.menu a[aria-current="page"] {
-  text-decoration: underline;
-  text-decoration-thickness: 3px;
-  text-underline-offset: 6px;
-}
+[tabindex="-1"]:focus { outline: none; box-shadow: none; }   /* titoli raggiunti da JavaScript, non dal tasto Tab */
 
-/* "Vai al contenuto": invisibile finché non ci si arriva con il tasto Tab (accessibilità) */
+/* "Vai al contenuto": invisibile finché non ci si arriva con il tasto Tab */
 .salta-al-contenuto {
   position: absolute;
   left: -999px;
-  top: 0;
-  background: var(--bianco);
-  color: var(--primario);
-  padding: 0.5rem 1rem;
-  font-weight: 700;
-  z-index: 10;
-}
-.salta-al-contenuto:focus { left: 0.5rem; top: 0.5rem; }
-
-.contenitore {
-  max-width: 40rem;
-  margin: 1.5rem auto 2rem;
-  padding: 0 1rem;
-}
-.contenitore h1 { margin: 0 0 0.25rem; font-size: 1.75rem; line-height: 1.25; }
-.sottotitolo { margin: 0 0 1.25rem; }
-
-.piede {
-  border-top: 1px solid #d5dbe3;
-  padding: 1rem;
-  text-align: center;
-  font-size: 0.95rem;
-}
-
-a { color: var(--primario); }
-
-form {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  background: var(--bianco);
-  padding: 1.5rem;
-  border-radius: 0.5rem;
-}
-
-label { font-weight: 600; margin-top: 0.75rem; }
-.facoltativo { font-weight: 400; }
-
-input, textarea {
-  font: inherit;
-  padding: 0.75rem;
-  border: 2px solid var(--bordo);
-  border-radius: 0.375rem;
-  width: 100%;
-}
-
-button {
-  margin-top: 1rem;
-  font: inherit;
-  font-weight: 700;
-  padding: 0.875rem;
-  border: none;
-  border-radius: 0.375rem;
-  background: var(--primario);
+  top: 0.5rem;
+  z-index: 20;
+  padding: 0.6rem 1.1rem;
+  background: var(--notte);
   color: var(--bianco);
-  cursor: pointer;
-}
-button:disabled { opacity: 0.6; cursor: wait; }
-
-/* Bordo ben visibile quando si naviga con la tastiera (accessibilità) */
-input:focus-visible, textarea:focus-visible, button:focus-visible, select:focus-visible, a:focus-visible {
-  outline: 3px solid #f2a900;
-  outline-offset: 2px;
-}
-/* Titoli che ricevono l'attenzione da JavaScript (es. dopo un'eliminazione) */
-[tabindex="-1"]:focus { outline: 3px solid #f2a900; outline-offset: 4px; }
-[tabindex="-1"]:focus:not(:focus-visible) { outline: none; }
-
-.errore {
-  color: var(--errore);
-  font-weight: 600;
-  background: #fde8e8;
-  padding: 0.75rem;
-  border-radius: 0.375rem;
-}
-
-.risultato {
-  margin-top: 1.5rem;
-  background: var(--bianco);
-  padding: 1.5rem;
-  border-radius: 0.5rem;
-  border-left: 6px solid var(--primario);
-}
-.risultato h2 { margin-top: 0; }
-.avviso { font-style: italic; }
-.nota { font-size: 0.95rem; }
-
-/* ---------- Cronologia (Tappe 3 e 8) ---------- */
-.cronologia {
-  margin-top: 2rem;
-}
-.lista-cronologia {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-.voce {
-  background: var(--bianco);
-  padding: 0.75rem 1rem;
-  border-radius: 0.375rem;
-  margin-bottom: 0.5rem;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.25rem 1rem;
-}
-.voce-data { font-size: 0.95rem; }
-.voce-contenuto {
-  flex: 1 1 100%;
-  overflow-wrap: anywhere; /* i link lunghi vanno a capo invece di uscire dallo schermo */
-}
-
-/* ---------- Verdetto e spiegazione (Tappa 6) ---------- */
-.riga-verdetto {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem 1rem;
-}
-.badge {
-  display: inline-block;
-  padding: 0.25rem 0.75rem;
-  border-radius: 999px;
   font-weight: 700;
-  color: var(--bianco);
 }
-.badge-sicuro { background: #1e6b3a; }
-.badge-sospetto { background: #8a5a00; }
-.badge-pericoloso { background: #a4161a; }
+.salta-al-contenuto:focus { left: 0.5rem; }
 
-.barra {
-  height: 0.75rem;
-  background: #e3e7ed;
-  border-radius: 999px;
+/* Testo letto dai lettori di schermo ma non mostrato */
+.solo-voce {
+  position: absolute;
+  width: 1px;
+  height: 1px;
   overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
-.barra-riempimento { height: 100%; width: 0; }
-.barra-sicuro { background: #1e6b3a; }
-.barra-sospetto { background: #c98a00; }
-.barra-pericoloso { background: #a4161a; }
-
-.composizione { font-size: 0.95rem; }
-
-.scheda {
-  border: 1px solid #d5dbe3;
-  border-radius: 0.5rem;
-  padding: 1rem;
-  margin-top: 1rem;
-}
-.scheda h3 { margin: 0 0 0.25rem; font-size: 1.1rem; }
-.punteggio-parziale { margin: 0 0 0.75rem; font-weight: 600; }
-.punteggio-dettaglio { font-weight: 400; font-size: 0.9rem; }
-
-.evidenziato {
-  background: #f6f7f9;
-  padding: 0.75rem;
-  border-radius: 0.375rem;
-  line-height: 2;
-  overflow-wrap: anywhere;   /* i link lunghi vanno a capo invece di uscire dallo schermo */
-}
-.evidenziato-url { font-family: ui-monospace, Consolas, "Courier New", monospace; font-size: 1rem; }
-.evidenziato-testo { white-space: pre-wrap; } /* mantiene gli "a capo" del messaggio */
-
-/* Le parti evidenziate: colore + stile di sottolineatura diverso + numero (non solo il colore) */
-mark.ev {
-  color: var(--testo);
-  padding: 0.1rem 0.1rem;
-  border-radius: 0.2rem;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 3px;
-}
-.ev-regola  { background: #ffe08a; text-decoration: underline solid #8a5a00; }
-.ev-modello { background: #dbe9ff; text-decoration: underline dotted #0b5c8a; }
-.ev-frase   { background: #fff3cf; text-decoration: underline dashed #9a6b00; }
-.ev-link    { background: #ffd9d9; text-decoration: underline solid #a4161a; }
-.ev-numero  { font-weight: 700; font-size: 0.75em; margin-left: 0.1rem; color: #3b2f00; }
-
-.titolo-legenda { margin: 0.75rem 0 0.25rem; font-weight: 600; }
-.legenda { margin: 0; padding-left: 1.75rem; }
-.legenda li { margin-bottom: 0.25rem; }
-.nessun-segnale { color: #1e6b3a; font-weight: 600; }
-
-details { margin-top: 0.75rem; }
-summary { cursor: pointer; font-weight: 600; color: var(--primario); }
-summary:focus-visible { outline: 3px solid #f2a900; outline-offset: 2px; }
-.fattori { padding-left: 1.25rem; list-style: none; }
-.fattori li { margin-bottom: 0.25rem; }
-.fattore-aumenta { color: #8b1014; }
-.fattore-riduce  { color: #1e6b3a; }
-
-/* ---------- Spiegazione dell'assistente e privacy (Tappa 7) ---------- */
-.aiuto { margin: 0; font-size: 0.9rem; }
-
-.avviso-privacy {
-  font-size: 0.95rem;
-  background: #eaf6ee;
-  border-left: 4px solid #1e6b3a;
-  padding: 0.5rem 0.75rem;
-  border-radius: 0.25rem;
+/* Come .solo-voce, ma solo sul telefono: per esempio "Passa ad Analizza" diventa "Analizza" */
+@media (max-width: 34rem) {
+  .solo-largo { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
 
-.assistente {
-  background: #eef5fb;
-  border-left: 4px solid var(--primario);
-  border-radius: 0.375rem;
-  padding: 0.75rem 1rem;
-  margin-top: 1rem;
-}
-.assistente h3 { margin: 0 0 0.5rem; font-size: 1.1rem; }
-.assistente p { margin: 0.25rem 0; }
-.assistente-consiglio { margin-top: 0.5rem !important; }
-.assistente-fonte { font-size: 0.85rem; color: #3d4a5c; }
-
-/* Puntini animati mentre l'assistente scrive (fermi per chi preferisce meno movimento) */
-.assistente-attesa { font-style: italic; }
-.assistente-attesa::after {
-  content: "…";
-  display: inline-block;
-  animation: puntini 1.2s steps(4, end) infinite;
-  overflow: hidden;
-  vertical-align: bottom;
-  width: 0;
-}
-@keyframes puntini { to { width: 1.25em; } }
 @media (prefers-reduced-motion: reduce) {
-  .assistente-attesa::after { animation: none; width: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+  html { scroll-behavior: auto; }
 }
 
-/* ---------- Cronologia completa, dettaglio e privacy (Tappa 8) ---------- */
-
-/* Pulsanti secondari (meno importanti), di pericolo (eliminazione) e piccoli (dentro gli elenchi) */
-.pulsante-secondario {
-  background: var(--bianco);
-  color: var(--primario);
-  border: 2px solid var(--primario);
-}
-.pulsante-pericolo { background: var(--errore); }
-.pulsante-piccolo {
-  margin-top: 0;
-  padding: 0.25rem 0.75rem;
-  font-size: 0.95rem;
-}
-
-/* Nell'elenco: data e verdetto in alto, "Elimina" a destra, il contenuto sotto */
-.voce .pulsante-piccolo { order: 2; margin-left: auto; }
-.voce .voce-contenuto { order: 3; }
-.badge-piccolo { font-size: 0.85rem; padding: 0.1rem 0.6rem; }
-
-/* RF-14: avviso "avevi già analizzato questo contenuto" */
-.avviso-cronologia {
-  background: #eef5fb;
-  border-left: 4px solid var(--primario);
-  border-radius: 0.375rem;
-  padding: 0.75rem 1rem;
-  margin-bottom: 1rem;
-}
-.avviso-cronologia p { margin: 0; }
-.avviso-cronologia button { margin-top: 0.75rem; }
-
-/* Filtri */
-.filtri {
-  display: block;               /* annulla lo stile "a colonna" dei moduli */
-  padding: 1rem 1.25rem;
-}
-.filtri fieldset { border: none; margin: 0; padding: 0; }
-.filtri legend { font-weight: 700; padding: 0; }
-.campi-filtri {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); /* 3 colonne, o 1 sul telefono */
-  align-items: end;             /* i campi restano allineati anche se un'etichetta va a capo */
-  gap: 0.5rem 1rem;
-}
-.campi-filtri label { display: block; margin-top: 0.5rem; }
-select {
-  font: inherit;
-  padding: 0.65rem;
-  border: 2px solid var(--bordo);
-  border-radius: 0.375rem;
-  width: 100%;
-  background: var(--bianco);
-}
-.azioni { display: flex; flex-wrap: wrap; gap: 0 0.75rem; }
-
-.riepilogo { font-weight: 600; }
-.annuncio:empty { display: none; }
-.annuncio {
-  background: #eaf6ee;
-  border-left: 4px solid #1e6b3a;
-  padding: 0.5rem 0.75rem;
-  border-radius: 0.25rem;
-}
-
-/* Pagine dell'elenco */
-.paginazione {
+/* ---------- Testata ---------- */
+.testata .dentro {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.5rem;
-  margin-top: 1rem;
+  gap: 0.75rem;
+  padding-block: 0.9rem;
 }
-.paginazione button { margin-top: 0; }
+.logo { flex: 0 1 auto; display: block; border-radius: 0.35rem; }
+.logo img { width: clamp(5.5rem, 6.9rem + 4.7vw, 11.9rem); height: auto; }
+.testata-analizza { background: var(--mandarino); }
+.testata-impara { background: var(--fucsia); }
 
-/* Eliminazione di tutti i dati */
-.zona-eliminazione {
-  margin-top: 2.5rem;
-  padding: 1rem 1.25rem;
-  background: var(--bianco);
-  border: 2px solid #e8b4b6;
-  border-radius: 0.5rem;
+/* ---------- Pulsanti (anche i collegamenti che si comportano da pulsante) ---------- */
+.bottone {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6em;
+  max-width: 100%;
+  min-height: 3rem;             /* abbastanza alto per essere premuto con il dito */
+  padding: 0.55em 1.25em;
+  border: 2px solid transparent;
+  border-radius: 0.75rem;
+  background: var(--notte);
+  color: var(--bianco);
+  font: inherit;
+  font-weight: 750;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s, transform 0.15s;
 }
-.zona-eliminazione h2 { margin-top: 0; font-size: 1.2rem; }
+.bottone:hover { background: #5c2350; }
+.bottone:active { transform: translateY(2px); }
+.bottone:disabled { opacity: 0.65; cursor: wait; }
+.bottone-grande { min-height: 3.6rem; padding-inline: 1.6em; font-size: 1.15em; }
+.bottone-piccolo { min-height: 2.6rem; padding: 0.35em 0.9em; font-size: 0.95em; }
+.bottone-sole { background: var(--sole); color: var(--notte); }
+.bottone-sole:hover { background: #ffdb7d; }
+.bottone-fucsia { background: var(--fucsia); }
+.bottone-fucsia:hover { background: var(--fucsia-scuro); }
+.bottone-mandarino { background: var(--mandarino); color: var(--notte); }
+.bottone-mandarino:hover { background: #ffa552; }
+.bottone-chiaro { background: var(--bianco); color: var(--notte); border-color: var(--notte); }
+.bottone-chiaro:hover { background: var(--pesca-forte); }
+.bottone-pericolo { background: var(--bianco); color: var(--pericoloso); border-color: var(--pericoloso); }
+.bottone-pericolo:hover { background: var(--pericoloso); color: var(--bianco); }
 
-/* Pagina di dettaglio */
-.indietro { margin: 0 0 0.5rem; }
-.contenuto-salvato { white-space: pre-wrap; overflow-wrap: anywhere; }
+/* Il pulsante in alto a destra, che porta all'altra modalità: ha il colore di dove porta */
+.cambia-modo { flex: none; border-color: var(--bianco); white-space: nowrap; }
+.testata-impara .cambia-modo { border-color: transparent; }
 
-/* Pagina della privacy */
-.testo-informativo h2 { font-size: 1.25rem; margin-top: 1.75rem; }
-.in-breve {
-  background: var(--bianco);
-  border-left: 6px solid var(--primario);
-  border-radius: 0.5rem;
-  padding: 0.25rem 1.25rem 0.5rem;
+/* ---------- Messaggi ---------- */
+.errore {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+  padding: 0.85rem 1rem;
+  border-radius: 0.6rem;
+  background: var(--pericoloso-chiaro);
+  color: #8c1407;
+  font-weight: 700;
 }
-
-/* ---------- Sezione Impara (Tappa 9) ---------- */
-.link-impara { font-size: 0.9rem; font-weight: 600; white-space: nowrap; }
-
-.indice {
-  background: var(--bianco);
-  border-radius: 0.5rem;
-  padding: 0.5rem 1.25rem 0.75rem;
-  margin: 1rem 0 2rem;
-}
-.indice h2 { font-size: 1.2rem; }
-.indice-categorie { padding-left: 0; list-style: none; margin: 0; }
-.indice-categorie > li { margin-bottom: 0.75rem; }
-.indice-categorie ul { margin: 0.25rem 0 0; padding-left: 1.25rem; }
-.indice-categorie a { line-height: 1.8; }
-
-.categoria { margin-top: 2.5rem; }
-.categoria > h2 { border-bottom: 3px solid var(--primario); padding-bottom: 0.25rem; }
-.introduzione { font-size: 1.05rem; }
-
-.unita {
-  background: var(--bianco);
-  border-radius: 0.5rem;
-  padding: 0.25rem 1.25rem 0.5rem;
-  margin: 1.25rem 0;
-  scroll-margin-top: 1rem;     /* quando ci si arriva da un collegamento, il titolo non resta attaccato al bordo */
-}
-.unita:target, .unita:focus { outline: 3px solid #f2a900; outline-offset: 2px; }
-.unita h3 { font-size: 1.3rem; margin-bottom: 0.25rem; }
-.unita h4 { margin: 1.25rem 0 0.25rem; }
-.in-breve { font-weight: 700; font-size: 1.05rem; }
-
-/* "Cosa vuol dire...?": le parole difficili spiegate (RNF-10) */
-.termine {
-  background: #eef5fb;
-  border-left: 4px solid var(--primario);
-  border-radius: 0.25rem;
-  padding: 0.5rem 0.75rem;
-}
-
-/* L'esempio di messaggio, disegnato come un fumetto */
-.esempio { margin: 1rem 0; }
-.esempio figcaption { font-size: 0.9rem; font-weight: 700; margin-bottom: 0.25rem; }
-.esempio blockquote {
-  margin: 0;
+.annuncio {
   padding: 0.75rem 1rem;
-  background: #f1f3f5;
-  border: 1px solid #d5dbe3;
-  border-radius: 0.75rem 0.75rem 0.75rem 0.1rem;
-  white-space: pre-line;       /* rispetta gli "a capo" delle email di esempio */
-  overflow-wrap: anywhere;
+  border-radius: 0.6rem;
+  background: var(--sicuro-chiaro);
+  color: #0f5130;
+  font-weight: 700;
 }
-.difese li::marker { content: "✔ "; color: #1e6b3a; }
-.torna-indice { font-size: 0.95rem; }
+.annuncio:empty { display: none; }
+
+/* ---------- Finestra di conferma (prima di cancellare qualcosa) ---------- */
+.conferma {
+  width: min(30rem, calc(100vw - 2rem));
+  padding: 1.75rem;
+  border: none;
+  border-radius: 1.1rem;
+  background: var(--bianco);
+  color: var(--notte);
+}
+.conferma::backdrop { background: rgb(59 16 51 / 65%); }
+.conferma h2 { margin-bottom: 0.6rem; }
+.conferma .azioni { margin-top: 1.5rem; }
+.azioni { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+
+/* ---------- Piè di pagina: la privacy in tre promesse e un pulsante ---------- */
+.piede { background: var(--notte); color: var(--bianco); }
+.piede .dentro {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 0.35rem 2.5rem;
+  padding-block: 0.95rem;
+}
+.promesse {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 2rem;
+  padding: 0;
+  list-style: none;
+}
+.promesse li { display: flex; align-items: center; gap: 0.55rem; font-weight: 650; }
+.promesse .icona { width: 1.6rem; height: 1.6rem; color: var(--sole); }
+.piede .bottone { grid-area: 1 / 2 / 3; }
+.firma { font-size: 0.92rem; color: #ecd8e6; }
+@media (max-width: 60rem) {
+  .piede .dentro { grid-template-columns: 1fr; justify-items: start; gap: 1rem; }
+  .piede .bottone { grid-area: auto; }
+}
+
+/* Contrasto elevato di Windows: i colori di sfondo spariscono, i bordi restano */
+@media (forced-colors: active) {
+  .bottone { border-color: ButtonText; }
+}

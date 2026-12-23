@@ -4,45 +4,44 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Impara a riconoscere le truffe – URLearn</title>
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css?v=2">
+  <link rel="stylesheet" href="css/impara.css?v=2">
 </head>
-<body>
+<body class="pagina-impara">
   <a class="salta-al-contenuto" href="#contenuto">Vai al contenuto</a>
-  <header class="intestazione">
-    <a class="nome-sito" href="index.html">URLearn</a>
-    <nav aria-label="Sezioni del sito">
-      <ul class="menu">
-        <li><a href="index.html">Analizza</a></li>
-        <li><a href="cronologia.html">Cronologia</a></li>
-        <li><a href="impara.html" aria-current="page">Impara</a></li>
-      </ul>
-    </nav>
+  <header class="testata testata-impara">
+    <div class="dentro">
+      <a class="logo" href="index.html"><img src="img/logo-chiaro.svg" alt="URLearn, pagina iniziale" width="250" height="58"></a>
+      <a class="bottone bottone-mandarino cambia-modo" href="analizza.html">
+        <svg class="icona" aria-hidden="true"><use href="img/icone.svg#lente"></use></svg><span><span class="solo-largo">Passa ad </span>Analizza</span></a>
+    </div>
   </header>
 
-  <!-- RF-16: guide e casi studio. I contenuti sono in data/impara.json e li disegna js/impara.js -->
-  <main id="contenuto" class="contenitore impara">
-    <p id="torna-indietro" class="indietro" hidden>
-      <button type="button" id="pulsante-indietro" class="pulsante-secondario pulsante-piccolo">← Torna all'analisi</button>
-    </p>
-    <h1>Impara a riconoscere le truffe</h1>
-    <p class="sottotitolo">Brevi guide sui trucchi dei truffatori, sui link falsi e sui rischi dell'intelligenza
-      artificiale, con alcuni casi reali raccontati passo per passo. Ogni parola difficile è spiegata.</p>
-
-    <p id="messaggio-errore" class="errore" role="alert" hidden></p>
-
-    <nav id="indice" class="indice" aria-labelledby="titolo-indice" tabindex="-1">
-      <h2 id="titolo-indice">Indice</h2>
-      <div id="indice-contenuto"></div>
-    </nav>
-
-    <div id="unita"></div>
+  <!-- RF-16: solo l'indice. Le quattro aree sono in data/impara.json e le disegna js/impara.js -->
+  <main id="contenuto">
+    <div class="dentro indice-testa">
+      <h1>Da dove cominciamo?</h1>
+      <p>Quattro aree, quattordici lezioni brevi. In ognuna c'è qualcosa da provare.</p>
+    </div>
+    <p id="messaggio-errore" class="dentro" role="alert" hidden></p>
+    <div id="indice" class="indice"></div>
   </main>
 
   <footer class="piede">
-    <p>URLearn è un progetto universitario. <a href="privacy.html">Privacy e conservazione dei dati</a></p>
+    <div class="dentro">
+      <ul class="promesse" aria-label="I tuoi dati, in breve">
+        <li><svg class="icona" aria-hidden="true"><use href="img/icone.svg#persona"></use></svg>Nessuna registrazione</li>
+        <li><svg class="icona" aria-hidden="true"><use href="img/icone.svg#maschera"></use></svg>Dati personali nascosti prima dell'analisi</li>
+        <li><svg class="icona" aria-hidden="true"><use href="img/icone.svg#calendario"></use></svg>Tutto cancellato dopo 90 giorni</li>
+      </ul>
+      <a class="bottone bottone-sole" href="privacy.html">
+        <svg class="icona" aria-hidden="true"><use href="img/icone.svg#scudo"></use></svg>I tuoi dati, in parole semplici</a>
+      <p class="firma">URLearn è un progetto degli studenti del Politecnico di Bari.</p>
+    </div>
   </footer>
 
-  <script src="js/comune.js"></script>
-  <script src="js/impara.js"></script>
+  <script src="js/comune.js?v=2"></script>
+  <script src="js/impara.js?v=2"></script>
 </body>
 </html>

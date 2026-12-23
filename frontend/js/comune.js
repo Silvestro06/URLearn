@@ -1,19 +1,94 @@
-// Funzioni usate da PIÙ pagine (Tappa 8): date, richieste al server, voci della cronologia.
+// Funzioni usate da PIÙ pagine: creare elementi, icone, date, richieste al server, finestra di conferma.
 // Si carica per primo in ogni pagina, prima degli altri file JavaScript.
 //
-// SICUREZZA: anche qui i testi arrivati dal server si inseriscono SOLO con textContent,
-// mai come HTML: un link o un messaggio con codice nascosto restano semplice testo (RNF-14).
+// SICUREZZA: i testi arrivati dal server o scritti dall'utente si inseriscono SOLO come testo
+// (append con una stringa, oppure textContent), mai come HTML: un link o un messaggio con del
+// codice nascosto resta semplice testo (RNF-14).
 
-const ICONE_VERDETTO = { Sicuro: "✔", Sospetto: "⚠", Pericoloso: "✖" };
+// Il file con le lezioni di Impara. "?v=2", qui e nelle pagine HTML, fa sì che un browser che aveva aperto
+// URLearn con la vecchia grafica non riusi i file che si era salvato. Non serve cambiarlo a ogni modifica:
+// ora il server chiede al browser di controllare sempre se un file è cambiato (backend/sicurezza.py).
+const LEZIONI = "data/impara.json?v=2";
 
-// Data e ora nel formato italiano, es. "09/12/2026, 18:27".
+// ---------------------------------------------------------------- Creare elementi della pagina
+
+// crea("p", "nota", "Ciao") -> <p class="nota">Ciao</p>
+// Il contenuto può essere testo, un altro elemento o più cose insieme; ciò che è null viene saltato.
+function crea(tag, classe = "", ...contenuto) {
+  const nuovo = document.createElement(tag);
+  if (classe) nuovo.className = classe;
+  nuovo.append(...contenuto.filter((pezzo) => pezzo !== null && pezzo !== undefined && pezzo !== ""));
+  return nuovo;
+}
+
+// Un'icona presa dal file img/icone.svg. È decorativa: il significato è sempre scritto anche a parole.
+function icona(nome, classe = "") {
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  svg.setAttribute("class", `icona ${classe}`.trim());
+  svg.setAttribute("aria-hidden", "true");
+  const disegno = document.createElementNS("http://www.w3.org/2000/svg", "use");
+  disegno.setAttribute("href", `img/icone.svg#${nome}`);
+  svg.append(disegno);
+  return svg;
+}
+
+function creaBottone(classe, nomeIcona, testo, quandoPremuto) {
+  const bottone = crea("button", `bottone ${classe}`.trim(), nomeIcona ? icona(nomeIcona) : null, testo);
+  bottone.type = "button";
+  if (quandoPremuto) bottone.addEventListener("click", quandoPremuto);
+  return bottone;
+}
+
+function creaCollegamento(classe, indirizzo, ...contenuto) {
+  const collegamento = crea("a", classe, ...contenuto);
+  collegamento.href = indirizzo;
+  return collegamento;
+}
+
+// Un'immagine: se il testo alternativo è vuoto, i lettori di schermo la saltano (è solo decorativa)
+function creaImmagine(file, alternativa = "", classe = "") {
+  const immagine = crea("img", classe);
+  immagine.src = file;
+  immagine.alt = alternativa;
+  immagine.decoding = "async";
+  return immagine;
+}
+
+// ---------------------------------------------------------------- Verdetti
+
+// Ogni verdetto ha un'icona diversa, non solo un colore (RNF-09)
+const ICONE_VERDETTO = { Sicuro: "spunta", Sospetto: "attenzione", Pericoloso: "stop" };
+
+function creaEtichettaVerdetto(verdetto) {
+  return crea("span", `etichetta-verdetto verdetto-${verdetto.toLowerCase()}`,
+    icona(ICONE_VERDETTO[verdetto] ?? "occhio"), verdetto);
+}
+
+// ---------------------------------------------------------------- Date
+
+const ORA = { hour: "2-digit", minute: "2-digit" };
+
+// Data e ora nel formato italiano, es. "23/12/2026, 16:04".
 // Il server salva le date nel fuso UTC; il browser le converte nell'ora del tuo computer.
 function formattaData(testoData) {
-  return new Date(testoData).toLocaleString("it-IT", {
-    day: "2-digit", month: "2-digit", year: "numeric",
-    hour: "2-digit", minute: "2-digit",
-  });
+  return new Date(testoData).toLocaleString("it-IT", { day: "2-digit", month: "2-digit", year: "numeric", ...ORA });
 }
+
+// Il giorno come lo diremmo a voce: "Oggi", "Ieri" oppure "12 dicembre 2026"
+function nomeDelGiorno(testoData) {
+  const data = new Date(testoData);
+  const mezzanotte = (giorno) => new Date(giorno.getFullYear(), giorno.getMonth(), giorno.getDate());
+  const giorniFa = Math.round((mezzanotte(new Date()) - mezzanotte(data)) / 86400000); // millisecondi in un giorno
+  if (giorniFa === 0) return "Oggi";
+  if (giorniFa === 1) return "Ieri";
+  return data.toLocaleDateString("it-IT", { day: "numeric", month: "long", year: "numeric" });
+}
+
+function soloOra(testoData) {
+  return new Date(testoData).toLocaleTimeString("it-IT", ORA);
+}
+
+// ---------------------------------------------------------------- Richieste al server
 
 // Manda una richiesta al server e restituisce { ok, stato, dati }.
 // Non "esplode" mai: se il server non risponde, ok è false e dati.errore spiega il problema in italiano.
@@ -40,43 +115,43 @@ async function chiediAlServer(indirizzo, opzioni = {}) {
   return { ok: risposta.ok, stato: risposta.status, dati };
 }
 
-// Cosa mostrare di un'analisi negli elenchi: il link, oppure l'inizio del testo
+// ---------------------------------------------------------------- Voci della cronologia
+
+// Cosa mostrare di un'analisi negli elenchi: l'inizio del messaggio, oppure il link
 function anteprima(voce) {
-  if (voce.url) return voce.url;
-  const testo = (voce.testo ?? "").replace(/\s+/g, " "); // gli "a capo" diventano spazi
-  return testo.length > 90 ? `${testo.slice(0, 90)}…` : testo;
+  if (!voce.testo) return voce.url ?? "";
+  const testo = voce.testo.replace(/\s+/g, " "); // gli "a capo" diventano spazi
+  return testo.length > 110 ? `${testo.slice(0, 110)}…` : testo;
 }
 
-// Una voce della cronologia: data, verdetto e contenuto, che è anche il collegamento al dettaglio (RF-13).
-// Se si passa la funzione "quandoElimini", aggiunge anche il pulsante "Elimina" (RF-15).
-function creaVoceCronologia(voce, quandoElimini) {
-  const riga = document.createElement("li");
-  riga.className = "voce";
+// Una voce: verdetto, inizio del contenuto e ora. Tutta la voce è un collegamento al risultato (RF-13).
+function creaVoce(voce, conGiorno = false) {
+  const quando = conGiorno ? `${nomeDelGiorno(voce.creata_il)}, ${soloOra(voce.creata_il)}` : soloOra(voce.creata_il);
+  return creaCollegamento(
+    `voce voce-${voce.verdetto.toLowerCase()}`, `cronologia.html?id=${encodeURIComponent(voce.id)}`,
+    crea("span", "voce-riga", creaEtichettaVerdetto(voce.verdetto), crea("span", "voce-quando", quando)),
+    crea("span", voce.testo ? "voce-contenuto" : "voce-contenuto indirizzo", anteprima(voce)),
+  );
+}
 
-  const data = document.createElement("span");
-  data.className = "voce-data";
-  data.textContent = formattaData(voce.creata_il);
+// ---------------------------------------------------------------- Finestra di conferma
 
-  const verdetto = document.createElement("span");
-  verdetto.className = `badge badge-piccolo badge-${voce.verdetto.toLowerCase()}`;
-  verdetto.textContent = `${ICONE_VERDETTO[voce.verdetto] ?? ""} ${voce.verdetto} · ${voce.punteggio}/100`;
+// Mostra una finestra con due pulsanti e restituisce true se la persona conferma.
+// Usa <dialog>: il browser tiene l'attenzione dentro la finestra e la chiude con il tasto Esc.
+function chiediConferma(titolo, spiegazione, testoConferma) {
+  return new Promise((rispondi) => {
+    const finestra = crea("dialog", "conferma");
+    const titoloFinestra = crea("h2", "", titolo);
+    titoloFinestra.id = "titolo-conferma";
+    finestra.setAttribute("aria-labelledby", titoloFinestra.id);
 
-  const collegamento = document.createElement("a");
-  collegamento.className = "voce-contenuto";
-  collegamento.href = `analisi.html?id=${encodeURIComponent(voce.id)}`;
-  collegamento.textContent = anteprima(voce);
-
-  riga.append(data, verdetto, collegamento);
-
-  if (quandoElimini) {
-    const pulsante = document.createElement("button");
-    pulsante.type = "button";
-    pulsante.className = "pulsante-piccolo pulsante-secondario";
-    pulsante.textContent = "Elimina";
-    // Per chi usa un lettore di schermo "Elimina" da solo non dice QUALE analisi: lo aggiungiamo
-    pulsante.setAttribute("aria-label", `Elimina l'analisi del ${formattaData(voce.creata_il)}`);
-    pulsante.addEventListener("click", () => quandoElimini(voce));
-    riga.append(pulsante);
-  }
-  return riga;
+    const chiudi = (risposta) => { finestra.close(); finestra.remove(); rispondi(risposta); };
+    const annulla = creaBottone("bottone-chiaro", null, "Annulla", () => chiudi(false));
+    const conferma = creaBottone("bottone-pericolo", "cestino", testoConferma, () => chiudi(true));
+    finestra.addEventListener("cancel", (evento) => { evento.preventDefault(); chiudi(false); }); // tasto Esc
+    finestra.append(titoloFinestra, crea("p", "", spiegazione), crea("div", "azioni", annulla, conferma));
+    document.body.append(finestra);
+    finestra.showModal();
+    annulla.focus(); // la scelta che non cancella niente è quella già pronta
+  });
 }

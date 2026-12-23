@@ -3,83 +3,154 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Privacy e conservazione dei dati – URLearn</title>
-  <link rel="stylesheet" href="css/style.css">
+  <title>I tuoi dati, in parole semplici – URLearn</title>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css?v=2">
+  <link rel="stylesheet" href="css/privacy.css?v=2">
 </head>
-<body>
+<body class="pagina-privacy">
   <a class="salta-al-contenuto" href="#contenuto">Vai al contenuto</a>
-  <header class="intestazione">
-    <a class="nome-sito" href="index.html">URLearn</a>
-    <nav aria-label="Sezioni del sito">
-      <ul class="menu">
-        <li><a href="index.html">Analizza</a></li>
-        <li><a href="cronologia.html">Cronologia</a></li>
-        <li><a href="impara.html">Impara</a></li>
-      </ul>
-    </nav>
+  <header class="testata">
+    <div class="dentro">
+      <a class="logo" href="index.html"><img src="img/logo.svg" alt="URLearn, pagina iniziale" width="250" height="58"></a>
+      <a class="bottone bottone-mandarino cambia-modo" href="analizza.html">
+        <svg class="icona" aria-hidden="true"><use href="img/icone.svg#lente"></use></svg><span><span class="solo-largo">Vai ad </span>Analizza</span></a>
+    </div>
   </header>
 
-  <!-- Informativa (RNF-16). Prima della consegna completare le parti tra parentesi quadre. -->
-  <main id="contenuto" class="contenitore testo-informativo">
-    <h1>Privacy e conservazione dei dati</h1>
+  <!-- Informativa sulla privacy (RNF-16, articolo 13 del GDPR), scritta "a livelli": prima l'essenziale,
+       poi i dettagli da aprire. Prima della consegna completare la parte tra parentesi quadre. -->
+  <main id="contenuto">
+    <div class="dentro">
+      <div class="privacy-testa">
+        <h1>I tuoi dati, in parole semplici</h1>
+        <p>Informativa sulla privacy di URLearn. Le quattro cose da sapere sono qui sotto; i dettagli sono più in basso, quando vuoi.</p>
+      </div>
 
-    <section class="in-breve" aria-labelledby="titolo-in-breve">
-      <h2 id="titolo-in-breve">In breve</h2>
-      <ul>
-        <li>Non serve registrarsi: URLearn non ti chiede nome, email o password.</li>
-        <li>Prima dell'analisi nascondiamo i dati personali che riusciamo a riconoscere.</li>
-        <li>Conserviamo le tue analisi per <strong>90 giorni</strong>, poi le cancelliamo automaticamente.</li>
-        <li>Puoi cancellarle prima, una alla volta o tutte insieme, dalla pagina
-          <a href="cronologia.html">Cronologia</a>.</li>
-        <li>I tuoi testi non escono dal server di URLearn: anche l'assistente IA funziona lì.</li>
+      <ul class="promesse-grandi" aria-label="Le quattro cose da sapere">
+        <li><svg class="icona" aria-hidden="true"><use href="img/icone.svg#persona"></use></svg>
+          <h2>Nessuna registrazione</h2><p>Non ti chiediamo nome, email o password.</p></li>
+        <li><svg class="icona" aria-hidden="true"><use href="img/icone.svg#maschera"></use></svg>
+          <h2>Dati personali nascosti</h2><p>Copriamo quelli che riconosciamo prima di analizzare e salvare.</p></li>
+        <li><svg class="icona" aria-hidden="true"><use href="img/icone.svg#server"></use></svg>
+          <h2>Restano da noi</h2><p>Anche l'intelligenza artificiale funziona sul nostro server: niente va ad altri servizi.</p></li>
+        <li><svg class="icona" aria-hidden="true"><use href="img/icone.svg#calendario"></use></svg>
+          <h2>Via dopo 90 giorni</h2><p>Si cancellano da soli. Oppure li cancelli tu, quando vuoi.</p></li>
       </ul>
+    </div>
+
+    <section class="percorso" aria-labelledby="titolo-percorso">
+      <div class="dentro">
+        <h2 id="titolo-percorso">Che cosa succede al tuo messaggio</h2>
+        <ol class="tappe">
+          <li><h3>Lo incolli</h3><p>E premi Analizza. Prima di quel momento non salviamo niente.</p></li>
+          <li><h3>Copriamo i dati personali</h3><p>Telefoni, email, IBAN, carte, codici e i nomi nei saluti e nelle firme.</p></li>
+          <li><h3>Lo analizziamo e lo salviamo</h3><p>Il testo già coperto e il risultato, così lo ritrovi nella cronologia.</p></li>
+          <li><h3>Dopo 90 giorni sparisce</h3><p>Un controllo automatico, ogni ora, cancella le analisi scadute.</p></li>
+        </ol>
+
+        <div class="esempio-dati">
+          <div>
+            <h3>Prova: che cosa resta salvato?</h3>
+            <p>Un messaggio inventato, prima e dopo. Premi i pulsanti.</p>
+            <div class="azioni" role="group" aria-label="Versione del messaggio">
+              <button type="button" id="mostra-prima" class="bottone interruttore" aria-pressed="true">Quello che scrivi</button>
+              <button type="button" id="mostra-dopo" class="bottone interruttore" aria-pressed="false">Quello che salviamo</button>
+            </div>
+          </div>
+          <p id="messaggio-esempio" class="messaggio-esempio" role="status"></p>
+        </div>
+      </div>
     </section>
 
-    <h2>Quali dati salviamo</h2>
-    <ul>
-      <li>Il link e il testo che inserisci, dopo aver nascosto in automatico: indirizzi email,
-        numeri di telefono, IBAN, numeri di carta, codici fiscali, codici numerici
-        (come quelli di verifica) e i nomi che seguono un saluto ("Ciao Marco") o che firmano il messaggio.</li>
-      <li>Il risultato dell'analisi: verdetto, punteggio, parti evidenziate e spiegazione.</li>
-      <li>La data e l'ora dell'analisi.</li>
-      <li>Quanti dati personali sono stati nascosti: solo il numero, mai i dati stessi.</li>
-    </ul>
+    <div class="dentro">
+      <section class="cancella" aria-labelledby="titolo-cancella">
+        <div>
+          <h2 id="titolo-cancella">Vuoi cancellare tutto adesso?</h2>
+          <p>Eliminiamo tutte le analisi fatte da questo browser, subito e per sempre. Per eliminarne una sola usa la cronologia.</p>
+          <p id="esito-cancellazione" class="annuncio" role="status"></p>
+        </div>
+        <div class="azioni">
+          <a class="bottone" href="cronologia.html">
+            <svg class="icona" aria-hidden="true"><use href="img/icone.svg#orologio"></use></svg>Apri la cronologia</a>
+          <button type="button" id="cancella-tutto" class="bottone bottone-pericolo">
+            <svg class="icona" aria-hidden="true"><use href="img/icone.svg#cestino"></use></svg>Elimina tutti i miei dati</button>
+        </div>
+      </section>
 
-    <h2>Il cookie</h2>
-    <p>URLearn usa un solo cookie, chiamato <code>urlearn_sessione</code>. Contiene un codice casuale
-      che serve soltanto a riconoscere le <em>tue</em> analisi, per mostrarti la tua cronologia e
-      nessun'altra. È un cookie tecnico: non contiene dati personali, non serve per pubblicità o
-      statistiche e gli altri siti non possono leggerlo. Viene creato solo quando fai la tua prima analisi e scade 90 giorni dopo la tua ultima visita.</p>
-    <p>Se cancelli i cookie del browser, URLearn non ti riconosce più: le analisi fatte prima non
-      saranno più visibili e verranno comunque cancellate alla scadenza dei 90 giorni.</p>
-
-    <h2>Perché li usiamo</h2>
-    <p>Solo per mostrarti il risultato dell'analisi e permetterti di rivederlo nella cronologia.
-      Non usiamo i dati per altri scopi e non li cediamo a nessuno.</p>
-
-    <h2>Dove si trovano</h2>
-    <p>Sul server di URLearn. L'assistente che scrive la spiegazione "in parole semplici" è un modello
-      di intelligenza artificiale che funziona sullo stesso server: i testi non vengono inviati a
-      servizi esterni. Il server, inoltre, non apre mai i link che inserisci: li esamina solo come testo.</p>
-
-    <h2>Per quanto tempo</h2>
-    <p>Ogni analisi viene cancellata automaticamente 90 giorni dopo la data in cui l'hai fatta
-      (il controllo avviene ogni ora).</p>
-
-    <h2>Come cancellare i tuoi dati</h2>
-    <p>Nella pagina <a href="cronologia.html">Cronologia</a> puoi eliminare una singola analisi oppure
-      tutta la cronologia. La cancellazione è immediata e definitiva.
-      Per qualsiasi altra richiesta scrivi a [indirizzo email del progetto].</p>
-    <p>Titolare del trattamento: [nome del team e dell'università].</p>
-
-    <h2>Un limite da conoscere</h2>
-    <p>Il riconoscimento automatico dei dati personali non è perfetto e può non accorgersi di qualcosa.
-      Per questo ti consigliamo di non incollare password o messaggi con informazioni molto delicate,
-      come dati sulla salute.</p>
+      <section class="dettagli" aria-labelledby="titolo-dettagli">
+        <h2 id="titolo-dettagli">Tutti i dettagli</h2>
+        <div class="dettagli-elenco">
+          <details>
+            <summary>Quali dati salviamo?</summary>
+            <ul>
+              <li>Il link e il testo che inserisci, dopo aver nascosto: indirizzi email, numeri di telefono, IBAN, numeri di carta,
+                codici fiscali, codici numerici (come quelli di verifica) e i nomi che seguono un saluto («Ciao Marco») o che firmano il messaggio.</li>
+              <li>Il risultato: verdetto, punteggio, parti evidenziate e spiegazione.</li>
+              <li>La data e l'ora dell'analisi.</li>
+              <li>Quanti dati personali abbiamo nascosto: solo il numero, mai i dati.</li>
+            </ul>
+            <p>Il tuo indirizzo IP, cioè il numero con cui il tuo dispositivo si collega a internet, non finisce nel database:
+              resta solo nella memoria temporanea del server, per limitare le analisi al minuto e fermare gli abusi.</p>
+          </details>
+          <details>
+            <summary>Che cosa conviene non incollare?</summary>
+            <p>Il riconoscimento dei dati personali è automatico e può non accorgersi di qualcosa. Per questo non incollare password
+              o messaggi con informazioni molto delicate, come quelle sulla salute.</p>
+          </details>
+          <details>
+            <summary>Perché li usiamo?</summary>
+            <p>Solo per darti il risultato e fartelo ritrovare nella cronologia. Per la legge la base è il servizio che ci chiedi
+              tu, premendo Analizza (articolo 6, paragrafo 1, lettera b, del GDPR, il regolamento europeo sulla protezione dei dati).
+              Per l'indirizzo IP è il nostro interesse legittimo a proteggere il servizio dagli abusi (lettera f).</p>
+            <p>Non sei obbligato a darci dati personali: l'analisi funziona anche se li togli dal messaggio.</p>
+          </details>
+          <details>
+            <summary>Chi può vederli?</summary>
+            <p>Le altre persone che usano URLearn non possono vedere le tue analisi. Non le vendiamo, non le cediamo a nessuno e non
+              le mandiamo a servizi esterni. Il server, inoltre, non apre mai i link che inserisci: li legge come semplice testo.</p>
+          </details>
+          <details>
+            <summary>A che cosa serve il cookie?</summary>
+            <p>Un cookie è un piccolo dato che il sito chiede al browser di conservare. URLearn ne usa uno solo, chiamato
+              <code>urlearn_sessione</code>: contiene un codice casuale che serve a riconoscere le tue analisi e a mostrarle solo a te.</p>
+            <p>È un cookie tecnico: per usarlo non serve il tuo consenso, ma è giusto che tu lo sappia. Non serve per la pubblicità o
+              per le statistiche, e gli altri siti non possono leggerlo. Nasce con la tua prima analisi e scade 90 giorni dopo la tua ultima visita.</p>
+            <p>Se cancelli i cookie del browser, URLearn non ti riconosce più: le analisi fatte prima non si vedono, e si cancellano
+              comunque alla scadenza dei 90 giorni.</p>
+          </details>
+          <details>
+            <summary>Che cosa fa l'intelligenza artificiale?</summary>
+            <p>Calcola il punteggio di rischio, insieme a regole scritte da noi, e scrive la spiegazione «In parole semplici» usando
+              solo i segnali trovati dall'analisi. È una stima e può sbagliare: la decisione resta sempre tua.</p>
+            <p>I tuoi messaggi non vengono usati per addestrarla.</p>
+          </details>
+          <details>
+            <summary>Quali diritti hai?</summary>
+            <p>Puoi vedere, correggere, cancellare e ricevere i tuoi dati, chiedere di limitarne l'uso e opporti (articoli 15-21 del GDPR).
+              Per vederli e cancellarli non devi chiedere a nessuno: basta la <a href="cronologia.html">cronologia</a>.</p>
+            <p>Se pensi che i tuoi dati non siano trattati bene, puoi fare reclamo al Garante per la protezione dei dati personali:
+              <a href="https://www.garanteprivacy.it/" rel="noopener noreferrer">www.garanteprivacy.it</a>.</p>
+          </details>
+          <details>
+            <summary>Chi è responsabile dei dati?</summary>
+            <p>Il titolare del trattamento è il gruppo di progetto URLearn: Silvestro Adorante, Francesco Dibari e Giacomo
+              Quaratino, studenti del Politecnico di Bari.</p>
+            <p>Per qualsiasi domanda scrivi a [indirizzo email del progetto].</p>
+          </details>
+        </div>
+        <p class="aggiornamento">Ultimo aggiornamento: 23 dicembre 2026.</p>
+      </section>
+    </div>
   </main>
 
   <footer class="piede">
-    <p>URLearn è un progetto universitario. <a href="privacy.html" aria-current="page">Privacy e conservazione dei dati</a></p>
+    <div class="dentro">
+      <p class="firma">URLearn è un progetto degli studenti del Politecnico di Bari.</p>
+    </div>
   </footer>
+
+  <script src="js/comune.js?v=2"></script>
+  <script src="js/privacy.js?v=2"></script>
 </body>
 </html>

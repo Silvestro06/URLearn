@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Impara a riconoscere le truffe – URLearn</title>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css?v=2">
+  <link rel="stylesheet" href="css/impara.css?v=2">
+</head>
+<body class="pagina-area">
+  <a class="salta-al-contenuto" href="#lezione">Vai alla lezione</a>
+  <header class="testata testata-impara">
+    <div class="dentro">
+      <a class="logo" href="index.html"><img src="img/logo-chiaro.svg" alt="URLearn, pagina iniziale" width="250" height="58"></a>
+      <a class="bottone bottone-mandarino cambia-modo" href="analizza.html">
+        <svg class="icona" aria-hidden="true"><use href="img/icone.svg#lente"></use></svg><span><span class="solo-largo">Passa ad </span>Analizza</span></a>
+    </div>
+  </header>
+
+  <!-- Una pagina per ogni area: area.html?area=trucchi. Una lezione alla volta: area.html?area=trucchi#urgenza -->
+  <main id="contenuto">
+    <div id="fascia-area" class="fascia-area">
+      <div class="dentro">
+        <div class="azioni">
+          <a class="bottone bottone-chiaro bottone-piccolo" href="impara.html">
+            <svg class="icona" aria-hidden="true"><use href="img/icone.svg#indietro"></use></svg>Tutte le aree</a>
+          <a id="torna-risultato" class="bottone bottone-piccolo" href="analizza.html" hidden>
+            <svg class="icona" aria-hidden="true"><use href="img/icone.svg#lente"></use></svg>Torna al risultato dell'analisi</a>
+        </div>
+        <div class="area-testa">
+          <div>
+            <h1 id="titolo-area">Impara</h1>
+            <p id="introduzione-area"></p>
+          </div>
+          <img id="disegno-area" src="img/aree/trucchi.svg" alt="" width="560" height="400">
+        </div>
+      </div>
+    </div>
+    <p id="messaggio-errore" class="dentro" role="alert" hidden></p>
+    <div class="dentro area-corpo">
+      <nav id="lezioni" class="lezioni" aria-label="Le lezioni di quest'area"></nav>
+      <article id="lezione" class="lezione" tabindex="-1" aria-labelledby="titolo-lezione"></article>
+    </div>
+    <section id="soccorso" class="soccorso" aria-labelledby="titolo-soccorso"></section>
+  </main>
+
+  <footer class="piede">
+    <div class="dentro">
+      <ul class="promesse" aria-label="I tuoi dati, in breve">
+        <li><svg class="icona" aria-hidden="true"><use href="img/icone.svg#persona"></use></svg>Nessuna registrazione</li>
+        <li><svg class="icona" aria-hidden="true"><use href="img/icone.svg#maschera"></use></svg>Dati personali nascosti prima dell'analisi</li>
+        <li><svg class="icona" aria-hidden="true"><use href="img/icone.svg#calendario"></use></svg>Tutto cancellato dopo 90 giorni</li>
+      </ul>
+      <a class="bottone bottone-sole" href="privacy.html">
+        <svg class="icona" aria-hidden="true"><use href="img/icone.svg#scudo"></use></svg>I tuoi dati, in parole semplici</a>
+      <p class="firma">URLearn è un progetto degli studenti del Politecnico di Bari.</p>
+    </div>
+  </footer>
+
+  <script src="js/comune.js?v=2"></script>
+  <script src="js/interattivi.js?v=2"></script>
+  <script src="js/area.js?v=2"></script>
+</body>
+</html>

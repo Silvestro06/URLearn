@@ -1,0 +1,108 @@
+/* Pagina iniziale: un'unica scena di mare divisa in due strade, Analizza e Impara. */
+
+.iniziale { background: var(--pesca-forte); }
+
+/* Sopra: il cielo, con il titolo tra la barca del truffatore e il sole */
+.iniziale main { display: flex; flex-direction: column; }
+.apertura { text-align: center; padding-bottom: clamp(2.25rem, 7vh, 5.5rem); }
+.apertura h1 { font-size: min(clamp(2.5rem, 1rem + 5vw, 6rem), 12.5vw); }
+.apertura p { margin: 0.6rem auto 0; max-width: 31rem; font-size: 1.15em; }
+
+/* Sotto: il mare, metà per ogni strada */
+.bivio { flex: 1 0 auto; display: flex; min-height: clamp(21rem, 50vh, 46rem); }
+.strada {
+  --disegno: min(26vw, 78vh, 44rem);   /* lato del disegno, che è quadrato */
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  padding: 1.75rem clamp(1.25rem, 2.4vw, 4rem) 2rem;
+  transition: flex-grow 0.35s ease;
+}
+.strada-analizza { background: var(--mandarino); padding-left: calc(var(--disegno) + 1vw); }
+.strada-impara { background: var(--fucsia); color: var(--bianco); padding-right: calc(var(--disegno) + 1vw); justify-content: flex-end; }
+
+/* Il bordo dell'acqua: un'onda che si ripete */
+.strada::before {
+  content: "";
+  position: absolute;
+  inset: -13px 0 auto;
+  height: 14px;
+  background: url("../img/onda-mandarino.svg") repeat-x 0 0 / 96px 14px;
+  z-index: 1;                   /* l'acqua copre il fondo della barca e del sole */
+  pointer-events: none;
+}
+.strada-impara::before { background-image: url("../img/onda-fucsia.svg"); }
+
+/* I disegni: nel file l'acqua comincia al 26,6% dell'altezza, quindi barca e sole escono verso il cielo */
+.scena {
+  position: absolute;
+  top: calc(var(--disegno) * -0.266);
+  width: var(--disegno);
+  height: var(--disegno);
+  max-width: none;
+  transition: transform 0.35s ease;
+}
+.strada-analizza .scena { left: 0; transform-origin: 20% 26%; }
+.strada-impara .scena { right: 0; }
+
+.strada-testo { max-width: 25rem; }
+.strada-testo .titolone { font-size: clamp(2.1rem, 0.9rem + 2.3vw, 4rem); }
+.strada-testo p { margin: 0.7rem 0 1.4rem; font-size: 1.1em; }
+
+/* Tutta la metà si può premere, non solo il pulsante: l'area del collegamento copre l'intera strada */
+.strada .bottone { white-space: nowrap; }
+.strada .bottone::after { content: ""; position: absolute; inset: 0; }
+.strada .bottone:active { transform: none; }   /* se il pulsante si spostasse, l'area da premere si restringerebbe */
+
+/* Passando con il mouse (o arrivando con la tastiera) la strada scelta si allarga un po' */
+@media (hover: hover) and (min-width: 52.01rem) {
+  .strada:hover, .strada:focus-within { flex-grow: 1.07; }
+  .strada-analizza:hover .scena { transform: rotate(-1.5deg); }
+  .strada-impara:hover .scena { transform: translateX(-3%); }
+}
+
+/* Schermi larghi: il titolo sale accanto al logo, così la scelta si vede tutta senza scorrere */
+@media (min-width: 76rem) { .apertura { margin-top: -2.4rem; } }
+@media (max-width: 95rem) { .strada .bottone { padding-inline: 1.25em; font-size: 1em; } }
+
+/* Finestre medie: le due strade restano affiancate, con il testo sotto il disegno */
+@media (min-width: 52.01rem) and (max-width: 75.99rem) {
+  .strada, .strada-analizza, .strada-impara {
+    --disegno: min(38vw, 28rem);
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+    padding: calc(var(--disegno) * 0.72) clamp(1.5rem, 4vw, 3rem) 2.25rem;
+  }
+}
+
+/* Tablet in verticale: una strada sopra l'altra, con il testo a sinistra e il disegno a destra */
+@media (max-width: 52rem) {
+  .apertura { padding-bottom: calc(min(46vw, 22rem) * 0.27); }
+  .bivio { flex-direction: column; }
+  .strada, .strada-analizza, .strada-impara {
+    --disegno: min(46vw, 22rem);
+    flex: 1 0 auto;
+    justify-content: flex-start;
+    min-height: calc(var(--disegno) * 0.85);
+    padding: 1.75rem var(--lato) 2rem;
+  }
+  .strada-analizza .scena, .strada-impara .scena { left: auto; right: 0; }
+  .strada-impara .scena { clip-path: inset(26.6% 0 0 0); }     /* qui sopra non c'è il cielo: niente sole */
+  .strada-testo { max-width: calc(100% - var(--disegno)); }
+}
+/* Telefono: il disegno accanto al titolo, il testo sotto a tutta larghezza */
+@media (max-width: 34rem) {
+  .apertura { padding-bottom: calc(62vw * 0.27); }
+  .strada, .strada-analizza, .strada-impara {
+    --disegno: 62vw;
+    align-items: flex-end;
+    padding: calc(var(--disegno) * 0.4) var(--lato) 1.75rem;
+  }
+  .strada-testo { max-width: 100%; }
+  .strada .bottone { white-space: normal; }
+  .strada-testo .titolone { font-size: clamp(1.65rem, 8.6vw, 2.1rem); }
+  .strada-testo p { margin-top: calc(var(--disegno) * 0.2); }
+}

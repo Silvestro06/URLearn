@@ -3,86 +3,118 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Cronologia – URLearn</title>
-  <link rel="stylesheet" href="css/style.css">
+  <title>La tua cronologia – URLearn</title>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css?v=2">
+  <link rel="stylesheet" href="css/analisi.css?v=2">
+  <link rel="stylesheet" href="css/cronologia.css?v=2">
 </head>
-<body>
+<body class="pagina-cronologia">
   <a class="salta-al-contenuto" href="#contenuto">Vai al contenuto</a>
-  <header class="intestazione">
-    <a class="nome-sito" href="index.html">URLearn</a>
-    <nav aria-label="Sezioni del sito">
-      <ul class="menu">
-        <li><a href="index.html">Analizza</a></li>
-        <li><a href="cronologia.html" aria-current="page">Cronologia</a></li>
-        <li><a href="impara.html">Impara</a></li>
-      </ul>
-    </nav>
+  <header class="testata testata-analizza">
+    <div class="dentro">
+      <a class="logo" href="index.html"><img src="img/logo.svg" alt="URLearn, pagina iniziale" width="250" height="58"></a>
+      <a class="bottone bottone-fucsia cambia-modo" href="impara.html">
+        <svg class="icona" aria-hidden="true"><use href="img/icone.svg#libro"></use></svg><span><span class="solo-largo">Passa a </span>Impara</span></a>
+    </div>
   </header>
 
-  <main id="contenuto" class="contenitore">
-    <h1>La tua cronologia</h1>
-    <p class="sottotitolo">Le analisi fatte da questo browser. Si cancellano da sole dopo 90 giorni
-      (<a href="privacy.html">perché?</a>), ma puoi eliminarle prima quando vuoi.</p>
-
-    <!-- RF-12: filtri per verdetto e per intervallo di date -->
-    <form id="modulo-filtri" class="filtri" novalidate>
-      <fieldset>
-        <legend>Filtra le analisi</legend>
-        <div class="campi-filtri">
-          <div>
-            <label for="filtro-verdetto">Verdetto</label>
-            <select id="filtro-verdetto">
-              <option value="">Tutti</option>
-              <option value="Sicuro">Sicuro</option>
-              <option value="Sospetto">Sospetto</option>
-              <option value="Pericoloso">Pericoloso</option>
-            </select>
-          </div>
-          <div>
-            <label for="filtro-dal">Dal giorno</label>
-            <input type="date" id="filtro-dal">
-          </div>
-          <div>
-            <label for="filtro-al">Al giorno (compreso)</label>
-            <input type="date" id="filtro-al">
-          </div>
+  <main id="contenuto">
+    <div class="fascia-analizza">
+      <div class="dentro cronologia-testa">
+        <div>
+          <h1>La tua cronologia</h1>
+          <p>Le analisi fatte da questo browser. Si cancellano da sole dopo 90 giorni.</p>
         </div>
-        <div class="azioni">
-          <button type="submit">Applica i filtri</button>
-          <button type="button" id="pulsante-azzera" class="pulsante-secondario">Togli i filtri</button>
+        <a class="bottone bottone-grande" href="analizza.html">
+          <svg class="icona" aria-hidden="true"><use href="img/icone.svg#lente"></use></svg>Controlla un messaggio</a>
+      </div>
+    </div>
+
+    <div class="dentro">
+      <p id="messaggio-errore" class="errore" role="alert" hidden></p>
+      <p id="annuncio" class="annuncio" role="status"></p>
+
+      <!-- RF-12: filtri per verdetto e per periodo. Hanno effetto subito, senza premere un pulsante -->
+      <form id="modulo-filtri" class="pannello" novalidate>
+        <details id="filtri">
+          <summary><svg class="icona" aria-hidden="true"><use href="img/icone.svg#lente"></use></svg>Filtra l'elenco</summary>
+          <div class="filtri">
+            <fieldset>
+              <legend>Quali analisi vuoi vedere?</legend>
+              <div class="scelte">
+                <label class="scelta"><input type="radio" name="verdetto" value="" checked><span>Tutte</span></label>
+                <label class="scelta scelta-pericoloso"><input type="radio" name="verdetto" value="Pericoloso"><span><svg class="icona" aria-hidden="true"><use href="img/icone.svg#stop"></use></svg>Pericoloso</span></label>
+                <label class="scelta scelta-sospetto"><input type="radio" name="verdetto" value="Sospetto"><span><svg class="icona" aria-hidden="true"><use href="img/icone.svg#attenzione"></use></svg>Sospetto</span></label>
+                <label class="scelta scelta-sicuro"><input type="radio" name="verdetto" value="Sicuro"><span><svg class="icona" aria-hidden="true"><use href="img/icone.svg#spunta"></use></svg>Sicuro</span></label>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>Di quando?</legend>
+              <div class="scelte">
+                <label class="scelta"><input type="radio" name="periodo" value="sempre" checked><span>Sempre</span></label>
+                <label class="scelta"><input type="radio" name="periodo" value="1"><span>Oggi</span></label>
+                <label class="scelta"><input type="radio" name="periodo" value="7"><span>7 giorni</span></label>
+                <label class="scelta"><input type="radio" name="periodo" value="30"><span>30 giorni</span></label>
+                <label class="scelta"><input type="radio" name="periodo" value="date"><span>Scegli le date</span></label>
+              </div>
+              <div id="scelta-date" class="scelta-date" hidden>
+                <div><label for="filtro-dal">Dal giorno</label><input type="date" id="filtro-dal"></div>
+                <div><label for="filtro-al">Al giorno</label><input type="date" id="filtro-al"></div>
+              </div>
+            </fieldset>
+          </div>
+        </details>
+      </form>
+    </div>
+
+    <!-- A sinistra l'elenco, a destra una sola analisi alla volta. Sul telefono si vede una delle due parti -->
+    <div id="cronologia" class="dentro cronologia">
+      <section class="elenco" aria-labelledby="titolo-elenco">
+        <h2 id="titolo-elenco" tabindex="-1"><span id="riepilogo" role="status">Carico le analisi…</span></h2>
+        <div id="lista"></div>
+        <nav id="paginazione" class="paginazione" aria-label="Pagine della cronologia" hidden>
+          <button type="button" id="pagina-precedente" class="bottone bottone-chiaro bottone-piccolo">
+            <svg class="icona" aria-hidden="true"><use href="img/icone.svg#indietro"></use></svg>Più recenti</button>
+          <span id="pagina-corrente"></span>
+          <button type="button" id="pagina-successiva" class="bottone bottone-chiaro bottone-piccolo">Meno recenti
+            <svg class="icona" aria-hidden="true"><use href="img/icone.svg#avanti"></use></svg></button>
+        </nav>
+
+        <!-- RF-15 e RNF-16: cancellazione di tutti i dati su richiesta -->
+        <button type="button" id="pulsante-svuota" class="bottone bottone-pericolo" hidden>
+          <svg class="icona" aria-hidden="true"><use href="img/icone.svg#cestino"></use></svg>Elimina tutta la cronologia</button>
+      </section>
+
+      <!-- RF-13: l'analisi scelta, disegnata da js/spiegazione.js come il giorno in cui è stata fatta -->
+      <section id="dettaglio" class="dettaglio" aria-label="L'analisi scelta">
+        <button type="button" id="torna-elenco" class="bottone bottone-chiaro">
+          <svg class="icona" aria-hidden="true"><use href="img/icone.svg#indietro"></use></svg>Torna all'elenco</button>
+        <div id="dettaglio-testa" class="dettaglio-testa" hidden>
+          <p id="dettaglio-data"></p>
+          <button type="button" id="pulsante-elimina" class="bottone bottone-pericolo bottone-piccolo">
+            <svg class="icona" aria-hidden="true"><use href="img/icone.svg#cestino"></use></svg>Elimina questa analisi</button>
         </div>
-      </fieldset>
-    </form>
-
-    <p id="messaggio-errore" class="errore" role="alert" hidden></p>
-    <p id="annuncio" class="annuncio" role="status"></p>
-
-    <section aria-labelledby="titolo-elenco">
-      <h2 id="titolo-elenco" tabindex="-1">Le analisi salvate</h2>
-      <p id="riepilogo" class="riepilogo"></p>
-      <ul id="lista-cronologia" class="lista-cronologia"></ul>
-
-      <nav id="paginazione" class="paginazione" aria-label="Pagine della cronologia" hidden>
-        <button type="button" id="pagina-precedente" class="pulsante-secondario">← Precedente</button>
-        <span id="pagina-corrente"></span>
-        <button type="button" id="pagina-successiva" class="pulsante-secondario">Successiva →</button>
-      </nav>
-    </section>
-
-    <!-- RF-15 e RNF-16: cancellazione di tutti i dati su richiesta -->
-    <section class="zona-eliminazione" aria-labelledby="titolo-eliminazione">
-      <h2 id="titolo-eliminazione">Elimina tutti i tuoi dati</h2>
-      <p>Elimina tutte le analisi salvate da questo browser, anche quelle nascoste dai filtri.
-        L'operazione non si può annullare.</p>
-      <button type="button" id="pulsante-svuota" class="pulsante-pericolo">Elimina tutta la cronologia</button>
-    </section>
+        <div id="risultato" class="risultato"></div>
+      </section>
+    </div>
   </main>
 
   <footer class="piede">
-    <p>URLearn è un progetto universitario. <a href="privacy.html">Privacy e conservazione dei dati</a></p>
+    <div class="dentro">
+      <ul class="promesse" aria-label="I tuoi dati, in breve">
+        <li><svg class="icona" aria-hidden="true"><use href="img/icone.svg#persona"></use></svg>Nessuna registrazione</li>
+        <li><svg class="icona" aria-hidden="true"><use href="img/icone.svg#maschera"></use></svg>Dati personali nascosti prima dell'analisi</li>
+        <li><svg class="icona" aria-hidden="true"><use href="img/icone.svg#calendario"></use></svg>Tutto cancellato dopo 90 giorni</li>
+      </ul>
+      <a class="bottone bottone-sole" href="privacy.html">
+        <svg class="icona" aria-hidden="true"><use href="img/icone.svg#scudo"></use></svg>I tuoi dati, in parole semplici</a>
+      <p class="firma">URLearn è un progetto degli studenti del Politecnico di Bari.</p>
+    </div>
   </footer>
 
-  <script src="js/comune.js"></script>
-  <script src="js/cronologia.js"></script>
+  <script src="js/comune.js?v=2"></script>
+  <script src="js/spiegazione.js?v=2"></script>
+  <script src="js/cronologia.js?v=2"></script>
 </body>
 </html>
