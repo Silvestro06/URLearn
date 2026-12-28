@@ -1,7 +1,10 @@
-% URLearn - Relazione finale
-% Si compila con pdflatex (tre volte: indice, riferimenti, segnalibri):  pdflatex relazione.tex
-% Usa solo pacchetti LaTeX standard; i diagrammi e i grafici sono disegnati con TikZ e pgfplots.
+
 \documentclass[11pt,a4paper,oneside]{report}
+\pdfcompresslevel=6   % comprime un po' meno il PDF: la compilazione dura quasi la metà
+
+% ------------------------------------------------------------------ 
+\newif\ifridisegna
+\ridisegnafalse
 
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
@@ -15,11 +18,13 @@
 \usepackage{amsmath}
 \usepackage{graphicx}
 \usepackage[table]{xcolor}
-\usepackage{tikz}
-\usetikzlibrary{arrows.meta,babel,positioning,shapes.geometric,fit,calc}
-\usepackage{pgfplots}
-\pgfplotsset{compat=1.17}
-\usepgfplotslibrary{groupplots}
+\ifridisegna
+  \usepackage{tikz}
+  \usetikzlibrary{arrows.meta,babel,positioning,shapes.geometric,fit,calc}
+  \usepackage{pgfplots}
+  \pgfplotsset{compat=1.17}
+  \usepgfplotslibrary{groupplots}
+\fi
 \usepackage{array,booktabs,xltabular}
 \usepackage{enumitem}
 \usepackage{etoolbox}
@@ -116,8 +121,10 @@
            {«}{{\guillemotleft}}1 {»}{{\guillemotright}}1 {–}{{--}}1 {→}{{$\rightarrow$}}1}
 \newcommand{\codice}[1]{\texttt{#1}}
 
+% \disegno{nome} mostra figure/pdf/nome.pdf oppure, con \ridisegnatrue, ridisegna figure/nome.tex
+\newcommand{\disegno}[1]{\ifridisegna\input{figure/#1}\else\includegraphics{figure/pdf/#1.pdf} \fi}
 % I diagrammi UML usano Latin Modern Sans, il carattere con cui sono state calcolate le larghezze dei testi
-\newcommand{\diagramma}[2][\textwidth]{{\renewcommand{\sfdefault}{lmss}\resizebox{#1}{!}{\input{figure/#2}}}}
+\newcommand{\diagramma}[2][\textwidth]{{\renewcommand{\sfdefault}{lmss}\resizebox{#1}{!}{\disegno{#2}}}}
 
 % ------------------------------------------------------------------ Documenti del gruppo riportati per intero
 % Un requisito: titolo in grassetto e testo di seguito
@@ -134,16 +141,16 @@
 \begin{document}
 \frenchspacing
 \pagenumbering{roman}
-\input{capitoli/00_frontespizio}
+\input{capitoli/00_frontespizio}    % copertina
 {\setlength{\parskip}{0pt}\tableofcontents}
 \clearpage
 \pagenumbering{arabic}
-\input{capitoli/01_introduzione}
-\input{capitoli/02_stato_arte}
-\input{capitoli/03_metodologia}
-\input{capitoli/04_architettura}
-\input{capitoli/05_implementazione}
-\input{capitoli/06_validazione}
-\input{capitoli/07_conclusioni}
-\input{capitoli/08_bibliografia}
+\input{capitoli/01_introduzione}    % 1  Introduzione
+\input{capitoli/02_stato_arte}      % 2  Stato dell'arte
+\input{capitoli/03_metodologia}     % 3  Metodologia (il 3.2, costi e Gantt, è in capitoli/03b_stima_costi.tex)
+\input{capitoli/04_architettura}    % 4  Architettura (il 4.1, requisiti, è in 04a_requisiti.tex; il 4.2, UML, in 04b_diagrammi_uml.tex)
+\input{capitoli/05_implementazione} % 5  Implementazione
+\input{capitoli/06_validazione}     % 6  Validazione
+\input{capitoli/07_conclusioni}     % 7  Conclusioni
+\input{capitoli/08_bibliografia}    % bibliografia
 \end{document}
