@@ -1,0 +1,20 @@
+\chapter{Conclusioni e sviluppi futuri}
+\label{cap:conclusioni}
+
+\section{Bilancio}
+
+URLearn voleva dimostrare che si può costruire uno strumento contro il phishing che non si limita a dare un voto, ma spiega il perché e insegna qualcosa, senza inviare i messaggi delle persone a nessuno. Il prototipo lo fa: 40 requisiti su 44 sono soddisfatti, compresi tutti quelli funzionali obbligatori. È veloce, funziona anche quando l'LLM si ferma e si avvia con un solo comando.
+
+L'obiettivo non raggiunto riguarda la qualità del riconoscimento. Con un falso allarme ogni quattro messaggi legittimi circa, oggi URLearn è utile come \emph{secondo parere} da leggere con attenzione, non come filtro automatico. È il motivo per cui ogni risultato mostra i segnali trovati e lascia la decisione alla persona.
+
+\section{Sviluppi futuri}
+
+In ordine di priorità:
+
+\begin{enumerate}
+  \item \textbf{Ridurre i falsi allarmi}, raccogliendo con il consenso degli utenti messaggi italiani legittimi di banche, corrieri e servizi, la categoria su cui il sistema sbaglia di più.
+  \item \textbf{Provare il sistema con le persone}: questionario SUS sull'usabilità, giudizio sulla chiarezza delle spiegazioni e, soprattutto, una misura dell'apprendimento prima e dopo l'uso.
+  \item \textbf{Permettere di segnalare un verdetto sbagliato} (RF-20). Le segnalazioni diventerebbero nuovi esempi per migliorare i modelli.
+  \item \textbf{Riconoscere meglio i link}, aggiungendo informazioni che non richiedono di visitare il sito, come l'età del dominio o la presenza in elenchi pubblici.
+  \item \textbf{Portare l'analisi dove arrivano i messaggi}, con un'estensione per il browser o un'app che usino la stessa API.
+\end{enumerate}

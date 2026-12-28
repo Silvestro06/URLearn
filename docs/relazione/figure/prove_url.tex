@@ -1,0 +1,25 @@
+% Le quattro prove indipendenti sugli indirizzi
+\begin{tikzpicture}
+\begin{groupplot}[
+  group style={group size=2 by 1, horizontal sep=1.7cm},
+  width=7.6cm, height=5.8cm, ybar, /pgf/bar width=15pt, ymin=0,
+  axis x line*=bottom, axis y line=none, axis line style={draw=griglia},
+  symbolic x coords={1a,2a,3a,4a}, xtick={1a,2a,3a,4a}, xmin=1a, xmax=4a,
+  xticklabels={{1\textordfeminine{}\\7 dic}, {2\textordfeminine{}\\7 dic}, {3\textordfeminine{}\\8 dic}, {4\textordfeminine{}\\10 dic}},
+  x tick label style={align=center, font=\sffamily\scriptsize, text=inchiostro}, xtick style={draw=none},
+  nodes near coords={\pgfmathprintnumber[assume math mode=true, fixed, fixed zerofill, precision=1, use comma]{\pgfplotspointmeta}\%},
+  every node near coord/.append style={font=\sffamily\scriptsize, text=inchiostro, fill=white, inner sep=1.5pt, yshift=1.5pt},
+  title style={font=\sffamily\footnotesize\bfseries, text=inchiostro, yshift=6pt},
+  enlarge x limits=0.2, clip=false]
+\nextgroupplot[title={Phishing riconosciuti (recall)}, ymax=100]
+\draw[dashed, draw=tenue, line width=0.9pt] (rel axis cs:0,0.90) -- (rel axis cs:1,0.90)
+  node[anchor=south east, font=\sffamily\scriptsize, text=tenue, inner sep=2pt] {obiettivo: almeno 90\%};
+\addplot[fill=marchio!38, draw=none, bar shift=0pt] coordinates {(1a,87.3) (2a,54.2) (3a,53.1)};
+\addplot[fill=marchio, draw=none, bar shift=0pt] coordinates {(4a,53.4)};
+\nextgroupplot[title={Falsi allarmi sui siti legittimi}, ymax=35]
+\addplot[fill=marchio!38, draw=none, bar shift=0pt] coordinates {(1a,30.4) (2a,16.9) (3a,6.2)};
+\addplot[fill=marchio, draw=none, bar shift=0pt] coordinates {(4a,6.5)};
+\draw[dashed, draw=tenue, line width=0.9pt] (rel axis cs:0,0.142857) -- (rel axis cs:1.04,0.142857)
+  node[anchor=west, font=\sffamily\scriptsize, text=tenue, inner sep=2pt, align=left] {obiettivo:\\al massimo 5\%};
+\end{groupplot}
+\end{tikzpicture}

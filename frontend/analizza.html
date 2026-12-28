@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Analizza un messaggio o un link – URLearn</title>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css?v=2">
+  <link rel="stylesheet" href="css/analisi.css?v=2">
+</head>
+<body class="pagina-analizza">
+  <a class="salta-al-contenuto" href="#contenuto">Vai al contenuto</a>
+  <header class="testata testata-analizza">
+    <div class="dentro">
+      <a class="logo" href="index.html"><img src="img/logo.svg" alt="URLearn, pagina iniziale" width="250" height="58"></a>
+      <a class="bottone bottone-fucsia cambia-modo" href="impara.html">
+        <svg class="icona" aria-hidden="true"><use href="img/icone.svg#libro"></use></svg><span><span class="solo-largo">Passa a </span>Impara</span></a>
+    </div>
+  </header>
+
+  <main id="contenuto">
+    <!-- 1. Il modulo: un messaggio, un link o tutti e due (RF-01, RF-02, RF-05) -->
+    <div id="vista-modulo" class="fascia-analizza">
+      <div class="dentro banco">
+        <div class="banco-titolo">
+          <h1>Che cosa hai ricevuto?</h1>
+          <p>Incolla il messaggio, il link o tutti e due. Al resto pensiamo noi.</p>
+        </div>
+
+        <form id="modulo-analisi" class="pannello modulo" novalidate>
+          <p id="messaggio-errore" class="errore" role="alert" hidden></p>
+
+          <div class="campo campo-messaggio">
+            <label for="campo-testo">
+              <svg class="icona" aria-hidden="true"><use href="img/icone.svg#messaggio"></use></svg>Il messaggio</label>
+            <p id="aiuto-testo" class="aiuto">Email, SMS o chat: copia il testo e incollalo qui.</p>
+            <textarea id="campo-testo" name="testo" rows="6" aria-describedby="aiuto-testo nota-privacy"></textarea>
+          </div>
+
+          <div class="campo">
+            <label for="campo-url">
+              <svg class="icona" aria-hidden="true"><use href="img/icone.svg#link"></use></svg>Il link</label>
+            <p id="aiuto-url" class="aiuto">Solo se non è già nel messaggio, per esempio www.esempio.it/accesso</p>
+            <input id="campo-url" name="url" type="text" inputmode="url" autocomplete="off" spellcheck="false" aria-describedby="aiuto-url">
+          </div>
+
+          <div class="modulo-fondo">
+            <button type="submit" id="pulsante-analizza" class="bottone bottone-grande">
+              <svg class="icona" aria-hidden="true"><use href="img/icone.svg#lente"></use></svg><span>Analizza</span></button>
+            <p id="nota-privacy" class="nota-privacy">
+              <svg class="icona" aria-hidden="true"><use href="img/icone.svg#maschera"></use></svg>Telefono, email, IBAN e codici vengono nascosti prima dell'analisi.</p>
+          </div>
+        </form>
+
+        <div class="banco-lato">
+          <section class="pannello esempi" aria-labelledby="titolo-esempi">
+            <h2 id="titolo-esempi">Vuoi solo provare?</h2>
+            <p>Scegli un esempio inventato: riempie il modulo al posto tuo.</p>
+            <div id="esempi" class="esempi-pulsanti"></div>
+          </section>
+
+          <section class="pannello recenti" aria-labelledby="titolo-recenti">
+            <h2 id="titolo-recenti">Le tue analisi</h2>
+            <p id="recenti-vuote">Quando controlli qualcosa, lo ritrovi qui.</p>
+            <div id="recenti"></div>
+            <a class="bottone bottone-cronologia" href="cronologia.html">
+              <svg class="icona" aria-hidden="true"><use href="img/icone.svg#orologio"></use></svg>Apri la cronologia
+              <span id="quante-analisi" class="contatore" hidden></span></a>
+          </section>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. Il risultato, disegnato da js/spiegazione.js -->
+    <div id="vista-risultato" hidden>
+      <div class="fascia-analizza fascia-bassa">
+        <div class="dentro azioni">
+          <button type="button" id="pulsante-nuova" class="bottone bottone-chiaro">
+            <svg class="icona" aria-hidden="true"><use href="img/icone.svg#indietro"></use></svg>Controlla un altro messaggio</button>
+          <a class="bottone bottone-cronologia" href="cronologia.html">
+            <svg class="icona" aria-hidden="true"><use href="img/icone.svg#orologio"></use></svg>Apri la cronologia</a>
+        </div>
+      </div>
+      <div class="dentro">
+        <!-- RF-14: compare quando il risultato viene dalla cronologia, senza rifare l'analisi -->
+        <div id="avviso-cronologia" class="avviso-cronologia" hidden>
+          <p id="avviso-cronologia-testo"></p>
+          <button type="button" id="pulsante-rianalizza" class="bottone bottone-chiaro bottone-piccolo">
+            <svg class="icona" aria-hidden="true"><use href="img/icone.svg#ricarica"></use></svg>Analizza di nuovo</button>
+        </div>
+        <div id="risultato" class="risultato"></div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="piede">
+    <div class="dentro">
+      <ul class="promesse" aria-label="I tuoi dati, in breve">
+        <li><svg class="icona" aria-hidden="true"><use href="img/icone.svg#persona"></use></svg>Nessuna registrazione</li>
+        <li><svg class="icona" aria-hidden="true"><use href="img/icone.svg#maschera"></use></svg>Dati personali nascosti prima dell'analisi</li>
+        <li><svg class="icona" aria-hidden="true"><use href="img/icone.svg#calendario"></use></svg>Tutto cancellato dopo 90 giorni</li>
+      </ul>
+      <a class="bottone bottone-sole" href="privacy.html">
+        <svg class="icona" aria-hidden="true"><use href="img/icone.svg#scudo"></use></svg>I tuoi dati, in parole semplici</a>
+      <p class="firma">URLearn è un progetto degli studenti del Politecnico di Bari.</p>
+    </div>
+  </footer>
+
+  <script src="js/comune.js?v=2"></script>
+  <script src="js/spiegazione.js?v=2"></script>
+  <script src="js/analizza.js?v=2"></script>
+</body>
+</html>

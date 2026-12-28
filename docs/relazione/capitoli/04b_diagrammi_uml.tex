@@ -1,0 +1,599 @@
+% =====================================================================================
+% DOCUMENTO DEL GRUPPO «URLearn - Diagrammi UML» (11 dicembre 2026, aggiornato il 23 dicembre 2026), riportato
+% parola per parola: rispetto al documento cambiano solo i numeri di sezioni e figure.
+% Se modifichi una frase qui, modificala anche in docs/diagrammi_uml/Diagrammi_UML.tex.
+% =====================================================================================
+\section{Diagrammi UML}
+\label{sec:uml}
+
+
+UML (\emph{Unified Modeling Language}) è un linguaggio grafico standard per descrivere un software. Ogni tipo di diagramma risponde a una domanda diversa:
+
+{\tabellalibera
+\begin{xltabular}{\textwidth}{P{2.3cm} Y Y}
+\toprule
+\textbf{Diagramma} & \textbf{Domanda a cui risponde} & \textbf{Tipo di vista} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Diagramma} & \textbf{Domanda a cui risponde} & \textbf{Tipo di vista} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+{}Casi d'uso & Chi usa il sistema, e per ottenere che cosa? & Funzionale: il sistema visto dall'utente \\
+{}Classi & Quali concetti esistono, e come sono collegati? & Strutturale: com'è fatto il sistema \\
+{}Sequenza & Chi chiama chi, in che ordine, con quali dati? & Di interazione: come lavorano insieme le parti \\
+\end{xltabular}}
+
+\FloatBarrier
+\subsection{Diagramma dei casi d'uso}
+\label{sec:uml-casi-uso}
+
+\begin{figure}[!htb]
+\centering
+\diagramma{casi_uso}
+\numerofigura{1}
+\caption{Casi d'uso di URLearn: 2 attori, 8 casi d'uso, 2 «include», 2 «extend»}
+\label{fig:casi-uso}
+\end{figure}
+
+Il diagramma dei casi d'uso risponde alla domanda \emph{«chi usa URLearn, e per ottenere che cosa?»}. Guarda il sistema dall'esterno, con gli occhi di chi lo usa: non dice come è fatto dentro, ma quali servizi offre e a chi.
+
+\titolettouml{Come si legge}
+
+\begin{itemize}
+\item{} \textbf{Attore}: un \emph{ruolo} esterno che interagisce con il sistema; può essere una persona o un altro sistema. Gli attori primari, che avviano i casi d'uso, stanno a sinistra; quelli secondari, che aiutano il sistema, a destra.
+\item{} \textbf{Confine del sistema}: separa ciò che fa URLearn da chi lo usa e porta il nome del sistema.
+\item{} \textbf{Caso d'uso (ovale)}: un obiettivo dell'attore che produce un risultato visibile e utile. Il nome è sempre \emph{verbo + oggetto}.
+\item{} \textbf{Associazione (linea continua)}: l'attore partecipa al caso d'uso. Non ha frecce.
+\item{} \textbf{Freccia tratteggiata «include»}: il caso di partenza esegue \emph{sempre} il caso incluso, come un programma che chiama un sottoprogramma. Va dal caso base al caso incluso.
+\item{} \textbf{Freccia tratteggiata «extend»}: il caso che estende aggiunge un comportamento \emph{solo se} è vera la condizione scritta tra parentesi quadre. Va dall'estensione verso il caso base.
+\end{itemize}
+
+\titolettouml{Gli attori}
+
+\begin{itemize}
+\item{} \textbf{Utente} (primario): chiunque apra URLearn nel browser. Non serve un account: alla prima analisi il sistema crea una \emph{sessione anonima}, cioè un codice casuale salvato in un cookie, e la usa per tenere separata la cronologia di ogni persona (RF-18).
+\item{} \textbf{LLM locale (Ollama)} (secondario): il modello linguistico qwen2.5:7b, eseguito dal programma Ollama sullo stesso server. Sta fuori dal confine perché non fa parte del codice di URLearn: è un programma separato a cui URLearn invia una richiesta. Non avvia mai nulla da solo: durante l'analisi riceve i fatti già calcolati e li trasforma in una spiegazione in parole semplici (RF-07). Per questo è collegato solo ad \emph{Analizza link o messaggio}.
+\end{itemize}
+
+\titolettouml[5.8cm]{I casi d'uso}
+
+{\tabellalibera
+\begin{xltabular}{\textwidth}{P{4.7cm} Y}
+\toprule
+\textbf{Caso d'uso} & \textbf{Che cosa ottiene l'utente} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Caso d'uso} & \textbf{Che cosa ottiene l'utente} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+{}UC1 Analizza link o messaggio & Inserisce un link, il testo di un'email o di un SMS, oppure entrambi, e riceve un verdetto (Sicuro, Sospetto, Pericoloso) con un punteggio da 0 a 100 \\
+{}UC2 Visualizza spiegazione & Vede perché il sistema ha deciso così: i fattori che hanno pesato, le parti sospette evidenziate, i consigli pratici e la spiegazione in parole semplici \\
+{}UC3 Recupera risultato salvato & Se ha già analizzato lo stesso contenuto, vede subito il risultato salvato, senza attese, con il pulsante «Analizza di nuovo» \\
+{}UC4 Riapri analisi & Riapre un'analisi passata e ritrova la schermata completa dei risultati \\
+{}UC5 Consulta cronologia & Vede l'elenco, diviso in pagine, delle proprie analisi, filtrabile per verdetto e per date \\
+{}UC6 Elimina analisi & Cancella una singola analisi \\
+{}UC7 Svuota cronologia & Cancella in un colpo solo tutte le proprie analisi \\
+{}UC8 Consulta sezione Impara & Legge guide e casi sui trucchi dei truffatori e sui limiti dell'IA, con un esercizio per ogni lezione \\
+\end{xltabular}}
+
+\titolettouml{Le relazioni tra i casi d'uso}
+
+\begin{itemize}
+\item{} \textbf{UC1 «include» UC2.} Al termine di ogni analisi la spiegazione viene mostrata sempre, senza eccezioni.
+\item{} \textbf{UC4 «include» UC2.} Anche riaprire un'analisi dalla cronologia mostra sempre la spiegazione completa.
+\item{} \textbf{UC3 «extend» UC1, con la condizione [contenuto già analizzato].} Succede solo a volte: quando lo stesso utente ha già analizzato lo stesso contenuto. In quel caso il sistema non rifà il calcolo e mostra il risultato salvato.
+\item{} \textbf{UC8 «extend» UC2, con la condizione [l'utente sceglie «Approfondisci»].} Sotto il verdetto e accanto a ogni segnale di rischio la pagina mostra «Approfondisci», che apre la lezione corrispondente della sezione Impara (RF-17, \emph{apprendimento al momento giusto}). Se l'utente non lo preme, l'estensione non avviene. UC8 è collegato anche direttamente all'Utente perché si può aprire in ogni momento, dalla pagina iniziale o con il pulsante «Passa a Impara» (RF-16).
+\end{itemize}
+
+\titolettouml[5.8cm]{Scheda del caso d'uso UC1 «Analizza link o messaggio»}
+
+Come nell'esempio del corso, il disegno da solo non basta: la scheda descrive il caso d'uso passo per passo.
+
+{\tabellalibera
+\begin{xltabular}{\textwidth}{P{2.9cm} Y}
+\toprule
+\textbf{Voce} & \textbf{Contenuto} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Voce} & \textbf{Contenuto} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+{}Caso d'uso & UC1 Analizza link o messaggio \\
+{}Attori & Utente (primario); LLM locale – Ollama (secondario) \\
+{}Trigger & L'utente preme il pulsante «Analizza» nella pagina con lo stesso nome \\
+{}Precondizione & Nessuna: alla prima analisi di un nuovo visitatore il sistema crea in automatico la sessione anonima (RF-18) \\
+{}Postcondizione & L'analisi, con i dati personali già nascosti, è salvata nella cronologia della sessione; l'utente vede verdetto, punteggio e spiegazione \\
+\end{xltabular}}
+
+\titolinouml{Scenario principale}
+
+\begin{enumerate}
+\item{} L'utente incolla un link, il testo di un'email o di un SMS, oppure entrambi, e preme «Analizza».
+\item{} Il sistema controlla l'input: almeno un campo compilato, indirizzo web valido, lunghezza entro i limiti (RF-03).
+\item{} Il sistema nasconde i dati personali (indirizzi email, numeri di telefono, IBAN, numeri di carta, codici fiscali, codici numerici, nomi) prima di qualunque altra operazione (RNF-16, RNF-17).
+\item{} Il sistema controlla se la sessione ha già analizzato lo stesso contenuto (RF-14).
+\item{} Il sistema valuta il link con il modello degli indirizzi e il testo con il modello del testo; analizza anche i link scritti nel testo, al massimo 5. Poi combina i punteggi in un unico verdetto (RF-04, RF-05).
+\item{} Il sistema salva l'analisi nella cronologia (RF-11) e mostra subito verdetto e punteggio (RNF-01).
+\item{} Include \emph{Visualizza spiegazione}: l'utente vede fattori, parti evidenziate e consigli (RF-06, RF-08, RF-10).
+\item{} In sottofondo il sistema chiede all'LLM locale una spiegazione in parole semplici, controlla che ogni frase corrisponda ai fatti calcolati (RF-09) e la mostra appena è pronta, entro 10 secondi (RF-07, RNF-02).
+\end{enumerate}
+
+\titolinouml{Scenari alternativi}
+
+\begin{itemize}
+\item{} \textbf{2a} Input non valido: il sistema mostra un messaggio di errore in italiano e il caso termina senza analisi.
+\item{} \textbf{4a} Contenuto già analizzato: punto di estensione $\rightarrow$ \emph{Recupera risultato salvato}. Se l'utente preme «Analizza di nuovo», il sistema rifà l'analisi saltando il controllo del passo 4.
+\item{} \textbf{5a} Modelli non ancora pronti (il server si sta avviando): il sistema risponde «Il servizio di analisi non è ancora pronto. Riprova più tardi.» e il caso termina senza analisi.
+\item{} \textbf{8a} L'LLM non risponde entro 8 secondi, oppure nessuna sua frase supera il controllo: il sistema mostra una spiegazione di riserva, preparata in anticipo a partire dagli stessi fatti (RNF-18).
+\end{itemize}
+
+\titolettouml[5.8cm]{Scheda del caso d'uso UC2 «Visualizza spiegazione»}
+
+{\tabellalibera
+\begin{xltabular}{\textwidth}{P{2.9cm} Y}
+\toprule
+\textbf{Voce} & \textbf{Contenuto} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Voce} & \textbf{Contenuto} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+{}Caso d'uso & UC2 Visualizza spiegazione \\
+{}Attori & Utente (primario) \\
+{}Trigger & È un caso incluso: parte da solo al termine di UC1 \emph{Analizza link o messaggio} e di UC4 \emph{Riapri analisi} \\
+{}Precondizione & Esiste un'analisi completata, nuova o salvata, della sessione dell'utente \\
+{}Postcondizione & L'utente vede perché il sistema ha deciso così; nessun dato viene modificato \\
+\end{xltabular}}
+
+\titolinouml{Scenario principale}
+
+\begin{enumerate}
+\item{} Il sistema mostra il verdetto, con il suo colore, e il punteggio da 0 a 100 (RF-04), insieme all'avviso che il verdetto è una stima e può essere sbagliato (RNF-20). Subito sotto compare l'elenco ordinato delle azioni consigliate, diverso per ogni verdetto (RF-10).
+\item{} Per ogni indirizzo analizzato, e per il testo, il sistema mostra una sezione con il punteggio del modello, i punti aggiunti dalle regole e le parti sospette evidenziate. Ogni parte ha un colore e un numero, gli stessi della scheda che ne spiega il motivo (RF-08).
+\item{} Nelle sezioni degli indirizzi il sistema elenca i fattori del modello che hanno pesato di più, indicando se aumentano o riducono il rischio (RF-06); in quella del testo spiega anche le frasi che fanno salire il rischio.
+\item{} Il sistema mostra «L'assistente sta scrivendo la spiegazione» e chiede la spiegazione al server una volta al secondo.
+\item{} Appena è pronta, il sistema mostra la spiegazione in parole semplici, un consiglio pratico adatto al livello di rischio e la fonte del testo: assistente IA oppure testo automatico (RF-07).
+\item{} Accanto a ogni segnale che ha una lezione dedicata compare il collegamento «Approfondisci»; un riquadro sotto il verdetto propone le lezioni più utili per quel contenuto.
+\end{enumerate}
+
+\titolinouml{Scenari alternativi}
+
+\begin{itemize}
+\item{} \textbf{5a} La spiegazione non è pronta dopo 20 tentativi, circa 20 secondi: il sistema avvisa che sta richiedendo più tempo del previsto e lascia visibili il verdetto e le parti evidenziate.
+\item{} \textbf{5b} L'analisi è stata salvata prima che esistesse l'assistente, oppure la preparazione è stata interrotta da un riavvio del server: il sistema dice che per questa analisi la spiegazione in parole semplici non è disponibile.
+\item{} \textbf{6a} L'utente sceglie «Approfondisci»: punto di estensione $\rightarrow$ \emph{Consulta sezione Impara} (UC8).
+\end{itemize}
+
+\titolettouml[5.8cm]{Scheda del caso d'uso UC3 «Recupera risultato salvato»}
+
+{\tabellalibera
+\begin{xltabular}{\textwidth}{P{2.9cm} Y}
+\toprule
+\textbf{Voce} & \textbf{Contenuto} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Voce} & \textbf{Contenuto} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+{}Caso d'uso & UC3 Recupera risultato salvato \\
+{}Attori & Utente (primario) \\
+{}Trigger & Estende UC1 nel passo 4: la sessione ha già analizzato lo stesso indirizzo e lo stesso testo \\
+{}Precondizione & Nella cronologia della sessione c'è un'analisi con lo stesso contenuto (già mascherato), non eliminata e non più vecchia di 90 giorni \\
+{}Postcondizione & Non viene salvata nessuna nuova analisi; l'utente vede il risultato salvato, indicato come tale \\
+\end{xltabular}}
+
+\titolinouml{Scenario principale}
+
+\begin{enumerate}
+\item{} Il sistema prende dalla cronologia l'analisi già salvata, senza usare i modelli di IA (RF-14).
+\item{} Il sistema la mostra con l'avviso «Avevi già controllato questo contenuto il …: ecco il risultato salvato.» e con il pulsante «Analizza di nuovo».
+\item{} Il caso torna a UC1, che mostra la spiegazione salvata (\emph{Visualizza spiegazione}).
+\end{enumerate}
+
+\titolinouml{Scenari alternativi}
+
+\begin{itemize}
+\item{} \textbf{2a} L'utente preme «Analizza di nuovo»: la pagina invia di nuovo l'ultima richiesta chiedendo una nuova analisi (\texttt{forzaNuova = true}), e UC1 riprende dal passo 5, creando una nuova voce nella cronologia.
+\end{itemize}
+
+\titolettouml[5.8cm]{Scheda del caso d'uso UC4 «Riapri analisi»}
+
+{\tabellalibera
+\begin{xltabular}{\textwidth}{P{2.9cm} Y}
+\toprule
+\textbf{Voce} & \textbf{Contenuto} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Voce} & \textbf{Contenuto} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+{}Caso d'uso & UC4 Riapri analisi \\
+{}Attori & Utente (primario) \\
+{}Trigger & L'utente sceglie una voce nella pagina Cronologia o tra le ultime analisi nella pagina Analizza \\
+{}Precondizione & L'analisi esiste ed è stata fatta con la stessa sessione \\
+{}Postcondizione & L'utente vede la schermata completa dell'analisi salvata; nulla viene ricalcolato o modificato (RF-13) \\
+\end{xltabular}}
+
+\titolinouml{Scenario principale}
+
+\begin{enumerate}
+\item{} L'utente sceglie un'analisi.
+\item{} Il sistema legge dal database il risultato salvato, senza rifare l'analisi, e lo apre accanto all'elenco; sul telefono, al posto dell'elenco.
+\item{} Il sistema mostra la data e il contenuto analizzato, cioè l'indirizzo e il testo già mascherati.
+\item{} Include \emph{Visualizza spiegazione} (UC2): fattori, parti evidenziate, consiglio e spiegazione in parole semplici, come al momento dell'analisi.
+\end{enumerate}
+
+\titolinouml{Scenari alternativi}
+
+\begin{itemize}
+\item{} \textbf{2a} L'analisi non esiste più o appartiene a un'altra sessione: il sistema mostra «Questa analisi non c'è più: forse è stata eliminata, ha più di 90 giorni oppure è stata fatta da un altro browser.» e il caso termina. Il messaggio è lo stesso nei due casi, così nessuno può scoprire se esistono analisi di altre persone.
+\end{itemize}
+
+\titolettouml[5.8cm]{Scheda del caso d'uso UC5 «Consulta cronologia»}
+
+{\tabellalibera
+\begin{xltabular}{\textwidth}{P{2.9cm} Y}
+\toprule
+\textbf{Voce} & \textbf{Contenuto} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Voce} & \textbf{Contenuto} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+{}Caso d'uso & UC5 Consulta cronologia \\
+{}Attori & Utente (primario) \\
+{}Trigger & L'utente preme «Apri la cronologia» nella pagina Analizza o in quella dei risultati \\
+{}Precondizione & Nessuna: se da questo browser non è mai stata fatta un'analisi, la cronologia è vuota (RF-18) \\
+{}Postcondizione & L'utente vede le proprie analisi; nessun dato viene modificato \\
+\end{xltabular}}
+
+\titolinouml{Scenario principale}
+
+\begin{enumerate}
+\item{} L'utente apre la pagina Cronologia.
+\item{} Il sistema mostra le analisi della sessione dalla più recente, divise per giorno e 8 per pagina, con ora, verdetto e un'anteprima del contenuto, e dice quante sono in tutto (RF-12). Su uno schermo largo apre anche la più recente.
+\item{} Se vuole, l'utente sceglie un verdetto e un periodo: oggi, 7 giorni, 30 giorni oppure due date. I filtri si applicano subito.
+\item{} Il sistema mostra solo le analisi che rispettano i filtri, ripartendo dalla prima pagina.
+\item{} L'utente passa da una pagina all'altra con i pulsanti per la pagina precedente e per la successiva.
+\end{enumerate}
+
+\titolinouml{Scenari alternativi}
+
+\begin{itemize}
+\item{} \textbf{2a} Nessuna analisi: il sistema mostra «Non c'è ancora nessuna analisi».
+\item{} \textbf{3a} Il giorno iniziale viene dopo quello finale: il sistema mostra «Il giorno iniziale deve venire prima di quello finale, o essere lo stesso.» e non applica i filtri.
+\item{} \textbf{4a} Nessuna analisi rispetta i filtri: il sistema mostra «Nessuna analisi con questi filtri»; l'utente torna all'elenco completo scegliendo «Tutte» e «Sempre».
+\end{itemize}
+
+\titolettouml[5.8cm]{Scheda del caso d'uso UC6 «Elimina analisi»}
+
+{\tabellalibera
+\begin{xltabular}{\textwidth}{P{2.9cm} Y}
+\toprule
+\textbf{Voce} & \textbf{Contenuto} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Voce} & \textbf{Contenuto} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+{}Caso d'uso & UC6 Elimina analisi \\
+{}Attori & Utente (primario) \\
+{}Trigger & L'utente preme «Elimina questa analisi» sopra l'analisi aperta nella pagina Cronologia \\
+{}Precondizione & L'analisi esiste ed è stata fatta con la stessa sessione \\
+{}Postcondizione & L'analisi e la sua spiegazione sono cancellate per sempre dal database (RF-15, RNF-16) \\
+\end{xltabular}}
+
+\titolinouml{Scenario principale}
+
+\begin{enumerate}
+\item{} L'utente preme il pulsante per eliminare l'analisi.
+\item{} Il sistema chiede conferma, avvisando che l'operazione non si può annullare.
+\item{} L'utente conferma.
+\item{} Il sistema cancella l'analisi, aggiorna l'elenco e annuncia «Analisi eliminata.», anche a chi usa un lettore di schermo.
+\end{enumerate}
+
+\titolinouml{Scenari alternativi}
+
+\begin{itemize}
+\item{} \textbf{3a} L'utente annulla: non cambia nulla.
+\item{} \textbf{4a} L'analisi era già stata eliminata, per esempio da un'altra scheda del browser: il sistema la considera comunque eliminata e aggiorna l'elenco.
+\item{} \textbf{4b} L'elenco contiene altre analisi: su uno schermo largo il sistema apre la prima.
+\end{itemize}
+
+\titolettouml[7cm]{Scheda del caso d'uso UC7 «Svuota cronologia»}
+
+{\tabellalibera
+\begin{xltabular}{\textwidth}{P{2.9cm} Y}
+\toprule
+\textbf{Voce} & \textbf{Contenuto} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Voce} & \textbf{Contenuto} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+{}Caso d'uso & UC7 Svuota cronologia \\
+{}Attori & Utente (primario) \\
+{}Trigger & L'utente preme «Elimina tutta la cronologia» nella pagina Cronologia, oppure «Elimina tutti i miei dati» nella pagina sulla privacy \\
+{}Precondizione & Nessuna: se non ci sono analisi vale lo scenario 4a \\
+{}Postcondizione & Tutte le analisi della sessione, anche quelle nascoste dai filtri, sono cancellate (RF-15; RNF-16, cancellazione su richiesta) \\
+\end{xltabular}}
+
+\titolinouml{Scenario principale}
+
+\begin{enumerate}
+\item{} L'utente preme il pulsante per eliminare tutto.
+\item{} Il sistema chiede conferma, ricordando che saranno eliminate tutte le analisi (nella pagina Cronologia, anche quelle nascoste dai filtri) e che l'operazione non si può annullare.
+\item{} L'utente conferma.
+\item{} Il sistema cancella tutte le analisi della sessione e annuncia quante ne ha eliminate, per esempio «Eliminate 12 analisi: la cronologia è vuota.».
+\item{} Da quel momento la cronologia è vuota.
+\end{enumerate}
+
+\titolinouml{Scenari alternativi}
+
+\begin{itemize}
+\item{} \textbf{3a} L'utente annulla: non cambia nulla.
+\item{} \textbf{4a} Non ci sono analisi: nella pagina Cronologia il pulsante non compare; in quella sulla privacy il sistema risponde «Non c'era niente da cancellare: non abbiamo tue analisi.».
+\end{itemize}
+
+\titolettouml[5.8cm]{Scheda del caso d'uso UC8 «Consulta sezione Impara»}
+
+{\tabellalibera
+\begin{xltabular}{\textwidth}{P{2.9cm} Y}
+\toprule
+\textbf{Voce} & \textbf{Contenuto} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Voce} & \textbf{Contenuto} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+{}Caso d'uso & UC8 Consulta sezione Impara \\
+{}Attori & Utente (primario) \\
+{}Trigger & L'utente apre «Impara» dalla pagina iniziale o con il pulsante in alto a destra (RF-16), oppure preme «Approfondisci» nella pagina dei risultati (estensione di UC2, RF-17) \\
+{}Precondizione & Nessuna: la sezione è uguale per tutti e non usa la sessione \\
+{}Postcondizione & L'utente ha letto la lezione scelta; nessun dato viene salvato \\
+\end{xltabular}}
+
+\titolinouml{Scenario principale}
+
+\begin{enumerate}
+\item{} L'utente apre la sezione Impara.
+\item{} Il sistema mostra l'indice con 4 aree: i trucchi psicologici, i link falsi, l'intelligenza artificiale e i casi studio («Che cosa faresti tu?»).
+\item{} L'utente sceglie un'area. Si apre la sua pagina, con l'elenco delle lezioni (14 in tutto), e l'utente ne sceglie una.
+\item{} Il sistema mostra la lezione: il riassunto, la spiegazione passo per passo, un esercizio interattivo, i segnali da cercare, i consigli per difendersi e le parole da conoscere.
+\end{enumerate}
+
+\titolinouml{Scenari alternativi}
+
+\begin{itemize}
+\item{} \textbf{1a} L'utente arriva da «Approfondisci»: il sistema apre direttamente la lezione legata al segnale e mostra il pulsante «Torna al risultato dell'analisi».
+\item{} \textbf{2a} Il file delle lezioni non si carica: il sistema mostra «Non riesco a caricare le lezioni. Ricarica la pagina tra poco.».
+\end{itemize}
+
+\FloatBarrier
+\subsection{Diagramma delle classi}
+\label{sec:uml-classi}
+
+Il diagramma delle classi risponde alla domanda \emph{«quali concetti esistono nel sistema, e come sono collegati?»}. È una vista \emph{strutturale}: non racconta che cosa succede nel tempo, ma di che cosa è fatto URLearn. Ogni rettangolo è una \textbf{classe}, cioè lo «stampo» da cui nascono gli oggetti: la classe \texttt{Analisi} descrive com'è fatta \emph{ogni} analisi, mentre una singola analisi salvata nella cronologia è un \emph{oggetto} di quella classe.
+
+\titolettouml{Vista 1: il modello dei dati}
+
+\begin{figure}[!htb]
+\centering
+\diagramma{classi_dati}
+\numerofigura{2a}
+\caption{Vista 1, modello dei dati: 13 classi, 7 composizioni, 1 generalizzazione}
+\label{fig:classi-dati}
+\end{figure}
+
+Questa vista descrive le informazioni che URLearn produce e conserva. Al centro, in evidenza, c'è \textbf{Analisi}: è la classe che si ritrova in tutti e tre i diagrammi.
+
+\begin{itemize}
+\item{} \textbf{Sessione} rappresenta un visitatore anonimo (RF-18): ha un codice casuale (\texttt{id}) e la data di creazione. La composizione con Analisi si legge così: \emph{una sessione contiene zero o più analisi (\texttt{0..*}); ogni analisi appartiene a esattamente una sessione (\texttt{1})}. È una composizione, e non una semplice associazione, perché eliminando una sessione si eliminano anche tutte le sue analisi.
+\item{} \textbf{Analisi} è il risultato di un controllo (RF-11): l'indirizzo e il testo analizzati (entrambi \texttt{[0..1]}, ma almeno uno è sempre presente), il verdetto, il punteggio da 0 a 100, la descrizione dei dati personali nascosti (per esempio «1 numero di telefono»), lo stato della spiegazione in parole semplici e la data.
+\item{} \textbf{Verdetto} e \textbf{StatoSpiegazione} sono \emph{enumerazioni}: tipi che possono assumere solo i valori elencati. Un verdetto è SICURO, SOSPETTO o PERICOLOSO (RF-04). La spiegazione può essere IN\_PREPARAZIONE, PRONTA, INTERROTTA (il server si è fermato mentre la preparava) o NON\_RICHIESTA (analisi salvate prima che l'assistente venisse aggiunto). Non sono collegate da linee perché sono usate come \emph{tipo} degli attributi \texttt{verdetto} e \texttt{statoSpiegazione} di Analisi.
+\item{} \textbf{Segnale} è un indizio trovato durante l'analisi, per esempio un tono di urgenza o un nome di sito sospetto. Ha un identificativo, i punti di rischio che aggiunge, una descrizione in italiano, la sua origine (l'indirizzo inserito, il testo o un link nel testo) e le parole trovate. Un'analisi ne contiene da zero a molti.
+\item{} \textbf{UnitaFormativa} è una lezione della sezione \emph{Impara} (RF-16), con categoria, titolo, riassunto e l'elenco dei segnali che spiega. L'associazione \emph{approfondito in} va da Segnale a UnitaFormativa (il triangolino indica il verso di lettura) con molteplicità \texttt{1}: ogni segnale ha esattamente una lezione dedicata, e un test automatico lo controlla. È ciò che rende possibile il collegamento «Approfondisci» (RF-17).
+\item{} \textbf{SchedaSpiegazione} è in corsivo, quindi astratta: raccoglie ciò che hanno in comune le schede della pagina dei risultati, cioè il punteggio finale, quello del modello di IA e i punti aggiunti dalle regole. Ogni analisi ha da 1 a 7 schede (\texttt{1..7}): fino a 6 indirizzi e un testo. Le sottoclassi sono due:
+\begin{itemize}
+\item{} \textbf{SpiegazioneUrl}, una per ogni indirizzo analizzato: quello inserito più, al massimo, 5 link trovati nel testo. Contiene fino a 4 \textbf{FattoreModello} (\texttt{0..4}): le caratteristiche del sito che hanno pesato di più sul modello di IA, ciascuna con il suo valore, l'effetto (aumenta o riduce il rischio), la forza e il contributo numerico calcolato con il metodo SHAP (RF-06).
+\item{} \textbf{SpiegazioneTesto}, al massimo una per analisi, dedicata al testo del messaggio. Non ha attributi propri, perché eredita tutto dalla superclasse, e contiene le \textbf{FraseSospetta}: le frasi che fanno salire il rischio, con i punti che aggiungono.
+\end{itemize}
+\item{} \textbf{Segmento} è un pezzo del testo o dell'indirizzo, con i motivi per cui viene evidenziato (RF-08). Ogni scheda è divisa in uno o più segmenti (\texttt{1..*}): uniti, ricostruiscono il testo originale, e la pagina colora quelli che hanno dei motivi.
+\item{} \textbf{SpiegazioneAssistente} è la spiegazione in parole semplici (RF-07): la fonte (assistente IA oppure testo automatico di riserva), da 1 a 4 frasi, un consiglio e il numero di frasi dell'LLM scartate dal controllo di fedeltà (RF-09). La molteplicità è \texttt{0..1} perché nei primi secondi dopo il verdetto la spiegazione non esiste ancora.
+\end{itemize}
+
+\FloatBarrier
+\titolettouml{Vista 2: le classi che svolgono il lavoro}
+
+\begin{figure}[p]
+\centering
+\diagramma{classi_servizi}
+\numerofigura{2b}
+\caption{Vista 2, classi di servizio: 9 classi e le loro dipendenze}
+\label{fig:classi-servizi}
+\end{figure}
+
+Questa vista mostra \emph{chi fa che cosa}, dal browser fino al database. In evidenza c'è \textbf{ApiURLearn}, il punto da cui passa ogni richiesta.
+
+\begin{itemize}
+\item{} \textbf{PaginaAnalisi} è la pagina «Analizza» nel browser (file \texttt{analizza.js} e \texttt{spiegazione.js}): invia l'analisi, mostra il risultato, chiede la spiegazione finché non è pronta e infine la mostra. L'associazione con \textbf{RichiestaAnalisi} ha il nome di ruolo \texttt{ultimaRichiesta} e molteplicità \texttt{0..1}: la pagina ricorda l'ultima richiesta inviata, che serve al pulsante «Analizza di nuovo» (RF-14).
+\item{} \textbf{PaginaCronologia} (\texttt{cronologia.js}) carica una pagina di risultati, elimina una voce o svuota tutto (RF-12, RF-15). La pagina \emph{Impara} non compare perché non usa l'API: legge il file \texttt{impara.json}, le cui voci sono le UnitaFormativa della vista 1.
+\item{} \textbf{RichiestaAnalisi} è ciò che il browser invia: indirizzo, testo e la scelta di forzare una nuova analisi. Le due operazioni private controllano l'input prima di qualunque analisi e producono i messaggi di errore in italiano (RF-03).
+\item{} \textbf{ApiURLearn} è l'interfaccia REST del server: l'unica porta d'ingresso, che tiene separata l'interfaccia dal nucleo di analisi (RNF-22). Ogni operazione pubblica corrisponde a un indirizzo delle API: per esempio \texttt{analizza} è \texttt{POST /api/analyses}. Le operazioni private riconoscono la sessione dal cookie \texttt{urlearn\_sessione} e avviano la spiegazione in sottofondo.
+\item{} \textbf{AnalisiCombinata} coordina l'analisi: nasconde i dati personali, chiama i due analizzatori (al massimo 5 link per testo, come dice l'attributo \texttt{massimoLink = 5}) e combina i punteggi in un unico verdetto (RF-05).
+\item{} \textbf{AnalizzatoreTesto} trasforma il testo in numeri con un modello multilingue (\texttt{SentenceTransformer}) e lo classifica con una regressione logistica (\texttt{LogisticRegression}); calcola anche quanto ogni frase pesa sul risultato.
+\item{} \textbf{AnalizzatoreURL} valuta il nome del sito con un modello LightGBM (\texttt{LGBMClassifier}) e restituisce al massimo 4 fattori, in accordo con la molteplicità \texttt{0..4} della vista 1.
+\item{} \textbf{GeneratoreSpiegazione} trasforma l'analisi in un elenco di fatti, chiede all'LLM (\texttt{qwen2.5:7b}) di spiegarli in parole semplici entro 8 secondi, controlla ogni frase e, se serve, usa la spiegazione di riserva (RF-07, RF-09, RNF-18).
+\item{} \textbf{Database} salva e legge i dati in SQLite. Quasi tutte le operazioni ricevono la sessione \texttt{s}: così ognuno vede soltanto le proprie analisi. \texttt{eliminaScadute} cancella le analisi più vecchie di 90 giorni (RNF-16).
+\end{itemize}
+
+\FloatBarrier
+\subsection{Diagramma di sequenza}
+\label{sec:uml-sequenza}
+
+Il diagramma di sequenza risponde alla domanda \emph{«chi chiama chi, in che ordine e con quali dati?»}. Racconta \textbf{un solo scenario} di un caso d'uso, messaggio per messaggio, con il tempo che scorre dall'alto verso il basso. Lo scenario scelto è il caso d'uso principale, \emph{Analizza link o messaggio} (UC1), nella sua forma più completa: l'utente incolla il testo di un SMS che contiene un link, quindi lavorano sia il modello del testo sia quello degli indirizzi.
+
+\titolettouml{Come si legge}
+
+\begin{itemize}
+\item{} \textbf{Linee di vita}: in alto ogni partecipante, in un rettangolo \texttt{nome:Classe} (il nome dell'oggetto si può omettere, come in \texttt{:ApiURLearn}) oppure come omino se è un attore. Sotto, la linea tratteggiata indica che il partecipante esiste nel tempo.
+\item{} \textbf{Barre di attivazione}: i rettangoli stretti sulle linee di vita mostrano quando un oggetto sta lavorando. Una barra annidata, spostata di lato, indica un'operazione che l'oggetto chiama su sé stesso (\emph{automessaggio}, la freccia che parte e torna sulla stessa linea).
+\item{} \textbf{Messaggio sincrono} (linea continua, punta piena): chi chiama si ferma e aspetta la risposta. È la normale chiamata di un'operazione.
+\item{} \textbf{Messaggio asincrono} (linea continua, punta aperta): chi lo invia prosegue senza aspettare. In URLearn è l'avvio della spiegazione in sottofondo.
+\item{} \textbf{Risposta} (linea tratteggiata, punta aperta): il ritorno di un messaggio sincrono, con il valore restituito. Quando l'operazione non restituisce nulla, la risposta si omette.
+\item{} \textbf{«create»} (tratteggio verso il rettangolo di un nuovo oggetto): l'oggetto nasce in quel momento, e la sua linea di vita comincia più in basso delle altre.
+\item{} \textbf{Frammenti combinati} (riquadri con un'etichetta a pentagono in alto a sinistra): \texttt{alt} sceglie tra alternative con una condizione tra parentesi quadre (la \emph{guardia}); \texttt{opt} esegue il contenuto solo se la guardia è vera; \texttt{loop} lo ripete, e \texttt{loop(1,20)} significa da 1 a 20 volte; \texttt{par} esegue le sue parti in parallelo; \texttt{ref} rimanda a un'altra interazione. La cornice esterna \texttt{sd} racchiude il diagramma e ne porta il nome.
+\end{itemize}
+
+\titolettouml{Figura \texorpdfstring{\ref*{fig:sequenza-a}}{4.3a}: dall'invio al verdetto}
+
+\begin{figure}[!htb]
+\centering
+\diagramma{sequenza_a}
+\numerofigura{3a}
+\caption{sd Analizza un messaggio con link: 7 linee di vita, frammenti alt, loop e ref}
+\label{fig:sequenza-a}
+\end{figure}
+
+\begin{enumerate}
+\item{} L'utente incolla il messaggio e preme «Analizza»: la pagina riceve \texttt{inviaAnalisi(url, testo)} e manda all'API la richiesta \texttt{r} con \texttt{analizza(r)}.
+\item{} L'API riconosce il visitatore dal cookie con l'automessaggio \texttt{sessioneCorrente()} e ottiene la sessione \texttt{s} (RF-18). Se è la prima analisi fatta da quel browser, la crea prima di salvare il risultato.
+\item{} Prima di qualunque altra operazione, \texttt{mascheraInput(r)} nasconde i dati personali: da qui in avanti tutti lavorano sulla richiesta mascherata (RNF-16, RNF-17).
+\item{} \texttt{cercaAnalisiUguale(s, r)} controlla se la stessa sessione ha già analizzato lo stesso contenuto (RF-14). Qui si apre il frammento \textbf{alt}, con due alternative che si escludono a vicenda:
+\begin{itemize}
+\item{} \textbf{[contenuto già analizzato]}: l'API restituisce subito l'analisi precedente, senza rifarla. È il comportamento del caso d'uso \emph{Recupera risultato salvato}, che nel diagramma dei casi d'uso estende UC1 con la stessa condizione.
+\item{} \textbf{[else]}: \texttt{analizza(url, testo)} passa il lavoro ad AnalisiCombinata, che chiama \texttt{analizzaTesto(testo)} e riceve la scheda del testo e l'elenco dei link trovati. Il frammento \textbf{loop} ripete \texttt{analizzaUrl(link)} per ogni link, al massimo 5. L'automessaggio \texttt{combinaPunteggi(url, testo)} unisce i punteggi nel verdetto finale (RF-04, RF-05) e l'analisi \texttt{a} torna all'API. L'API la salva con \texttt{salvaAnalisi(s, a)} (RF-11), riceve il numero \texttt{id}, avvia la spiegazione con il messaggio \textbf{asincrono} \texttt{preparaSpiegazione(id, a)} e, senza aspettarla, restituisce \texttt{a} alla pagina.
+\end{itemize}
+\item{} La risposta in evidenza è il momento in cui il verdetto arriva alla pagina, quando la spiegazione in parole semplici non esiste ancora. È così che il verdetto può comparire entro 3 secondi (RNF-01) anche se l'LLM ne impiega diversi.
+\item{} La pagina mostra il risultato con \texttt{mostraRisultato(a)} e avvia l'attesa con \texttt{attendiSpiegazione(id)}.
+\end{enumerate}
+
+\FloatBarrier
+\titolettouml{Figura \texorpdfstring{\ref*{fig:sequenza-b}}{4.3b}: la spiegazione in sottofondo}
+
+\begin{figure}[!htb]
+\centering
+\diagramma{sequenza_b}
+\numerofigura{3b}
+\caption{sd Prepara e mostra la spiegazione: frammenti par, loop e opt, con un «create»}
+\label{fig:sequenza-b}
+\end{figure}
+
+Il frammento \textbf{par} contiene due parti che avvengono \emph{nello stesso momento}, senza un ordine preciso tra loro: una sul server, una nel browser.
+
+\titolinouml{[in sottofondo, sul server]}
+
+\begin{enumerate}
+\item{} Parte l'operazione avviata nella figura~\ref{fig:sequenza-a}, \texttt{preparaSpiegazione(id, a)}: l'API chiama \texttt{generaSpiegazione(a)} del GeneratoreSpiegazione.
+\item{} \texttt{costruisciFatti(a)} trasforma l'analisi in un elenco di fatti già verificati (verdetto, segnali, fattori), scritti a partire dal testo mascherato.
+\item{} Con \texttt{chat(fatti)} il generatore chiede all'LLM locale di riscrivere i fatti in parole semplici e riceve le frasi proposte. \texttt{chat} non è un'operazione delle nostre classi: è il servizio offerto da Ollama, un sistema esterno, ed è per questo che l'LLM è disegnato come attore, come nel diagramma dei casi d'uso.
+\item{} Il frammento \textbf{loop} controlla ogni frase proposta con \texttt{verificaFrase(frase)}: una frase che non corrisponde ai fatti viene scartata (RF-09).
+\item{} Il frammento \textbf{opt} si esegue solo se nessuna frase è valida, o se l'LLM non risponde entro 8 secondi: allora \texttt{spiegazioneDiRiserva(a)} prepara un testo automatico a partire dagli stessi fatti (RNF-18).
+\item{} Il generatore crea l'oggetto \texttt{:SpiegazioneAssistente} («create»), lo restituisce all'API come \texttt{sp}, e l'API lo salva con \texttt{aggiornaSpiegazione(id, sp)}.
+\end{enumerate}
+
+\titolinouml{[intanto, nel browser]}
+
+\begin{enumerate}[start=7]
+\item{} La pagina chiede \texttt{leggiSpiegazione(id)} ogni secondo, da 1 a 20 volte (frammento \texttt{loop(1,20)}). Ogni volta l'API legge dal database la spiegazione e il suo stato, solo per la sessione \texttt{s}, e li restituisce.
+\item{} Appena lo stato è PRONTA il ciclo termina, e \texttt{mostraAssistente(sp)} mostra la spiegazione accanto al verdetto: nella valutazione finale è arrivata in media dopo 4,2 secondi, entro i 10 richiesti (RNF-02). Se dopo 20 tentativi non è ancora pronta, la pagina avvisa l'utente.
+\end{enumerate}
+
+\FloatBarrier
+\subsection{Coerenza tra i tre diagrammi}
+\label{sec:uml-coerenza}
+
+I tre diagrammi guardano lo stesso sistema da tre punti di vista, quindi devono raccontare la stessa storia con gli stessi nomi. Il materiale del corso propone di verificarlo seguendo una classe attraverso tutti i diagrammi; per URLearn la classe da seguire è \textbf{Analisi}.
+
+{\tabellalibera
+\begin{xltabular}{\textwidth}{P{2.1cm} Y Y}
+\toprule
+\textbf{Diagramma} & \textbf{Dove compare Analisi} & \textbf{Controllo fatto} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Diagramma} & \textbf{Dove compare Analisi} & \textbf{Controllo fatto} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+{}Casi d'uso & Caso d'uso \emph{Analizza link o messaggio} (UC1) & Ha una scheda testuale (sezione~\ref{sec:uml-casi-uso}) e un diagramma di sequenza che lo descrive (sezione~\ref{sec:uml-sequenza}) \\
+{}Classi & Classe \texttt{Analisi} (vista 1); tipo restituito da \texttt{ApiURLearn.analizza} e \texttt{AnalisiCombinata.analizza} (vista 2) & Gli attributi usati altrove (verdetto, punteggio, stato della spiegazione) sono dichiarati nella classe; i loro valori coincidono con le enumerazioni \texttt{Verdetto} e \texttt{StatoSpiegazione} \\
+{}Sequenza & Valore \texttt{a} restituito da \texttt{analizza(url, testo)}, salvato con \texttt{salvaAnalisi(s, a)} e mostrato con \texttt{mostraRisultato(a)} & Ogni messaggio ricevuto è un'operazione della classe che lo riceve (tabella seguente) \\
+\end{xltabular}}
+
+\titolettouml{Ogni messaggio è un'operazione}
+
+La regola più importante della checklist è che ogni messaggio del diagramma di sequenza esista come operazione nella classe che lo riceve. La tabella lo verifica messaggio per messaggio.
+
+{\tabellalibera
+\begin{xltabular}{\textwidth}{P{4.1cm} P{3.55cm} Y}
+\toprule
+\textbf{Messaggio (figura)} & \textbf{Classe che lo riceve} & \textbf{Operazione nel diagramma delle classi} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Messaggio (figura)} & \textbf{Classe che lo riceve} & \textbf{Operazione nel diagramma delle classi} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+{}\texttt{inviaAnalisi(url, testo)} (\ref{fig:sequenza-a}) & PaginaAnalisi & \texttt{+ inviaAnalisi(url : String, testo : String)} \\
+{}\texttt{analizza(r)} (\ref{fig:sequenza-a}) & ApiURLearn & \texttt{+ analizza(r : RichiestaAnalisi) : Analisi} \\
+{}\texttt{sessioneCorrente()} (\ref{fig:sequenza-a}) & ApiURLearn & \texttt{- sessioneCorrente() : Sessione} \\
+{}\texttt{mascheraInput(r)} (\ref{fig:sequenza-a}) & AnalisiCombinata & \texttt{+ mascheraInput(r : RichiestaAnalisi) : RichiestaAnalisi} \\
+{}\texttt{cercaAnalisiUguale(s, r)} (\ref{fig:sequenza-a}) & Database & \texttt{+ cercaAnalisiUguale(s : Sessione, r : RichiestaAnalisi) : Analisi [0..1]} \\
+{}\texttt{analizza(url, testo)} (\ref{fig:sequenza-a}) & AnalisiCombinata & \texttt{+ analizza(url : String, testo : String) : Analisi} \\
+{}\texttt{analizzaTesto(testo)} (\ref{fig:sequenza-a}) & AnalizzatoreTesto & \texttt{+ analizzaTesto(testo : String) : SpiegazioneTesto} \\
+{}\texttt{analizzaUrl(link)} (\ref{fig:sequenza-a}) & AnalizzatoreURL & \texttt{+ analizzaUrl(url : String) : SpiegazioneUrl} \\
+{}\texttt{combinaPunteggi(url, testo)} (\ref{fig:sequenza-a}) & AnalisiCombinata & \texttt{- combinaPunteggi(url : Integer [0..*], testo : Integer [0..1]) : Integer} \\
+{}\texttt{salvaAnalisi(s, a)} (\ref{fig:sequenza-a}) & Database & \texttt{+ salvaAnalisi(s : Sessione, a : Analisi) : Integer} \\
+{}\texttt{preparaSpiegazione(id, a)} (\ref{fig:sequenza-a} e \ref{fig:sequenza-b}) & ApiURLearn & \texttt{- preparaSpiegazione(id : Integer, a : Analisi)} \\
+{}\texttt{mostraRisultato(a)}, \texttt{attendiSpiegazione(id)} (\ref{fig:sequenza-a}) & PaginaAnalisi & \texttt{+ mostraRisultato(a : Analisi)}, \texttt{+ attendiSpiegazione(id : Integer)} \\
+{}\texttt{generaSpiegazione(a)} (\ref{fig:sequenza-b}) & GeneratoreSpiegazione & \texttt{+ generaSpiegazione(a : Analisi) : SpiegazioneAssistente} \\
+{}\texttt{costruisciFatti(a)}, \texttt{verificaFrase(frase)}, \texttt{spiegazioneDiRiserva(a)} (\ref{fig:sequenza-b}) & GeneratoreSpiegazione & Le tre operazioni private con lo stesso nome \\
+{}\texttt{chat(fatti)} (\ref{fig:sequenza-b}) & LLM locale, attore esterno & Nessuna, ed è corretto: è il servizio \texttt{/api/chat} di Ollama, fuori dal confine del sistema \\
+{}«create» (\ref{fig:sequenza-b}) & SpiegazioneAssistente & Creazione di un nuovo oggetto della classe (vista 1) \\
+{}\texttt{aggiornaSpiegazione(id, sp)} (\ref{fig:sequenza-b}) & Database & \texttt{+ aggiornaSpiegazione(id : Integer, sp : SpiegazioneAssistente)} \\
+{}\texttt{leggiSpiegazione(id)} (\ref{fig:sequenza-b}) & ApiURLearn & \texttt{+ leggiSpiegazione(id : Integer) : SpiegazioneAssistente} \\
+{}\texttt{leggiSpiegazione(id, s)} (\ref{fig:sequenza-b}) & Database & \texttt{+ leggiSpiegazione(id : Integer, s : Sessione) : SpiegazioneAssistente [0..1]} \\
+{}\texttt{mostraAssistente(sp)} (\ref{fig:sequenza-b}) & PaginaAnalisi & \texttt{+ mostraAssistente(sp : SpiegazioneAssistente)} \\
+\end{xltabular}}
+
+Anche le condizioni coincidono: la guardia \texttt{[contenuto già analizzato]} del frammento alt (figura~\ref{fig:sequenza-a}) è la stessa condizione dell'«extend» tra \emph{Recupera risultato salvato} e \emph{Analizza link o messaggio}, e il limite di 5 link del frammento loop è l'attributo \texttt{massimoLink = 5} di AnalisiCombinata.
+
+% I numeri delle figure seguono quelli del documento (1, 2a, 2b, 3a, 3b): la prossima è la quarta
+\setcounter{figure}{3}
+% =====================================================================================
+% FINE DEL DOCUMENTO DEL GRUPPO
+% =====================================================================================

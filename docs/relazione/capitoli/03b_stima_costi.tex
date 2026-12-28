@@ -1,0 +1,168 @@
+% =====================================================================================
+% DOCUMENTO DEL GRUPPO «URLearn: Stima dei Costi, Tempistiche e Diagramma di Gantt», riportato parola per parola.
+% NON MODIFICARE: rispetto all'originale cambiano solo i numeri di sezioni e tabelle.
+% =====================================================================================
+\section{Stima dei Costi, Tempistiche e Diagramma di Gantt}
+\label{sec:costi}
+
+Orizzonte di sviluppo: 30 novembre -- 31 dicembre 2026
+
+\textbf{Perimetro della pianificazione.} Lo Stato dell'Arte e la Specifica dei Requisiti (ISO/IEC/IEEE 29148) sono già stati completati nelle settimane precedenti. Le stime seguenti riguardano esclusivamente il \textbf{mese effettivo di creazione del progetto e scrittura del codice} (30 novembre -- 31 dicembre 2026, pari a 4,5 settimane) per un team di 3 persone, utilizzando un solo modello \emph{top-down} (COCOMO II Application Composition) e un solo modello \emph{bottom-up} (scomposizione WBS per attività).
+
+% ------------------------------------------------------------------------------------- 1
+\subsection{Stima Top-Down: COCOMO II Application Composition}
+
+Il modello algoritmico \emph{top-down} più adatto a una Web App realizzata in un mese tramite framework e librerie open source è il sottomodello \textbf{COCOMO II Application Composition}, basato sugli \emph{Application Point} (AP).
+
+\subsubsection{Conteggio degli Application Point}
+
+Dai 20 requisiti funzionali (RF-01--RF-20) e dai vincoli architetturali (RNF-01--RNF-24) si individuano le schermate, i report e i moduli applicativi da sviluppare (Tabella~\ref{tab:ap}).
+
+\begin{table}[H]
+\centering
+\caption{Conteggio degli Application Point della piattaforma URLearn.}
+\label{tab:ap}
+\begin{tabular}{P{2.1cm} P{7.8cm} P{3.4cm} R{0.8cm}}
+\toprule
+\testa{Oggetto} & \testa{Elementi individuati (complessità)} & \testa{Calcolo} & \testa{AP} \\
+\midrule
+Schermate & 2 semplici (dettaglio storico, sessione/GDPR); 3 medie (analisi URL/testo, elenco/filtri cronologia, sezione educativa/JIT); 1 complessa (vista risultati XAI con evidenziazione e feedback) & $2 \times 1 + 3 \times 2 + 1 \times 3$ & 11 \\
+Report & 1 semplice (riepilogo cronologia filtrata); 2 medi (scheda diagnostica XAI; report di validazione e riproducibilità modelli) & $1 \times 2 + 2 \times 5$ & 12 \\
+Moduli 3GL & 4 moduli complessi (classificatore ML/DL URL; classificatore NLP e fusione multimodale; motore XAI, PII masking, LLM e fallback; backend REST, sicurezza e DB/GDPR) & $4 \times 10$ & 40 \\
+\midrule
+\textbf{Totale} & \textbf{Application Point complessivi (NAP)} & & \textbf{63} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{Calcolo di Effort, Tempistiche e Costo (Top-Down)}
+
+Applicando la formula di COCOMO II Application Composition si ottengono quindi i seguenti valori (usando la convenzione COCOMO II di 1 PM = 152 ore e il costo pieno figurativo di riferimento di 6.000~€/PM):
+\[
+  \mathrm{PM}_{\mathrm{TD}} = \frac{63 \times (1 - 0{,}30)}{25} = \frac{44{,}1}{25} = 1{,}764 \approx \mathbf{1{,}76}\ \mathrm{PM} \quad (\approx \mathbf{268}\ \text{ore})
+\]
+
+\begin{itemize}
+  \item \textbf{Intervallo di incertezza} (Cono dell'Incertezza a requisiti completi, $\pm$25\%): da 1,32 a 2,20 PM (201--335 ore).
+  \item \textbf{Tempistica stimata}: con 3 persone impegnate in media 20 ore/settimana ciascuna (60 ore/settimana di team), la durata prevista è $268/60 \approx \mathbf{4{,}5}$ settimane (circa \textbf{1 mese}).
+  \item \textbf{Costo stimato}: il valore figurativo dell'effort è 1,76~$\times$~6.000~€~= \textbf{10.560~€}. In ambito accademico i costi vivi per licenze, hardware e formazione sono pari a \textbf{0~€} (software esclusivamente open source per RNF-24 e postazioni personali).
+\end{itemize}
+
+% ------------------------------------------------------------------------------------- 2
+\subsection{Stima Bottom-Up: Scomposizione WBS e Carico del Team}
+
+Per verificare in modo indipendente la stima top-down, il lavoro del mese di sviluppo viene scomposto dal basso (approccio \emph{bottom-up}) in 5 Work Package (WP1--WP5) e 13 attività operative, ripartite in modo perfettamente equilibrato tra i tre componenti:
+
+\begin{itemize}
+  \item \textbf{Giacomo Quaratino (GQ -- Frontend):} interfaccia Web responsive in italiano, vista risultati XAI, cronologia UI, sezione educativa e test di usabilità/accessibilità (\textbf{90 ore}).
+  \item \textbf{Silvestro Adorante (SA -- Backend):} architettura API REST, validazione input, analisi passiva anti-SSRF, database cronologia/GDPR, sicurezza, pipeline CI e test di carico (\textbf{90 ore}).
+  \item \textbf{Francesco Dibari (FD -- AI e XAI):} preparazione dataset, modelli ML/DL e NLP multimodali, motore XAI con mascheramento PII, LLM asincrono con fallback e validazione scientifica (\textbf{90 ore}).
+\end{itemize}
+
+Dal totale di \textbf{270 ore} si ricava un effort di $\mathrm{PM}_{\mathrm{BU}} = 270/152 \approx \mathbf{1{,}78}$ PM, corrispondente a un costo figurativo di 1,78~$\times$~6.000~€~= \textbf{10.680~€} (con \textbf{0~€} di costi vivi di licenza) (Tabella~\ref{tab:wbs}).
+
+\begin{table}[H]
+\centering
+\caption{WBS (Work Breakdown Structure) bottom-up del mese di sviluppo (ore per componente e totali)}
+\label{tab:wbs}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{P{0.95cm} P{8.7cm} P{1.0cm} R{0.6cm} R{0.6cm} R{0.6cm} R{1.2cm}}
+\toprule
+\testa{ID} & \testa{Work Package / Attività} & \testa{Resp.} & \testa{GQ} & \testa{SA} & \testa{FD} & \testa{Tot (h)} \\
+\midrule
+\rowcolor{rigawp}\textbf{WP1} & \textbf{Avvio Tecnico e Architettura} & \textbf{Team} & \textbf{16} & \textbf{16} & \textbf{18} & \textbf{50} \\
+T1.1 & Architettura REST, schema DB/GDPR e setup Git/CI & SA & 4 & 12 & 4 & 20 \\
+T1.2 & Wireframe UI responsive ($\le$ 3 step) e mappa Hub & GQ & 12 & 2 & 0 & 14 \\
+T1.3 & Raccolta dataset phishing e \emph{temporal split} & FD & 0 & 2 & 14 & 16 \\
+\rowcolor{rigawp}\textbf{WP2} & \textbf{Backend, API REST e Cronologia} & \textbf{SA} & \textbf{6} & \textbf{38} & \textbf{4} & \textbf{48} \\
+T2.1 & Endpoint REST core, validazione, anti-SSRF e sessioni & SA & 2 & 18 & 2 & 22 \\
+T2.2 & DB cronologia, filtri, cache preventiva e GDPR 90 gg & SA & 4 & 20 & 2 & 26 \\
+\rowcolor{rigawp}\textbf{WP3} & \textbf{Modelli AI Multimodali e Motore XAI} & \textbf{FD} & \textbf{4} & \textbf{8} & \textbf{42} & \textbf{54} \\
+T3.1 & Modelli URL (ML/DL), NLP testo e fusione score 0--100 & FD & 0 & 4 & 22 & 26 \\
+T3.2 & Motore XAI, PII masking, LLM asincrono e fallback & FD & 4 & 4 & 20 & 28 \\
+\rowcolor{rigawp}\textbf{WP4} & \textbf{Frontend Web App e Sezione Educativa} & \textbf{GQ} & \textbf{52} & \textbf{6} & \textbf{2} & \textbf{60} \\
+T4.1 & Interfaccia analisi multimodale responsive (italiano) & GQ & 18 & 2 & 0 & 20 \\
+T4.2 & Vista risultati XAI, evidenziazione e UI cronologia & GQ & 18 & 2 & 0 & 20 \\
+T4.3 & Sezione educativa, Just-in-Time Learning e feedback & GQ & 16 & 2 & 2 & 20 \\
+\rowcolor{rigawp}\textbf{WP5} & \textbf{Sicurezza, Validazione e Chiusura} & \textbf{Team} & \textbf{12} & \textbf{22} & \textbf{24} & \textbf{58} \\
+T5.1 & Hardening (TLS, rate limit, env vars), CI e load test & SA & 2 & 14 & 2 & 18 \\
+T5.2 & Validazione AI/XAI (Recall, FPR, fedeltà) e seed & FD & 0 & 2 & 16 & 18 \\
+T5.3 & Test usabilità (SUS, WCAG AA), bug fix e rilascio v1.0 & GQ & 10 & 6 & 6 & 22 \\
+\midrule
+\textbf{Tot.} & \textbf{Totale Bottom-Up (1,78 PM; 0,59 PM/persona)} & \textbf{Team} & \textbf{90} & \textbf{90} & \textbf{90} & \textbf{270} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ------------------------------------------------------------------------------------- 3
+\subsection{Confronto tra Modello Top-Down e Bottom-Up}
+
+Il confronto tra due tecniche indipendenti consente di verificare la coerenza della pianificazione (Tabella~\ref{tab:confronto-stime}).
+
+\begin{table}[H]
+\centering
+\caption{Confronto sintetico tra stima top-down e stima bottom-up (*tariffa figurativa 6.000~€/PM; costi vivi effettivi = 0~€ grazie al software open source).}
+\label{tab:confronto-stime}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{P{5.2cm} P{4.3cm} R{1.8cm} R{1.0cm} R{1.9cm}}
+\toprule
+\testa{Modello di stima} & \testa{Base di calcolo} & \testa{Effort} & \testa{Ore} & \testa{Costo rif.*} \\
+\midrule
+Top-Down (COCOMO II App. Comp.) & 63 AP, 30\% riuso, PROD 25 & 1,76 PM & 268 h & 10.560~€ \\
+Bottom-Up (WBS per attività) & 5 WP, 13 task di codice & 1,78 PM & 270 h & 10.680~€ \\
+\midrule
+\textbf{Scostamento tra i modelli} & & \textbf{+0,02 PM} & \textbf{+2 h} & \textbf{+1,1\%} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Lo scarto tra i due modelli è minimo (+1,1\%), confermando che il piano di 1 mese è sostenibile con 3 persone, a patto di mantenere un elevato riuso di librerie open source e di dare priorità ai 13 requisiti funzionali obbligatori. A fine progetto l'accuratezza delle stime sarà verificata a consuntivo tramite gli indici MRE, MMRE ($\le$ 0,25) e PRED(25) ($\ge$ 75\%).
+
+% ------------------------------------------------------------------------------------- 4
+\subsection{Distribuzione Settimanale e Diagramma di Gantt}
+
+Il mese di sviluppo si articola in 5 finestre settimanali dal \textbf{30 novembre al 31 dicembre 2026}. Le settimane \textbf{S1--S3} coprono avvio tecnico e sviluppo del codice principale; le settimane \textbf{S4--S5} (21--31 dicembre) costituiscono la \textbf{proiezione di chiusura} dedicata a completamento funzionale, sicurezza, validazione e rilascio \textbf{v1.0}.
+
+\subsubsection{Carico settimanale per componente}
+
+\begin{table}[H]
+\centering
+\caption{Distribuzione settimanale delle ore pianificate fino al 31 dicembre 2026.}
+\label{tab:carico-settimanale}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{P{0.85cm} P{7.95cm} R{1.25cm} R{1.15cm} R{1.15cm} R{1.7cm}}
+\toprule
+\testa{Sett.} & \testa{Periodo (2026)} & \testa{GQ (h)} & \testa{SA (h)} & \testa{FD (h)} & \testa{Totale (h)} \\
+\midrule
+S1 & 30 nov -- 6 dic (Setup tecnico e architettura) & 18 & 22 & 20 & 60 \\
+S2 & 7 dic -- 13 dic (Sviluppo core parallelo) & 22 & 22 & 22 & 66 \\
+S3 & 14 dic -- 20 dic (XAI, cronologia e vista risultati) & 22 & 22 & 22 & 66 \\
+\rowcolor{proiezione}S4 & 21 dic -- 27 dic (Proiezione: Hub, sicurezza, test AI) & 18 & 16 & 16 & 50 \\
+\rowcolor{proiezione}S5 & 28 dic -- 31 dic (Proiezione chiusura: usabilità e v1.0) & 10 & 8 & 10 & 28 \\
+\midrule
+\textbf{Tot.} & \textbf{Intero mese (media 20,0 h/sett a persona)} & \textbf{90} & \textbf{90} & \textbf{90} & \textbf{270} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{Descrizione operativa delle settimane}
+
+\begin{itemize}
+  \item \textbf{S1 (30 nov -- 6 dic) -- Avvio e architettura:} Silvestro definisce i contratti API REST, lo schema del database GDPR e la pipeline Git/CI, avviando gli endpoint base; Giacomo prepara i wireframe responsive; Francesco raccoglie i dataset pubblici e imposta il \emph{temporal split}.
+  \item \textbf{S2 (7 -- 13 dic) -- Sviluppo core in parallelo:} Silvestro completa validazione, anti-SSRF, sessioni e avvia la cronologia; Francesco addestra i classificatori URL (ML/DL), NLP e la fusione 0--100; Giacomo costruisce l'interfaccia principale di analisi e la collega alle API.
+  \item \textbf{S3 (14 -- 20 dic) -- Motore XAI e cronologia completa:} Silvestro conclude filtri, cache preventiva e retention GDPR a 90 giorni; Francesco implementa il motore XAI, il mascheramento PII, l'integrazione LLM asincrona e il fallback a template; Giacomo realizza la vista XAI con evidenziazione grafica e la UI della cronologia.
+  \item \textbf{S4 (21 -- 27 dic) -- Proiezione di chiusura (Feature Freeze e test):} Giacomo completa la sezione educativa, il \emph{Just-in-Time Learning} e il modulo feedback; Silvestro esegue hardening di sicurezza (HTTPS/TLS, rate limiting, variabili d'ambiente) e test di carico ($P_{95} \le 3$~s, 10 utenti concorrenti); Francesco avvia la validazione sperimentale dei modelli (Recall $\ge$ 90\%, FPR $\le$ 5\%, fedeltà $\ge$ 90\%).
+  \item \textbf{S5 (28 -- 31 dic) -- Chiusura finale e rilascio v1.0:} Giacomo svolge i test di usabilità (SUS $\ge$ 68) e accessibilità WCAG 2.1 AA cross-browser; Francesco chiude la documentazione di riproducibilità (dataset, seed, versioni); Silvestro congela la build in CI. Il team risolve gli ultimi bug e rilascia \textbf{URLearn v1.0} entro il 31 dicembre.
+\end{itemize}
+
+\subsubsection{Diagramma di Gantt (30 novembre -- 31 dicembre 2026)}
+
+\begin{table}[H]
+\centering
+\caption{Diagramma di Gantt del mese di sviluppo (S1--S5). *Le colonne S4--S5 evidenziano la proiezione di chiusura fino al 31 dicembre 2026. Colori: verde petrolio = Giacomo Quaratino (GQ); ocra = Silvestro Adorante (SA); rosso mattone = Francesco Dibari (FD).}
+\label{tab:gantt}
+\input{figure/gantt}
+\end{table}
+% =====================================================================================
+% FINE DEL DOCUMENTO DEL GRUPPO
+% =====================================================================================

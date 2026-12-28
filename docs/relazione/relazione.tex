@@ -1,0 +1,149 @@
+% URLearn - Relazione finale
+% Si compila con pdflatex (tre volte: indice, riferimenti, segnalibri):  pdflatex relazione.tex
+% Usa solo pacchetti LaTeX standard; i diagrammi e i grafici sono disegnati con TikZ e pgfplots.
+\documentclass[11pt,a4paper,oneside]{report}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{textcomp}
+\usepackage[italian]{babel}
+\usepackage{tgpagella}
+\usepackage[scale=0.92]{tgheros}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage[a4paper,top=2.5cm,bottom=2.5cm,left=2.6cm,right=2.6cm,headheight=15pt]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage[table]{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,babel,positioning,shapes.geometric,fit,calc}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usepgfplotslibrary{groupplots}
+\usepackage{array,booktabs,xltabular}
+\usepackage{enumitem}
+\usepackage{etoolbox}
+\usepackage{float}
+\usepackage{placeins}
+\usepackage{needspace}
+\usepackage{pifont}
+\usepackage[font=small,labelfont=bf,skip=6pt]{caption}
+\usepackage{listings}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{xurl}
+\usepackage{hyperref}
+
+% ------------------------------------------------------------------ Dati della relazione
+\newcommand{\versione}{1.0.0}
+\newcommand{\repository}{https://github.com/Silvestro06/URLearn}
+
+% ------------------------------------------------------------------ Colori
+\definecolor{marchio}{HTML}{7E0A57}     % il fucsia scuro dell'interfaccia di URLearn
+\definecolor{inchiostro}{HTML}{1F2328}
+\definecolor{tenue}{HTML}{59636E}
+\definecolor{bordo}{HTML}{6E7781}
+\definecolor{griglia}{HTML}{AFB8C1}
+\definecolor{accento}{HTML}{7E0A57}
+\definecolor{tinta}{HTML}{EEF3F8}
+\definecolor{sfondocodice}{HTML}{F6F7F9}
+% Colori delle tabelle nel documento sulla stima dei costi (gli stessi dell'originale)
+\definecolor{rigawp}{HTML}{ECF1F7}
+\definecolor{proiezione}{HTML}{FDF5E8}
+\definecolor{ganttblu}{HTML}{1B365D}
+\definecolor{ganttmattone}{HTML}{823026}
+\definecolor{ganttgq}{HTML}{0D7377}
+\definecolor{ganttsa}{HTML}{B87D1C}
+\definecolor{ganttfd}{HTML}{B04438}
+
+\hypersetup{colorlinks=true, linkcolor=marchio, urlcolor=marchio, citecolor=marchio,
+  pdftitle={URLearn: una web app con intelligenza artificiale spiegabile per riconoscere il phishing},
+  pdfauthor={Silvestro Adorante, Francesco Dibari, Giacomo Quaratino},
+  pdfsubject={Relazione finale di progetto - Ingegneria del Software},
+  pdflang={it-IT}, bookmarksnumbered=true, bookmarksdepth=3}
+
+% ------------------------------------------------------------------ Titoli, testatine, spazi
+\titleformat{\chapter}[hang]{\sffamily\bfseries\LARGE\color{marchio}}{\thechapter}{0.7em}{}
+\titlespacing*{\chapter}{0pt}{-14pt}{16pt}
+\titleformat{\section}{\sffamily\bfseries\large\color{inchiostro}}{\thesection}{0.6em}{}
+\titlespacing*{\section}{0pt}{16pt plus 3pt minus 2pt}{6pt}
+\titleformat{\subsection}{\sffamily\bfseries\normalsize\color{inchiostro}}{\thesubsection}{0.6em}{}
+\titlespacing*{\subsection}{0pt}{12pt plus 2pt minus 2pt}{4pt}
+\setcounter{secnumdepth}{3}
+\titleformat{\subsubsection}{\sffamily\bfseries\small\color{inchiostro}}{\thesubsubsection}{0.6em}{}
+\titlespacing*{\subsubsection}{0pt}{10pt plus 2pt minus 2pt}{3pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\chaptermark}[1]{\markboth{\thechapter\quad #1}{}}
+\fancyhead[L]{\footnotesize\sffamily\color{tenue}\nouppercase{\leftmark}}
+\fancyfoot[C]{\footnotesize\sffamily\thepage}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\footnotesize\sffamily\thepage}}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{3em}
+\setlist{itemsep=3pt, topsep=4pt, parsep=0pt, leftmargin=1.5em}
+\renewcommand{\floatpagefraction}{0.55}
+\makeatletter\setlength{\@fptop}{0pt}\makeatother   % una figura da sola nella pagina sta in alto
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\textfraction}{0.08}
+\clubpenalty=8000 \widowpenalty=8000
+
+% ------------------------------------------------------------------ Tabelle
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\renewcommand{\arraystretch}{1.22}
+\setlength{\LTpre}{6pt}
+\setlength{\LTpost}{8pt}
+\AtBeginEnvironment{xltabular}{\small}
+\AtBeginEnvironment{tabular}{\small}
+\newcommand{\testa}[1]{\textbf{#1}}
+
+% Esito di un requisito: simbolo e parola, mai solo il colore
+\newcommand{\esitook}{\textcolor[HTML]{006C10}{\ding{51}}~Soddisfatto}
+\newcommand{\esitoparte}{\textcolor[HTML]{8A5A00}{\ding{108}}~In parte}
+\newcommand{\esitono}{\textcolor[HTML]{A4161A}{\ding{55}}~Non raggiunto}
+\newcommand{\esitoassente}{\textcolor{tenue}{\ding{109}}~Non affrontato}
+
+% ------------------------------------------------------------------ Codice
+\lstset{basicstyle=\ttfamily\footnotesize, backgroundcolor=\color{sfondocodice}, frame=none,
+  xleftmargin=8pt, xrightmargin=8pt, aboveskip=8pt, belowskip=8pt, columns=fullflexible, keepspaces=true,
+  breaklines=true, showstringspaces=false, upquote=true, framesep=6pt,
+  literate={à}{{\`a}}1 {è}{{\`e}}1 {é}{{\'e}}1 {ì}{{\`i}}1 {ò}{{\`o}}1 {ù}{{\`u}}1 {È}{{\`E}}1
+           {«}{{\guillemotleft}}1 {»}{{\guillemotright}}1 {–}{{--}}1 {→}{{$\rightarrow$}}1}
+\newcommand{\codice}[1]{\texttt{#1}}
+
+% I diagrammi UML usano Latin Modern Sans, il carattere con cui sono state calcolate le larghezze dei testi
+\newcommand{\diagramma}[2][\textwidth]{{\renewcommand{\sfdefault}{lmss}\resizebox{#1}{!}{\input{figure/#2}}}}
+
+% ------------------------------------------------------------------ Documenti del gruppo riportati per intero
+% Un requisito: titolo in grassetto e testo di seguito
+\newcommand{\requisito}[1]{\par\textbf{#1}}
+% I titoletti senza numero del documento sui diagrammi UML (presenti nei segnalibri del PDF)
+\newcommand{\titolettouml}[2][2.5cm]{\needspace{#1}\subsubsection*{#2}\phantomsection\addcontentsline{toc}{subsubsection}{#2}}
+\newcommand{\titolinouml}[1]{\needspace{4\baselineskip}\medskip\noindent{\sffamily\bfseries\footnotesize\color{tenue}#1}\par\nopagebreak[4]}
+% Le figure UML mantengono i numeri del documento: 1, 2a, 2b, 3a, 3b diventano 4.1, 4.2a, 4.2b, 4.3a, 4.3b
+\newcommand{\numerofigura}[1]{\renewcommand{\thefigure}{\thechapter.#1}\renewcommand{\theHfigure}{\thechapter.#1}}
+% Una tabella senza didascalia non ha numero: serve solo un'ancora diversa da quelle delle tabelle numerate
+\newcounter{libera}
+\newcommand{\tabellalibera}{\stepcounter{libera}\renewcommand{\theHtable}{libera.\arabic{libera}}}
+
+\begin{document}
+\frenchspacing
+\pagenumbering{roman}
+\input{capitoli/00_frontespizio}
+{\setlength{\parskip}{0pt}\tableofcontents}
+\clearpage
+\pagenumbering{arabic}
+\input{capitoli/01_introduzione}
+\input{capitoli/02_stato_arte}
+\input{capitoli/03_metodologia}
+\input{capitoli/04_architettura}
+\input{capitoli/05_implementazione}
+\input{capitoli/06_validazione}
+\input{capitoli/07_conclusioni}
+\input{capitoli/08_bibliografia}
+\end{document}

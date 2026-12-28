@@ -18,7 +18,7 @@ from backend.schemas import RichiestaAnalisi
 # ---------------------------------------------------------------- Intestazioni HTTP
 
 def test_ogni_pagina_ha_la_politica_dei_contenuti():
-    for percorso in ("/", "/index.html", "/cronologia.html", "/api/history", "/api/analyses/3"):
+    for percorso in ("/", "/index.html", "/analizza.html", "/cronologia.html", "/api/history", "/api/analyses/3"):
         intestazioni = sicurezza.intestazioni_sicurezza(percorso)
         assert "default-src 'self'" in intestazioni["Content-Security-Policy"]
         assert intestazioni["X-Content-Type-Options"] == "nosniff"
@@ -33,7 +33,11 @@ def test_la_documentazione_delle_api_resta_leggibile():          # RNF-22
 
 def test_le_risposte_delle_api_non_finiscono_nella_cache():      # la cronologia è personale
     assert sicurezza.intestazioni_sicurezza("/api/history")["Cache-Control"] == "no-store"
-    assert "Cache-Control" not in sicurezza.intestazioni_sicurezza("/css/style.css")
+
+
+def test_dopo_un_aggiornamento_il_browser_non_usa_i_file_vecchi():
+    for percorso in ("/", "/analizza.html", "/css/style.css", "/js/comune.js", "/data/impara.json"):
+        assert sicurezza.intestazioni_sicurezza(percorso)["Cache-Control"] == "no-cache"   # "chiedi se è cambiato"
 
 
 def test_le_pagine_non_hanno_script_o_stili_scritti_dentro_l_html():

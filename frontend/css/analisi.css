@@ -1,0 +1,353 @@
+/* Il modulo della pagina Analizza e il risultato (usato anche dalla Cronologia). */
+
+/* ---------- Riquadri ---------- */
+.pannello {
+  padding: clamp(1.1rem, 2vw, 1.9rem);
+  border-radius: 1.1rem;
+  background: var(--bianco);
+}
+.fascia-analizza { background: var(--mandarino); }
+
+/* ---------- Il banco di lavoro: modulo a sinistra, prove e cronologia a destra ---------- */
+.pagina-analizza { background: var(--mandarino); }
+.banco {
+  display: grid;
+  grid-template-columns: minmax(0, 1.9fr) minmax(18rem, 1fr);
+  gap: 1.25rem clamp(1.25rem, 2.5vw, 2.5rem);
+  padding-block: clamp(0.75rem, 2vh, 2rem) clamp(2rem, 5vh, 4rem);
+}
+.banco-titolo { grid-column: 1 / -1; }
+.banco-titolo p { margin-top: 0.5rem; font-size: 1.15em; }
+.banco-lato { display: grid; gap: 1.25rem; align-content: start; }
+
+.modulo { display: flex; flex-direction: column; gap: 1.4rem; min-width: 0; }
+.campo label { display: flex; align-items: center; gap: 0.5rem; font-size: 1.2em; font-weight: 800; }
+.campo label .icona { color: var(--arancio-scuro); }
+.aiuto { color: var(--notte-tenue); }
+.campo textarea, .campo input {
+  width: 100%;
+  margin-top: 0.5rem;
+  padding: 0.85rem 1rem;
+  border: 2px solid var(--bordo);
+  border-radius: 0.75rem;
+  background: var(--bianco);
+  color: inherit;
+  font: inherit;
+}
+.campo textarea { min-height: clamp(9rem, 24vh, 17rem); resize: vertical; line-height: 1.55; }
+.campo input { font-family: var(--indirizzi); }
+/* Il campo in cui stai scrivendo si accende: si capisce subito dove si è */
+.campo textarea:focus, .campo input:focus {
+  outline: 3px solid var(--notte);
+  outline-offset: 0;
+  box-shadow: none;
+  border-color: var(--notte);
+  background: #fffaf5;
+}
+.modulo-fondo { display: flex; flex-wrap: wrap; align-items: center; gap: 0.9rem 1.5rem; }
+.modulo-fondo .bottone { min-width: min(100%, 13rem); }
+.nota-privacy { flex: 1 1 min(100%, 16rem); display: flex; align-items: center; gap: 0.6rem; font-size: 0.95em; color: var(--notte-tenue); }
+.nota-privacy .icona { width: 1.7em; height: 1.7em; color: var(--acqua); }
+
+.esempi h2, .recenti h2 { font-size: 1.3rem; }
+.esempi p, #recenti-vuote { margin: 0.25rem 0 0.9rem; }
+.esempi { background: var(--sole); }
+.esempi-pulsanti { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+
+/* Il pulsante della cronologia */
+.bottone-cronologia { background: var(--notte); }
+.recenti .bottone-cronologia { width: 100%; }
+.contatore {
+  min-width: 1.9em;
+  padding: 0.1em 0.5em;
+  border-radius: 1em;
+  background: var(--sole);
+  color: var(--notte);
+  font-weight: 800;
+}
+#recenti { display: grid; gap: 0.6rem; margin: 0.8rem 0 1rem; }
+#recenti:empty { display: none; }
+
+/* ---------- Una voce della cronologia (qui e nella pagina Cronologia) ---------- */
+.voce {
+  display: grid;
+  gap: 0.3rem;
+  padding: 0.75rem 0.9rem;
+  border: 2px solid var(--linea);
+  border-radius: 0.8rem;
+  background: var(--bianco);
+  color: var(--notte);
+  text-decoration: none;
+}
+.voce:hover { border-color: var(--notte); }
+.voce-riga { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.25rem 0.75rem; }
+.voce-quando { font-size: 0.92em; color: var(--notte-tenue); }
+.voce-contenuto {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;        /* al massimo due righe */
+  overflow: hidden;
+  line-height: 1.4;
+}
+
+/* Etichetta del verdetto: colore, icona e parola */
+.etichetta-verdetto {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  padding: 0.12em 0.6em 0.12em 0.45em;
+  border-radius: 0.45em;
+  font-weight: 750;
+}
+.etichetta-verdetto .icona { width: 1.05em; height: 1.05em; }
+.etichetta-verdetto.verdetto-sicuro { background: var(--sicuro); color: var(--bianco); }
+.etichetta-verdetto.verdetto-sospetto { background: var(--sospetto); color: var(--notte); }
+.etichetta-verdetto.verdetto-pericoloso { background: var(--pericoloso); color: var(--bianco); }
+
+/* =====================================================================================
+   IL RISULTATO
+   ===================================================================================== */
+.fascia-bassa .azioni { justify-content: space-between; padding-block: 0.25rem 1.1rem; }
+#vista-risultato { background: var(--pesca); padding-bottom: 3rem; }
+.risultato { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(1rem, 1.6vw, 1.5rem); padding-top: clamp(1rem, 1.6vw, 1.5rem); }
+.risultato .pannello .titolo-sezione { margin-bottom: 0.7rem; }
+
+.avviso-cronologia {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  margin-top: 1.25rem;
+  padding: 0.9rem 1.25rem;
+  border-radius: 1.1rem;
+  background: var(--sole);
+  font-weight: 650;
+}
+
+/* Le righe si dividono in colonne quando il RIQUADRO è largo abbastanza (non la finestra):
+   così lo stesso risultato si adatta sia alla pagina Analizza sia alla Cronologia */
+.risultato, #dettaglio { container-type: inline-size; }
+.riga-verdetto, .riga-scelte { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(1rem, 1.6vw, 1.5rem); }
+@container (min-width: 46rem) {
+  .riga-verdetto { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); }
+  .riga-scelte { grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr); }
+}
+
+/* ---------- Verdetto ---------- */
+.verdetto-pannello { color: var(--bianco); }
+.verdetto-pannello.verdetto-sicuro { background: var(--sicuro); }
+.verdetto-pannello.verdetto-sospetto { background: var(--sospetto); color: var(--notte); }
+.verdetto-pannello.verdetto-pericoloso { background: var(--pericoloso); }
+.verdetto-testa { display: flex; align-items: center; gap: 0.7rem; }
+.verdetto-testa { font-size: min(9.5cqw, 3.2rem); }      /* cqw: percentuale della larghezza del riquadro */
+.verdetto-testa .titolone { font-size: 1em; }
+.verdetto-icona { width: 1.2em; height: 1.2em; }
+@container (min-width: 46rem) { .verdetto-testa { font-size: clamp(1.8rem, 3.9cqw, 3.4rem); } }
+.verdetto-frase { margin-top: 0.6rem; font-size: 1.15em; font-weight: 650; }
+.verdetto-punteggio { margin-top: 0.9rem; font-size: 1.15em; }
+.verdetto-punteggio strong { font-family: var(--titoli); font-size: 1.7em; font-weight: 400; }
+.verdetto-stima { margin-top: 0.9rem; font-size: 0.95em; }
+.verdetto-stima a { color: inherit; font-weight: 700; }
+
+.scala { container-type: inline-size; margin-top: 0.4rem; padding: 1.15rem 0.9rem 0.55rem; border-radius: 0.8rem; background: var(--bianco); color: var(--notte); }
+.scala-barra { position: relative; display: flex; gap: 3px; height: 0.8rem; }
+.zona { border-radius: 0.2rem; }
+.zona-sicuro { width: 40%; background: var(--sicuro); }
+.zona-sospetto { width: 30%; background: var(--sospetto); }
+.zona-pericoloso { width: 30%; background: var(--pericoloso); }
+.scala-segno { /* il segnaposto sul punteggio ottenuto */
+  position: absolute;
+  top: -0.75rem;
+  width: 0;
+  height: 0;
+  margin-left: -0.55rem;
+  border: 0.55rem solid transparent;
+  border-top: 0.8rem solid var(--notte);
+  border-bottom: 0;
+}
+.scala-nomi { display: flex; margin-top: 0.35rem; font-size: min(0.88em, 6cqw); font-weight: 700; }
+.scala-nomi span:nth-child(1) { width: 40%; }
+.scala-nomi span:nth-child(2) { width: 30%; text-align: center; }
+.scala-nomi span:nth-child(3) { width: 30%; text-align: right; }
+
+/* ---------- In parole semplici ---------- */
+.assistente { display: flex; flex-direction: column; }
+.assistente-testo { font-size: clamp(1.2rem, 1.05rem + 0.6vw, 1.55rem); line-height: 1.4; font-weight: 550; }
+.assistente-consiglio {
+  display: flex;
+  gap: 0.7rem;
+  margin-top: 1rem;
+  padding: 0.85rem 1rem;
+  border-radius: 0.8rem;
+  background: var(--acqua-chiara);
+  color: #06423d;
+  font-weight: 650;
+}
+.assistente-consiglio .icona { width: 1.7em; height: 1.7em; }
+.assistente-consiglio span, .assistente-fonte span { min-width: 0; }
+.assistente-fonte { display: flex; gap: 0.55rem; margin-top: auto; padding-top: 1rem; font-size: 0.93em; color: var(--notte-tenue); }
+/* Puntini mentre l'assistente scrive (fermi per chi preferisce meno movimento) */
+.in-attesa::after { content: "…"; display: inline-block; overflow: hidden; width: 0; vertical-align: bottom; animation: puntini 1.2s steps(4, end) infinite; }
+@keyframes puntini { to { width: 1.2em; } }
+@media (prefers-reduced-motion: reduce) { .in-attesa::after { width: auto; } }
+
+/* ---------- Che cosa fare adesso ---------- */
+.azioni-pannello { background: var(--acqua-chiara); }
+.azioni-elenco { display: grid; gap: 0.85rem; padding: 0; list-style: none; counter-reset: passo; }
+.azioni-elenco li { position: relative; padding-left: 2.9rem; counter-increment: passo; }
+.azioni-elenco li::before {
+  content: counter(passo);
+  position: absolute;
+  left: 0;
+  top: 0.1rem;
+  display: grid;
+  place-items: center;
+  width: 2.1rem;
+  height: 2.1rem;
+  border-radius: 50%;
+  background: var(--acqua);
+  color: var(--bianco);
+  font-weight: 800;
+}
+.azioni-elenco a { color: #06423d; font-weight: 700; }
+
+/* ---------- Impara il trucco usato qui: la scelta più evidente dopo il verdetto ---------- */
+.impara-pannello { container-type: inline-size; background: var(--fucsia); color: var(--bianco); }
+.impara-titolo { font-family: var(--titoli); font-weight: 400; font-size: clamp(1.5rem, 1.1rem + 1.3vw, 2.2rem); line-height: 1.1; }
+.impara-frase { margin: 0.4rem 0 1.1rem; font-size: 1.08em; }
+.impara-lezioni { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.9rem; }
+.impara-lezione { display: flex; align-items: center; gap: 1rem; min-width: 0; padding: 0.8rem; border-radius: 0.9rem; background: var(--fucsia-scuro); }
+.impara-lezione > div { min-width: 0; }
+.impara-lezione h3, .impara-lezione h4 { margin-bottom: 0.5rem; font-size: 1.08rem; }
+.impara-disegno { flex: none; width: clamp(3.5rem, 24cqw, 6.5rem); height: auto; border-radius: 0.6rem; }
+/* La lezione più importante: disegno grande e pulsante giallo */
+.impara-principale { flex-direction: column; align-items: flex-start; gap: 1rem; padding: 0; background: none; }
+.impara-principale h3, .impara-principale h4 { font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.55rem); }
+.impara-principale p { margin-bottom: 1rem; }
+.impara-principale .impara-disegno { width: min(100%, 17rem); border-radius: 1rem; }
+@container (min-width: 28rem) {
+  .impara-principale { flex-direction: row; align-items: center; gap: 1.5rem; }
+  .impara-principale .impara-disegno { width: 36cqw; max-width: 17rem; }
+}
+@container (min-width: 40rem) {
+  .impara-lezioni { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .impara-principale, .impara-lezione:nth-child(2):last-child { grid-column: 1 / -1; }
+}
+
+/* =====================================================================================
+   PERCHÉ: ogni pezzo evidenziato e la sua scheda hanno lo stesso colore e lo stesso numero
+   ===================================================================================== */
+.blocco-perche { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(1rem, 1.6vw, 1.5rem); margin-top: 0.75rem; }
+.blocco-perche-testa p { margin-top: 0.2rem; }
+.avviso-privacy { display: flex; align-items: center; gap: 0.6rem; font-weight: 650; }
+.avviso-privacy .icona { color: var(--acqua); width: 1.7em; height: 1.7em; }
+
+.perche { border-radius: 1.1rem; background: var(--bianco); overflow: clip; }
+.perche-testa {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem 0.7rem;
+  padding: 0.95rem clamp(1.1rem, 2vw, 1.9rem);
+  background: var(--notte);
+  color: var(--bianco);
+}
+.perche-testa .icona { color: var(--sole); width: 1.6em; height: 1.6em; }
+.perche-testa h3, .perche-testa h4 { font-size: 1.25rem; }
+.perche-rischio { margin-left: auto; font-size: 0.97em; }
+.perche-corpo { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.1rem; padding: clamp(1.1rem, 2vw, 1.9rem); }
+.perche-quadro { padding: 1.1rem 1.25rem; border: 2px solid var(--linea); border-radius: 1rem; background: #fffaf5; }
+.evidenziato { line-height: 2.15; font-size: clamp(1.1em, 1em + 0.4vw, 1.35em); overflow-wrap: anywhere; }
+.evidenziato.messaggio { white-space: pre-wrap; }     /* mantiene gli "a capo" del messaggio */
+
+/* Gli otto colori: --chiara è lo sfondo del pezzo, --forte il colore del numero e dei bordi */
+.tinta-1 { --chiara: #ffdf7a; --forte: #7d4e00; }
+.tinta-2 { --chiara: #ffc6a1; --forte: #a13c00; }
+.tinta-3 { --chiara: #ffc2de; --forte: #a80f63; }
+.tinta-4 { --chiara: #bdeee0; --forte: #0a6256; }
+.tinta-5 { --chiara: #e0cbff; --forte: #6526a3; }
+.tinta-6 { --chiara: #c3e2ff; --forte: #0b538a; }
+.tinta-7 { --chiara: #dbeea0; --forte: #4a6100; }
+.tinta-8 { --chiara: #ffbdb2; --forte: #a81d0c; }
+.linea-1 { --linea-sotto: #b87400; }
+.linea-2 { --linea-sotto: #d95300; }
+.linea-3 { --linea-sotto: #d41a80; }
+.linea-4 { --linea-sotto: #0b8a79; }
+.linea-5 { --linea-sotto: #8a3fd1; }
+.linea-6 { --linea-sotto: #1478c4; }
+.linea-7 { --linea-sotto: #6d8f00; }
+.linea-8 { --linea-sotto: #d92c17; }
+
+mark.ev {
+  padding: 0.16em 0.12em;
+  border-radius: 0.3em;
+  background: var(--chiara, transparent);
+  color: inherit;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+mark.con-linea { border-bottom: 4px solid var(--linea-sotto); border-radius: 0.3em 0.3em 0 0; }
+mark.acceso { outline: 3px solid var(--notte); outline-offset: 1px; }
+
+.numero {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.6em;
+  height: 1.6em;
+  margin-right: 0.25em;
+  padding-inline: 0.3em;
+  border-radius: 0.8em;
+  background: var(--forte);
+  color: var(--bianco);
+  font-family: var(--testo);
+  font-size: 0.82em;
+  font-weight: 800;
+  line-height: 1;
+  text-decoration: none;
+  vertical-align: 0.08em;
+}
+
+/* Le schede si affiancano: quante stanno su una riga lo decide lo spazio disponibile */
+.motivi { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 18.5rem), 1fr)); gap: 0.95rem; padding: 0; list-style: none; }
+.motivo {
+  display: flex;
+  flex-direction: column;
+  padding: 0 1rem 0.75rem;
+  border: 2px solid var(--forte);
+  border-radius: 0.9rem;
+  overflow: clip;
+  background: var(--bianco);
+}
+.motivo.acceso { box-shadow: 0 0 0 3px var(--forte); }
+.motivo:focus { box-shadow: 0 0 0 4px var(--forte) !important; }
+.motivo-testa { display: flex; align-items: baseline; gap: 0.35rem; margin: 0 -1rem 0.6rem; padding: 0.5rem 1rem; background: var(--chiara); }
+.motivo-testa .numero { font-size: 1em; flex: none; }
+.motivo-testa h4, .motivo-testa h5 { font-size: 1.05em; font-weight: 750; overflow-wrap: anywhere; }
+.motivo-lezione { display: flex; align-items: flex-start; gap: 0.45rem; margin-top: auto; padding: 0.7rem 0 0.2rem; color: var(--fucsia); font-weight: 750; }
+.nessun-segnale { display: flex; align-items: center; gap: 0.6rem; color: var(--sicuro); font-weight: 750; }
+
+/* ---------- I fattori del modello ---------- */
+.fattori-riquadro { margin: 0 clamp(1.1rem, 2vw, 1.9rem) clamp(1.1rem, 2vw, 1.9rem); padding: 1.1rem 1.25rem; border-radius: 1rem; background: var(--pesca); }
+.fattori-riquadro h4, .fattori-riquadro h5 { font-size: 1.08em; font-weight: 750; }
+.fattori-legenda { color: var(--notte-tenue); }
+.fattori { display: grid; gap: 0.9rem; margin-top: 0.9rem; padding: 0; list-style: none; }
+.fattori li { display: grid; gap: 0.25rem 1.25rem; align-items: center; }
+.fattore-asse { position: relative; height: 0.75rem; border-radius: 0.2rem; background: linear-gradient(var(--notte), var(--notte)) center / 2px 100% no-repeat, var(--pesca-forte); }
+.fattore-barra { position: absolute; top: 0; bottom: 0; }
+.fattore-barra.aumenta { left: 50%; border-radius: 0 0.25rem 0.25rem 0; background: var(--pericoloso); }
+.fattore-barra.riduce { right: 50%; border-radius: 0.25rem 0 0 0.25rem; background: var(--sicuro); }
+.fattore-effetto { font-size: 0.93em; font-weight: 650; }
+@container (min-width: 46rem) { .fattori li { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 0.9fr); } }
+
+.come-si-arriva { display: flex; gap: 0.7rem; color: var(--notte-tenue); }
+
+/* ---------- Finestre strette ---------- */
+@media (max-width: 62rem) {
+  .banco { grid-template-columns: minmax(0, 1fr); }
+  .banco-lato { grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); }
+}
+@media (max-width: 34rem) {
+  .modulo-fondo .bottone { width: 100%; }
+  .perche-rischio { margin-left: 0; flex-basis: 100%; }
+}

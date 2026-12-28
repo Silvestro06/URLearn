@@ -53,6 +53,10 @@ def intestazioni_sicurezza(percorso: str) -> dict[str, str]:
         intestazioni["Content-Security-Policy"] = POLITICA_CONTENUTI
     if percorso.startswith("/api/"):
         intestazioni["Cache-Control"] = "no-store"   # la cronologia è personale: niente copie salvate dal browser
+    else:
+        # Pagine, stili e disegni: il browser può tenerne una copia, ma prima di usarla ci chiede se è cambiata
+        # (la risposta "è uguale" è di pochi byte). Così, dopo un aggiornamento, nessuno vede ancora il sito vecchio.
+        intestazioni["Cache-Control"] = "no-cache"
     return intestazioni
 
 

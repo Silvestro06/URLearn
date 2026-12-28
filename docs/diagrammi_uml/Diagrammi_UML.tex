@@ -1,0 +1,1130 @@
+% URLearn – Diagrammi UML
+% Si compila con pdflatex (due volte, per i segnalibri del PDF). Usa solo pacchetti LaTeX standard:
+% i diagrammi sono disegnati con TikZ, senza immagini esterne.
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+% Italiano se è installato babel-italian (TeX Live completo e MiKTeX lo hanno); altrimenti inglese con i nomi tradotti
+\IfFileExists{italian.ldf}{%
+  \usepackage[italian]{babel}%
+}{%
+  \usepackage[english]{babel}%
+  \addto\captionsenglish{\renewcommand{\figurename}{Figura}\renewcommand{\tablename}{Tabella}%
+    \renewcommand{\contentsname}{Indice}}%
+}
+\usepackage[a4paper,margin=2cm]{geometry}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,babel}
+\usepackage{array,booktabs,xltabular}
+\usepackage{enumitem}
+\usepackage{etoolbox}
+\usepackage{float}
+\usepackage{needspace}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{hyperref}
+
+% Colori dei diagrammi (gli stessi del documento originale, in versione per la stampa)
+\definecolor{inchiostro}{HTML}{1F2328}
+\definecolor{tenue}{HTML}{59636E}
+\definecolor{bordo}{HTML}{6E7781}
+\definecolor{griglia}{HTML}{AFB8C1}
+\definecolor{accento}{HTML}{2F6FDB}
+\definecolor{tinta}{HTML}{EEF3F8}
+
+\hypersetup{colorlinks=true, linkcolor=accento, urlcolor=accento,
+  pdftitle={URLearn – Diagrammi UML}, pdfauthor={Giacomo Quaratino}}
+
+% Colonne delle tabelle: testo allineato a sinistra, a capo automatico
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\renewcommand{\arraystretch}{1.25}
+\setlength{\LTpre}{6pt}
+\setlength{\LTpost}{6pt}
+
+\frenchspacing
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{6em}
+\tolerance=1000
+\setlength{\parskip}{5pt plus 1pt}
+\setlist{itemsep=2pt, topsep=3pt, parsep=0pt}
+\AtBeginEnvironment{xltabular}{\small}
+
+\title{URLearn -- Diagrammi UML}
+\author{Giacomo Quaratino}
+\date{11 dicembre 2026, aggiornato il 23 dicembre 2026}
+
+\begin{document}
+\maketitle
+
+UML (\emph{Unified Modeling Language}) è un linguaggio grafico standard per descrivere un software. Ogni tipo di diagramma risponde a una domanda diversa:
+
+\begin{xltabular}{\textwidth}{P{2.3cm} Y Y}
+\toprule
+\textbf{Diagramma} & \textbf{Domanda a cui risponde} & \textbf{Tipo di vista} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Diagramma} & \textbf{Domanda a cui risponde} & \textbf{Tipo di vista} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+{}Casi d'uso & Chi usa il sistema, e per ottenere che cosa? & Funzionale: il sistema visto dall'utente \\
+{}Classi & Quali concetti esistono, e come sono collegati? & Strutturale: com'è fatto il sistema \\
+{}Sequenza & Chi chiama chi, in che ordine, con quali dati? & Di interazione: come lavorano insieme le parti \\
+\end{xltabular}
+
+\section{Diagramma dei casi d'uso}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=0.02237cm, y=-0.02237cm]
+\path[use as bounding box] (0,0) rectangle (760,742);
+\node[anchor=base west, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{9.55}{11.46}\selectfont\bfseries] at (24,32) {L’utente avvia tutti i casi d’uso; l’LLM locale partecipa solo all’analisi};
+\node[anchor=base west, inner sep=0pt, text=tenue, font=\sffamily\fontsize{7.32}{8.78}\selectfont] at (24,52) {In evidenza il caso d’uso principale, descritto dalla scheda e dal diagramma di sequenza};
+\path[draw=bordo, line width=0.80pt, rounded corners=6.36pt] (150,72) rectangle ++(490,646);
+\node[anchor=base west, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{8.27}{9.93}\selectfont\bfseries] at (166,96) {URLearn};
+\path[draw=bordo, line width=0.80pt] (254,130) ellipse [x radius=56.01pt, y radius=16.55pt];
+\node[anchor=base, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{7.96}{9.55}\selectfont] at (254,127) {Recupera risultato};
+\node[anchor=base, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{7.96}{9.55}\selectfont] at (254,142) {salvato};
+\path[draw=accento, line width=1.27pt, fill=accento, fill opacity=0.12] (254,220) ellipse [x radius=56.01pt, y radius=16.55pt];
+\node[anchor=base, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{7.96}{9.55}\selectfont\bfseries] at (254,217) {Analizza link};
+\node[anchor=base, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{7.96}{9.55}\selectfont\bfseries] at (254,232) {o messaggio};
+\path[draw=bordo, line width=0.80pt] (254,320) ellipse [x radius=56.01pt, y radius=16.55pt];
+\node[anchor=base, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{7.96}{9.55}\selectfont] at (254,324) {Riapri analisi};
+\path[draw=bordo, line width=0.80pt] (536,320) ellipse [x radius=56.01pt, y radius=16.55pt];
+\node[anchor=base, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{7.96}{9.55}\selectfont] at (536,317) {Visualizza};
+\node[anchor=base, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{7.96}{9.55}\selectfont] at (536,332) {spiegazione};
+\path[draw=bordo, line width=0.80pt] (536,430) ellipse [x radius=56.01pt, y radius=16.55pt];
+\node[anchor=base, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{7.96}{9.55}\selectfont] at (536,427) {Consulta sezione};
+\node[anchor=base, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{7.96}{9.55}\selectfont] at (536,442) {Impara};
+\path[draw=bordo, line width=0.80pt] (254,510) ellipse [x radius=56.01pt, y radius=16.55pt];
+\node[anchor=base, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{7.96}{9.55}\selectfont] at (254,514) {Consulta cronologia};
+\path[draw=bordo, line width=0.80pt] (254,590) ellipse [x radius=56.01pt, y radius=16.55pt];
+\node[anchor=base, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{7.96}{9.55}\selectfont] at (254,594) {Elimina analisi};
+\path[draw=bordo, line width=0.80pt] (254,670) ellipse [x radius=56.01pt, y radius=16.55pt];
+\node[anchor=base, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{7.96}{9.55}\selectfont] at (254,674) {Svuota cronologia};
+\path[draw=bordo, line width=0.95pt] (80,414) circle [radius=5.09pt];
+\path[draw=bordo, line width=0.95pt] (80,422) -- (80,442);
+\path[draw=bordo, line width=0.95pt] (66,430) -- (94,430);
+\path[draw=bordo, line width=0.95pt] (80,442) -- (68,458);
+\path[draw=bordo, line width=0.95pt] (80,442) -- (92,458);
+\node[anchor=base, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{8.27}{9.93}\selectfont\bfseries] at (80,478) {Utente};
+\path[draw=bordo, line width=0.95pt] (700,204) circle [radius=5.09pt];
+\path[draw=bordo, line width=0.95pt] (700,212) -- (700,232);
+\path[draw=bordo, line width=0.95pt] (686,220) -- (714,220);
+\path[draw=bordo, line width=0.95pt] (700,232) -- (688,248);
+\path[draw=bordo, line width=0.95pt] (700,232) -- (712,248);
+\node[anchor=base, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{8.27}{9.93}\selectfont\bfseries] at (700,268) {LLM locale};
+\node[anchor=base, inner sep=0pt, text=tenue, font=\sffamily\fontsize{7.32}{8.78}\selectfont] at (700,283) {(Ollama)};
+\path[draw=bordo, line width=0.80pt] (98,430) -- (174.8,231.3);
+\path[draw=bordo, line width=0.80pt] (98,430) -- (172.2,329.5);
+\path[draw=bordo, line width=0.80pt] (98,430) -- (448,430);
+\path[draw=bordo, line width=0.80pt] (98,430) -- (170.7,501.6);
+\path[draw=bordo, line width=0.80pt] (98,430) -- (173.8,579.3);
+\path[draw=bordo, line width=0.80pt] (98,430) -- (175.3,658.4);
+\path[draw=bordo, line width=0.80pt] (682,220) -- (342,220);
+\path[draw=bordo, line width=0.80pt, dash pattern=on 3.82pt off 2.55pt, -{Straight Barb[length=3.15pt,width=5.73pt]}] (254,156) -- (254,193);
+\node[anchor=base west, inner sep=0pt, text=tenue, font=\sffamily\fontsize{7.32}{8.78}\selectfont] at (264,173) {«extend»};
+\node[anchor=base west, inner sep=0pt, text=tenue, font=\sffamily\fontsize{7.32}{8.78}\selectfont] at (264,187) {[contenuto già analizzato]};
+\path[draw=bordo, line width=0.80pt, dash pattern=on 3.82pt off 2.55pt, -{Straight Barb[length=3.15pt,width=5.73pt]}] (310.3,240) -- (479.7,300);
+\node[anchor=base, inner sep=0pt, text=tenue, font=\sffamily\fontsize{7.32}{8.78}\selectfont] at (409,260) {«include»};
+\path[draw=bordo, line width=0.80pt, dash pattern=on 3.82pt off 2.55pt, -{Straight Barb[length=3.15pt,width=5.73pt]}] (342,320) -- (447,320);
+\node[anchor=base, inner sep=0pt, text=tenue, font=\sffamily\fontsize{7.32}{8.78}\selectfont] at (395,312) {«include»};
+\path[draw=bordo, line width=0.80pt, dash pattern=on 3.82pt off 2.55pt, -{Straight Barb[length=3.15pt,width=5.73pt]}] (536,404) -- (536,347);
+\node[anchor=base east, inner sep=0pt, text=tenue, font=\sffamily\fontsize{7.32}{8.78}\selectfont] at (526,366) {«extend»};
+\node[anchor=base east, inner sep=0pt, text=tenue, font=\sffamily\fontsize{7.32}{8.78}\selectfont] at (526,380) {[l’utente sceglie};
+\node[anchor=base east, inner sep=0pt, text=tenue, font=\sffamily\fontsize{7.32}{8.78}\selectfont] at (526,394) {«Approfondisci»]};
+\end{tikzpicture}
+\renewcommand{\thefigure}{1}
+\caption{Casi d'uso di URLearn: 2 attori, 8 casi d'uso, 2 «include», 2 «extend»}
+\label{fig:1}
+\end{figure}
+
+Il diagramma dei casi d'uso risponde alla domanda \emph{«chi usa URLearn, e per ottenere che cosa?»}. Guarda il sistema dall'esterno, con gli occhi di chi lo usa: non dice come è fatto dentro, ma quali servizi offre e a chi.
+
+\subsection*{Come si legge}
+\phantomsection\addcontentsline{toc}{subsection}{Come si legge}
+
+\begin{itemize}
+\item{} \textbf{Attore}: un \emph{ruolo} esterno che interagisce con il sistema; può essere una persona o un altro sistema. Gli attori primari, che avviano i casi d'uso, stanno a sinistra; quelli secondari, che aiutano il sistema, a destra.
+\item{} \textbf{Confine del sistema}: separa ciò che fa URLearn da chi lo usa e porta il nome del sistema.
+\item{} \textbf{Caso d'uso (ovale)}: un obiettivo dell'attore che produce un risultato visibile e utile. Il nome è sempre \emph{verbo + oggetto}.
+\item{} \textbf{Associazione (linea continua)}: l'attore partecipa al caso d'uso. Non ha frecce.
+\item{} \textbf{Freccia tratteggiata «include»}: il caso di partenza esegue \emph{sempre} il caso incluso, come un programma che chiama un sottoprogramma. Va dal caso base al caso incluso.
+\item{} \textbf{Freccia tratteggiata «extend»}: il caso che estende aggiunge un comportamento \emph{solo se} è vera la condizione scritta tra parentesi quadre. Va dall'estensione verso il caso base.
+\end{itemize}
+
+\subsection*{Gli attori}
+\phantomsection\addcontentsline{toc}{subsection}{Gli attori}
+
+\begin{itemize}
+\item{} \textbf{Utente} (primario): chiunque apra URLearn nel browser. Non serve un account: alla prima analisi il sistema crea una \emph{sessione anonima}, cioè un codice casuale salvato in un cookie, e la usa per tenere separata la cronologia di ogni persona (RF-18).
+\item{} \textbf{LLM locale (Ollama)} (secondario): il modello linguistico qwen2.5:7b, eseguito dal programma Ollama sullo stesso server. Sta fuori dal confine perché non fa parte del codice di URLearn: è un programma separato a cui URLearn invia una richiesta. Non avvia mai nulla da solo: durante l'analisi riceve i fatti già calcolati e li trasforma in una spiegazione in parole semplici (RF-07). Per questo è collegato solo ad \emph{Analizza link o messaggio}.
+\end{itemize}
+
+\subsection*{I casi d'uso}
+\phantomsection\addcontentsline{toc}{subsection}{I casi d'uso}
+
+\begin{xltabular}{\textwidth}{P{4.7cm} Y}
+\toprule
+\textbf{Caso d'uso} & \textbf{Che cosa ottiene l'utente} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Caso d'uso} & \textbf{Che cosa ottiene l'utente} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+{}UC1 Analizza link o messaggio & Inserisce un link, il testo di un'email o di un SMS, oppure entrambi, e riceve un verdetto (Sicuro, Sospetto, Pericoloso) con un punteggio da 0 a 100 \\
+{}UC2 Visualizza spiegazione & Vede perché il sistema ha deciso così: i fattori che hanno pesato, le parti sospette evidenziate, i consigli pratici e la spiegazione in parole semplici \\
+{}UC3 Recupera risultato salvato & Se ha già analizzato lo stesso contenuto, vede subito il risultato salvato, senza attese, con il pulsante «Analizza di nuovo» \\
+{}UC4 Riapri analisi & Riapre un'analisi passata e ritrova la schermata completa dei risultati \\
+{}UC5 Consulta cronologia & Vede l'elenco, diviso in pagine, delle proprie analisi, filtrabile per verdetto e per date \\
+{}UC6 Elimina analisi & Cancella una singola analisi \\
+{}UC7 Svuota cronologia & Cancella in un colpo solo tutte le proprie analisi \\
+{}UC8 Consulta sezione Impara & Legge guide e casi sui trucchi dei truffatori e sui limiti dell'IA, con un esercizio per ogni lezione \\
+\end{xltabular}
+
+\subsection*{Le relazioni tra i casi d'uso}
+\phantomsection\addcontentsline{toc}{subsection}{Le relazioni tra i casi d'uso}
+
+\begin{itemize}
+\item{} \textbf{UC1 «include» UC2.} Al termine di ogni analisi la spiegazione viene mostrata sempre, senza eccezioni.
+\item{} \textbf{UC4 «include» UC2.} Anche riaprire un'analisi dalla cronologia mostra sempre la spiegazione completa.
+\item{} \textbf{UC3 «extend» UC1, con la condizione [contenuto già analizzato].} Succede solo a volte: quando lo stesso utente ha già analizzato lo stesso contenuto. In quel caso il sistema non rifà il calcolo e mostra il risultato salvato.
+\item{} \textbf{UC8 «extend» UC2, con la condizione [l'utente sceglie «Approfondisci»].} Sotto il verdetto e accanto a ogni segnale di rischio la pagina mostra «Approfondisci», che apre la lezione corrispondente della sezione Impara (RF-17, \emph{apprendimento al momento giusto}). Se l'utente non lo preme, l'estensione non avviene. UC8 è collegato anche direttamente all'Utente perché si può aprire in ogni momento, dalla pagina iniziale o con il pulsante «Passa a Impara» (RF-16).
+\end{itemize}
+
+\subsection*{Scheda del caso d'uso UC1 «Analizza link o messaggio»}
+\phantomsection\addcontentsline{toc}{subsection}{Scheda del caso d'uso UC1 «Analizza link o messaggio»}
+
+Come nell'esempio del corso, il disegno da solo non basta: la scheda descrive il caso d'uso passo per passo.
+
+\begin{xltabular}{\textwidth}{P{2.9cm} Y}
+\toprule
+\textbf{Voce} & \textbf{Contenuto} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Voce} & \textbf{Contenuto} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+{}Caso d'uso & UC1 Analizza link o messaggio \\
+{}Attori & Utente (primario); LLM locale – Ollama (secondario) \\
+{}Trigger & L'utente preme il pulsante «Analizza» nella pagina con lo stesso nome \\
+{}Precondizione & Nessuna: alla prima analisi di un nuovo visitatore il sistema crea in automatico la sessione anonima (RF-18) \\
+{}Postcondizione & L'analisi, con i dati personali già nascosti, è salvata nella cronologia della sessione; l'utente vede verdetto, punteggio e spiegazione \\
+\end{xltabular}
+
+\needspace{4\baselineskip}\medskip\noindent \textbf{Scenario principale}\par\nopagebreak[4]
+
+\begin{enumerate}
+\item{} L'utente incolla un link, il testo di un'email o di un SMS, oppure entrambi, e preme «Analizza».
+\item{} Il sistema controlla l'input: almeno un campo compilato, indirizzo web valido, lunghezza entro i limiti (RF-03).
+\item{} Il sistema nasconde i dati personali (indirizzi email, numeri di telefono, IBAN, numeri di carta, codici fiscali, codici numerici, nomi) prima di qualunque altra operazione (RNF-16, RNF-17).
+\item{} Il sistema controlla se la sessione ha già analizzato lo stesso contenuto (RF-14).
+\item{} Il sistema valuta il link con il modello degli indirizzi e il testo con il modello del testo; analizza anche i link scritti nel testo, al massimo 5. Poi combina i punteggi in un unico verdetto (RF-04, RF-05).
+\item{} Il sistema salva l'analisi nella cronologia (RF-11) e mostra subito verdetto e punteggio (RNF-01).
+\item{} Include \emph{Visualizza spiegazione}: l'utente vede fattori, parti evidenziate e consigli (RF-06, RF-08, RF-10).
+\item{} In sottofondo il sistema chiede all'LLM locale una spiegazione in parole semplici, controlla che ogni frase corrisponda ai fatti calcolati (RF-09) e la mostra appena è pronta, entro 10 secondi (RF-07, RNF-02).
+\end{enumerate}
+
+\needspace{4\baselineskip}\medskip\noindent \textbf{Scenari alternativi}\par\nopagebreak[4]
+
+\begin{itemize}
+\item{} \textbf{2a} Input non valido: il sistema mostra un messaggio di errore in italiano e il caso termina senza analisi.
+\item{} \textbf{4a} Contenuto già analizzato: punto di estensione $\rightarrow$ \emph{Recupera risultato salvato}. Se l'utente preme «Analizza di nuovo», il sistema rifà l'analisi saltando il controllo del passo 4.
+\item{} \textbf{5a} Modelli non ancora pronti (il server si sta avviando): il sistema risponde «Il servizio di analisi non è ancora pronto. Riprova più tardi.» e il caso termina senza analisi.
+\item{} \textbf{8a} L'LLM non risponde entro 8 secondi, oppure nessuna sua frase supera il controllo: il sistema mostra una spiegazione di riserva, preparata in anticipo a partire dagli stessi fatti (RNF-18).
+\end{itemize}
+
+\subsection*{Scheda del caso d'uso UC2 «Visualizza spiegazione»}
+\phantomsection\addcontentsline{toc}{subsection}{Scheda del caso d'uso UC2 «Visualizza spiegazione»}
+
+\begin{xltabular}{\textwidth}{P{2.9cm} Y}
+\toprule
+\textbf{Voce} & \textbf{Contenuto} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Voce} & \textbf{Contenuto} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+{}Caso d'uso & UC2 Visualizza spiegazione \\
+{}Attori & Utente (primario) \\
+{}Trigger & È un caso incluso: parte da solo al termine di UC1 \emph{Analizza link o messaggio} e di UC4 \emph{Riapri analisi} \\
+{}Precondizione & Esiste un'analisi completata, nuova o salvata, della sessione dell'utente \\
+{}Postcondizione & L'utente vede perché il sistema ha deciso così; nessun dato viene modificato \\
+\end{xltabular}
+
+\needspace{4\baselineskip}\medskip\noindent \textbf{Scenario principale}\par\nopagebreak[4]
+
+\begin{enumerate}
+\item{} Il sistema mostra il verdetto, con il suo colore, e il punteggio da 0 a 100 (RF-04), insieme all'avviso che il verdetto è una stima e può essere sbagliato (RNF-20). Subito sotto compare l'elenco ordinato delle azioni consigliate, diverso per ogni verdetto (RF-10).
+\item{} Per ogni indirizzo analizzato, e per il testo, il sistema mostra una sezione con il punteggio del modello, i punti aggiunti dalle regole e le parti sospette evidenziate. Ogni parte ha un colore e un numero, gli stessi della scheda che ne spiega il motivo (RF-08).
+\item{} Nelle sezioni degli indirizzi il sistema elenca i fattori del modello che hanno pesato di più, indicando se aumentano o riducono il rischio (RF-06); in quella del testo spiega anche le frasi che fanno salire il rischio.
+\item{} Il sistema mostra «L'assistente sta scrivendo la spiegazione» e chiede la spiegazione al server una volta al secondo.
+\item{} Appena è pronta, il sistema mostra la spiegazione in parole semplici, un consiglio pratico adatto al livello di rischio e la fonte del testo: assistente IA oppure testo automatico (RF-07).
+\item{} Accanto a ogni segnale che ha una lezione dedicata compare il collegamento «Approfondisci»; un riquadro sotto il verdetto propone le lezioni più utili per quel contenuto.
+\end{enumerate}
+
+\needspace{4\baselineskip}\medskip\noindent \textbf{Scenari alternativi}\par\nopagebreak[4]
+
+\begin{itemize}
+\item{} \textbf{5a} La spiegazione non è pronta dopo 20 tentativi, circa 20 secondi: il sistema avvisa che sta richiedendo più tempo del previsto e lascia visibili il verdetto e le parti evidenziate.
+\item{} \textbf{5b} L'analisi è stata salvata prima che esistesse l'assistente, oppure la preparazione è stata interrotta da un riavvio del server: il sistema dice che per questa analisi la spiegazione in parole semplici non è disponibile.
+\item{} \textbf{6a} L'utente sceglie «Approfondisci»: punto di estensione $\rightarrow$ \emph{Consulta sezione Impara} (UC8).
+\end{itemize}
+
+\subsection*{Scheda del caso d'uso UC3 «Recupera risultato salvato»}
+\phantomsection\addcontentsline{toc}{subsection}{Scheda del caso d'uso UC3 «Recupera risultato salvato»}
+
+\begin{xltabular}{\textwidth}{P{2.9cm} Y}
+\toprule
+\textbf{Voce} & \textbf{Contenuto} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Voce} & \textbf{Contenuto} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+{}Caso d'uso & UC3 Recupera risultato salvato \\
+{}Attori & Utente (primario) \\
+{}Trigger & Estende UC1 nel passo 4: la sessione ha già analizzato lo stesso indirizzo e lo stesso testo \\
+{}Precondizione & Nella cronologia della sessione c'è un'analisi con lo stesso contenuto (già mascherato), non eliminata e non più vecchia di 90 giorni \\
+{}Postcondizione & Non viene salvata nessuna nuova analisi; l'utente vede il risultato salvato, indicato come tale \\
+\end{xltabular}
+
+\needspace{4\baselineskip}\medskip\noindent \textbf{Scenario principale}\par\nopagebreak[4]
+
+\begin{enumerate}
+\item{} Il sistema prende dalla cronologia l'analisi già salvata, senza usare i modelli di IA (RF-14).
+\item{} Il sistema la mostra con l'avviso «Avevi già controllato questo contenuto il …: ecco il risultato salvato.» e con il pulsante «Analizza di nuovo».
+\item{} Il caso torna a UC1, che mostra la spiegazione salvata (\emph{Visualizza spiegazione}).
+\end{enumerate}
+
+\needspace{4\baselineskip}\medskip\noindent \textbf{Scenari alternativi}\par\nopagebreak[4]
+
+\begin{itemize}
+\item{} \textbf{2a} L'utente preme «Analizza di nuovo»: la pagina invia di nuovo l'ultima richiesta chiedendo una nuova analisi (\texttt{forzaNuova = true}), e UC1 riprende dal passo 5, creando una nuova voce nella cronologia.
+\end{itemize}
+
+\subsection*{Scheda del caso d'uso UC4 «Riapri analisi»}
+\phantomsection\addcontentsline{toc}{subsection}{Scheda del caso d'uso UC4 «Riapri analisi»}
+
+\begin{xltabular}{\textwidth}{P{2.9cm} Y}
+\toprule
+\textbf{Voce} & \textbf{Contenuto} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Voce} & \textbf{Contenuto} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+{}Caso d'uso & UC4 Riapri analisi \\
+{}Attori & Utente (primario) \\
+{}Trigger & L'utente sceglie una voce nella pagina Cronologia o tra le ultime analisi nella pagina Analizza \\
+{}Precondizione & L'analisi esiste ed è stata fatta con la stessa sessione \\
+{}Postcondizione & L'utente vede la schermata completa dell'analisi salvata; nulla viene ricalcolato o modificato (RF-13) \\
+\end{xltabular}
+
+\needspace{4\baselineskip}\medskip\noindent \textbf{Scenario principale}\par\nopagebreak[4]
+
+\begin{enumerate}
+\item{} L'utente sceglie un'analisi.
+\item{} Il sistema legge dal database il risultato salvato, senza rifare l'analisi, e lo apre accanto all'elenco; sul telefono, al posto dell'elenco.
+\item{} Il sistema mostra la data e il contenuto analizzato, cioè l'indirizzo e il testo già mascherati.
+\item{} Include \emph{Visualizza spiegazione} (UC2): fattori, parti evidenziate, consiglio e spiegazione in parole semplici, come al momento dell'analisi.
+\end{enumerate}
+
+\needspace{4\baselineskip}\medskip\noindent \textbf{Scenari alternativi}\par\nopagebreak[4]
+
+\begin{itemize}
+\item{} \textbf{2a} L'analisi non esiste più o appartiene a un'altra sessione: il sistema mostra «Questa analisi non c'è più: forse è stata eliminata, ha più di 90 giorni oppure è stata fatta da un altro browser.» e il caso termina. Il messaggio è lo stesso nei due casi, così nessuno può scoprire se esistono analisi di altre persone.
+\end{itemize}
+
+\subsection*{Scheda del caso d'uso UC5 «Consulta cronologia»}
+\phantomsection\addcontentsline{toc}{subsection}{Scheda del caso d'uso UC5 «Consulta cronologia»}
+
+\begin{xltabular}{\textwidth}{P{2.9cm} Y}
+\toprule
+\textbf{Voce} & \textbf{Contenuto} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Voce} & \textbf{Contenuto} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+{}Caso d'uso & UC5 Consulta cronologia \\
+{}Attori & Utente (primario) \\
+{}Trigger & L'utente preme «Apri la cronologia» nella pagina Analizza o in quella dei risultati \\
+{}Precondizione & Nessuna: se da questo browser non è mai stata fatta un'analisi, la cronologia è vuota (RF-18) \\
+{}Postcondizione & L'utente vede le proprie analisi; nessun dato viene modificato \\
+\end{xltabular}
+
+\needspace{4\baselineskip}\medskip\noindent \textbf{Scenario principale}\par\nopagebreak[4]
+
+\begin{enumerate}
+\item{} L'utente apre la pagina Cronologia.
+\item{} Il sistema mostra le analisi della sessione dalla più recente, divise per giorno e 8 per pagina, con ora, verdetto e un'anteprima del contenuto, e dice quante sono in tutto (RF-12). Su uno schermo largo apre anche la più recente.
+\item{} Se vuole, l'utente sceglie un verdetto e un periodo: oggi, 7 giorni, 30 giorni oppure due date. I filtri si applicano subito.
+\item{} Il sistema mostra solo le analisi che rispettano i filtri, ripartendo dalla prima pagina.
+\item{} L'utente passa da una pagina all'altra con i pulsanti per la pagina precedente e per la successiva.
+\end{enumerate}
+
+\needspace{4\baselineskip}\medskip\noindent \textbf{Scenari alternativi}\par\nopagebreak[4]
+
+\begin{itemize}
+\item{} \textbf{2a} Nessuna analisi: il sistema mostra «Non c'è ancora nessuna analisi».
+\item{} \textbf{3a} Il giorno iniziale viene dopo quello finale: il sistema mostra «Il giorno iniziale deve venire prima di quello finale, o essere lo stesso.» e non applica i filtri.
+\item{} \textbf{4a} Nessuna analisi rispetta i filtri: il sistema mostra «Nessuna analisi con questi filtri»; l'utente torna all'elenco completo scegliendo «Tutte» e «Sempre».
+\end{itemize}
+
+\subsection*{Scheda del caso d'uso UC6 «Elimina analisi»}
+\phantomsection\addcontentsline{toc}{subsection}{Scheda del caso d'uso UC6 «Elimina analisi»}
+
+\begin{xltabular}{\textwidth}{P{2.9cm} Y}
+\toprule
+\textbf{Voce} & \textbf{Contenuto} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Voce} & \textbf{Contenuto} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+{}Caso d'uso & UC6 Elimina analisi \\
+{}Attori & Utente (primario) \\
+{}Trigger & L'utente preme «Elimina questa analisi» sopra l'analisi aperta nella pagina Cronologia \\
+{}Precondizione & L'analisi esiste ed è stata fatta con la stessa sessione \\
+{}Postcondizione & L'analisi e la sua spiegazione sono cancellate per sempre dal database (RF-15, RNF-16) \\
+\end{xltabular}
+
+\needspace{4\baselineskip}\medskip\noindent \textbf{Scenario principale}\par\nopagebreak[4]
+
+\begin{enumerate}
+\item{} L'utente preme il pulsante per eliminare l'analisi.
+\item{} Il sistema chiede conferma, avvisando che l'operazione non si può annullare.
+\item{} L'utente conferma.
+\item{} Il sistema cancella l'analisi, aggiorna l'elenco e annuncia «Analisi eliminata.», anche a chi usa un lettore di schermo.
+\end{enumerate}
+
+\needspace{4\baselineskip}\medskip\noindent \textbf{Scenari alternativi}\par\nopagebreak[4]
+
+\begin{itemize}
+\item{} \textbf{3a} L'utente annulla: non cambia nulla.
+\item{} \textbf{4a} L'analisi era già stata eliminata, per esempio da un'altra scheda del browser: il sistema la considera comunque eliminata e aggiorna l'elenco.
+\item{} \textbf{4b} L'elenco contiene altre analisi: su uno schermo largo il sistema apre la prima.
+\end{itemize}
+
+\subsection*{Scheda del caso d'uso UC7 «Svuota cronologia»}
+\phantomsection\addcontentsline{toc}{subsection}{Scheda del caso d'uso UC7 «Svuota cronologia»}
+
+\begin{xltabular}{\textwidth}{P{2.9cm} Y}
+\toprule
+\textbf{Voce} & \textbf{Contenuto} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Voce} & \textbf{Contenuto} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+{}Caso d'uso & UC7 Svuota cronologia \\
+{}Attori & Utente (primario) \\
+{}Trigger & L'utente preme «Elimina tutta la cronologia» nella pagina Cronologia, oppure «Elimina tutti i miei dati» nella pagina sulla privacy \\
+{}Precondizione & Nessuna: se non ci sono analisi vale lo scenario 4a \\
+{}Postcondizione & Tutte le analisi della sessione, anche quelle nascoste dai filtri, sono cancellate (RF-15; RNF-16, cancellazione su richiesta) \\
+\end{xltabular}
+
+\needspace{4\baselineskip}\medskip\noindent \textbf{Scenario principale}\par\nopagebreak[4]
+
+\begin{enumerate}
+\item{} L'utente preme il pulsante per eliminare tutto.
+\item{} Il sistema chiede conferma, ricordando che saranno eliminate tutte le analisi (nella pagina Cronologia, anche quelle nascoste dai filtri) e che l'operazione non si può annullare.
+\item{} L'utente conferma.
+\item{} Il sistema cancella tutte le analisi della sessione e annuncia quante ne ha eliminate, per esempio «Eliminate 12 analisi: la cronologia è vuota.».
+\item{} Da quel momento la cronologia è vuota.
+\end{enumerate}
+
+\needspace{4\baselineskip}\medskip\noindent \textbf{Scenari alternativi}\par\nopagebreak[4]
+
+\begin{itemize}
+\item{} \textbf{3a} L'utente annulla: non cambia nulla.
+\item{} \textbf{4a} Non ci sono analisi: nella pagina Cronologia il pulsante non compare; in quella sulla privacy il sistema risponde «Non c'era niente da cancellare: non abbiamo tue analisi.».
+\end{itemize}
+
+\subsection*{Scheda del caso d'uso UC8 «Consulta sezione Impara»}
+\phantomsection\addcontentsline{toc}{subsection}{Scheda del caso d'uso UC8 «Consulta sezione Impara»}
+
+\begin{xltabular}{\textwidth}{P{2.9cm} Y}
+\toprule
+\textbf{Voce} & \textbf{Contenuto} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Voce} & \textbf{Contenuto} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+{}Caso d'uso & UC8 Consulta sezione Impara \\
+{}Attori & Utente (primario) \\
+{}Trigger & L'utente apre «Impara» dalla pagina iniziale o con il pulsante in alto a destra (RF-16), oppure preme «Approfondisci» nella pagina dei risultati (estensione di UC2, RF-17) \\
+{}Precondizione & Nessuna: la sezione è uguale per tutti e non usa la sessione \\
+{}Postcondizione & L'utente ha letto la lezione scelta; nessun dato viene salvato \\
+\end{xltabular}
+
+\needspace{4\baselineskip}\medskip\noindent \textbf{Scenario principale}\par\nopagebreak[4]
+
+\begin{enumerate}
+\item{} L'utente apre la sezione Impara.
+\item{} Il sistema mostra l'indice con 4 aree: i trucchi psicologici, i link falsi, l'intelligenza artificiale e i casi studio («Che cosa faresti tu?»).
+\item{} L'utente sceglie un'area. Si apre la sua pagina, con l'elenco delle lezioni (14 in tutto), e l'utente ne sceglie una.
+\item{} Il sistema mostra la lezione: il riassunto, la spiegazione passo per passo, un esercizio interattivo, i segnali da cercare, i consigli per difendersi e le parole da conoscere.
+\end{enumerate}
+
+\needspace{4\baselineskip}\medskip\noindent \textbf{Scenari alternativi}\par\nopagebreak[4]
+
+\begin{itemize}
+\item{} \textbf{1a} L'utente arriva da «Approfondisci»: il sistema apre direttamente la lezione legata al segnale e mostra il pulsante «Torna al risultato dell'analisi».
+\item{} \textbf{2a} Il file delle lezioni non si carica: il sistema mostra «Non riesco a caricare le lezioni. Ricarica la pagina tra poco.».
+\end{itemize}
+
+\section{Diagramma delle classi}
+
+Il diagramma delle classi risponde alla domanda \emph{«quali concetti esistono nel sistema, e come sono collegati?»}. È una vista \emph{strutturale}: non racconta che cosa succede nel tempo, ma di che cosa è fatto URLearn. Ogni rettangolo è una \textbf{classe}, cioè lo «stampo» da cui nascono gli oggetti: la classe \texttt{Analisi} descrive com'è fatta \emph{ogni} analisi, mentre una singola analisi salvata nella cronologia è un \emph{oggetto} di quella classe.
+
+\subsection*{Vista 1: il modello dei dati}
+\phantomsection\addcontentsline{toc}{subsection}{Vista 1: il modello dei dati}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=0.02237cm, y=-0.02237cm]
+\path[use as bounding box] (0,0) rectangle (760,824);
+\node[anchor=base west, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{9.55}{11.46}\selectfont\bfseries] at (24,32) {Ogni analisi appartiene a una sessione e contiene segnali e spiegazioni};
+\node[anchor=base west, inner sep=0pt, text=tenue, font=\sffamily\fontsize{7.32}{8.78}\selectfont] at (24,52) {Vista 1 di 2: il modello dei dati. In evidenza Analisi, la classe presente in tutti i diagrammi.};
+\path[draw=bordo, line width=0.80pt, rounded corners=1.91pt] (288,76) rectangle ++(180,68);
+\node[anchor=base, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{7.96}{9.55}\selectfont\bfseries] at (378,95) {Sessione};
+\path[draw=bordo, line width=0.64pt] (288,104) -- (468,104);
+\node[anchor=base west, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{7.32}{8.78}\selectfont] at (298,120) {- id : String};
+\node[anchor=base west, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{7.32}{8.78}\selectfont] at (298,136) {- creataIl : DateTime};
+\path[draw=accento, line width=1.27pt, fill=accento, fill opacity=0.12, rounded corners=1.91pt] (256,192) rectangle ++(244,164);
+\node[anchor=base, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{7.96}{9.55}\selectfont\bfseries] at (378,211) {Analisi};
+\path[draw=accento, line width=0.64pt] (256,220) -- (500,220);
+\node[anchor=base west, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{7.32}{8.78}\selectfont] at (266,236) {- id : Integer};
+\node[anchor=base west, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{7.32}{8.78}\selectfont] at (266,252) {- url : String [0..1]};
+\node[anchor=base west, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{7.32}{8.78}\selectfont] at (266,268) {- testo : String [0..1]};
+\node[anchor=base west, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{7.32}{8.78}\selectfont] at (266,284) {- verdetto : Verdetto};
+\node[anchor=base west, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{7.32}{8.78}\selectfont] at (266,300) {- punteggio : Integer};
+\node[anchor=base west, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{7.32}{8.78}\selectfont] at (266,316) {- datiNascosti : String [0..1]};
+\node[anchor=base west, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{7.32}{8.78}\selectfont] at (266,332) {- statoSpiegazione : StatoSpiegazione};
+\node[anchor=base west, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{7.32}{8.78}\selectfont] at (266,348) {- creataIl : DateTime};
+\path[draw=bordo, line width=0.80pt, rounded corners=1.91pt] (24,192) rectangle ++(176,116);
+\node[anchor=base, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{7.96}{9.55}\selectfont\bfseries] at (112,211) {Segnale};
+\path[draw=bordo, line width=0.64pt] (24,220) -- (200,220);
+\node[anchor=base west, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{7.32}{8.78}\selectfont] at (34,236) {- id : String};
+\node[anchor=base west, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{7.32}{8.78}\selectfont] at (34,252) {- punti : Integer};
+\node[anchor=base west, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{7.32}{8.78}\selectfont] at (34,268) {- descrizione : String};
+\node[anchor=base west, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{7.32}{8.78}\selectfont] at (34,284) {- origine : String};
+\node[anchor=base west, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{7.32}{8.78}\selectfont] at (34,300) {- parole : String [0..*]};
+\path[draw=bordo, line width=0.80pt, rounded corners=1.91pt] (556,192) rectangle ++(180,100);
+\node[anchor=base, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{7.96}{9.55}\selectfont\bfseries] at (646,211) {SpiegazioneAssistente};
+\path[draw=bordo, line width=0.64pt] (556,220) -- (736,220);
+\node[anchor=base west, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{7.32}{8.78}\selectfont] at (566,236) {- fonte : String};
+\node[anchor=base west, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{7.32}{8.78}\selectfont] at (566,252) {- frasi : String [1..4]};
+\node[anchor=base west, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{7.32}{8.78}\selectfont] at (566,268) {- consiglio : String};
+\node[anchor=base west, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{7.32}{8.78}\selectfont] at (566,284) {- frasiScartate : Integer};
+\path[draw=bordo, line width=0.80pt, rounded corners=1.91pt] (24,372) rectangle ++(176,116);
+\node[anchor=base, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{7.96}{9.55}\selectfont\bfseries] at (112,391) {UnitaFormativa};
+\path[draw=bordo, line width=0.64pt] (24,400) -- (200,400);
+\node[anchor=base west, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{7.32}{8.78}\selectfont] at (34,416) {- id : String};
+\node[anchor=base west, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{7.32}{8.78}\selectfont] at (34,432) {- categoria : String};
+\node[anchor=base west, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{7.32}{8.78}\selectfont] at (34,448) {- titolo : String};
+\node[anchor=base west, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{7.32}{8.78}\selectfont] at (34,464) {- inBreve : String};
+\node[anchor=base west, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{7.32}{8.78}\selectfont] at (34,480) {- segnali : String [1..*]};
+\path[draw=bordo, line width=0.80pt, rounded corners=1.91pt] (256,404) rectangle ++(244,84);
+\node[anchor=base, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{7.96}{9.55}\selectfont\bfseries\itshape] at (378,423) {SchedaSpiegazione};
+\path[draw=bordo, line width=0.64pt] (256,432) -- (500,432);
+\node[anchor=base west, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{7.32}{8.78}\selectfont] at (266,448) {- punteggio : Integer};
+\node[anchor=base west, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{7.32}{8.78}\selectfont] at (266,464) {- punteggioModello : Integer};
+\node[anchor=base west, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{7.32}{8.78}\selectfont] at (266,480) {- puntiRegole : Integer};
+\path[draw=bordo, line width=0.80pt, rounded corners=1.91pt] (556,404) rectangle ++(180,68);
+\node[anchor=base, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{7.96}{9.55}\selectfont\bfseries] at (646,423) {Segmento};
+\path[draw=bordo, line width=0.64pt] (556,432) -- (736,432);
+\node[anchor=base west, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{7.32}{8.78}\selectfont] at (566,448) {- testo : String};
+\node[anchor=base west, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{7.32}{8.78}\selectfont] at (566,464) {- motivi : String [0..*]};
+\path[draw=bordo, line width=0.80pt, rounded corners=1.91pt] (24,552) rectangle ++(176,68);
+\node[anchor=base, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{7.96}{9.55}\selectfont\bfseries] at (112,571) {SpiegazioneUrl};
+\path[draw=bordo, line width=0.64pt] (24,580) -- (200,580);
+\node[anchor=base west, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{7.32}{8.78}\selectfont] at (34,596) {- origine : String};
+\node[anchor=base west, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{7.32}{8.78}\selectfont] at (34,612) {- indirizzo : String};
+\path[draw=bordo, line width=0.80pt, rounded corners=1.91pt] (288,552) rectangle ++(180,40);
+\node[anchor=base, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{7.96}{9.55}\selectfont\bfseries] at (378,571) {SpiegazioneTesto};
+\path[draw=bordo, line width=0.64pt] (288,580) -- (468,580);
+\path[draw=bordo, line width=0.80pt, rounded corners=1.91pt] (24,668) rectangle ++(176,132);
+\node[anchor=base, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{7.96}{9.55}\selectfont\bfseries] at (112,687) {FattoreModello};
+\path[draw=bordo, line width=0.64pt] (24,696) -- (200,696);
+\node[anchor=base west, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{7.32}{8.78}\selectfont] at (34,712) {- caratteristica : String};
+\node[anchor=base west, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{7.32}{8.78}\selectfont] at (34,728) {- descrizione : String};
+\node[anchor=base west, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{7.32}{8.78}\selectfont] at (34,744) {- valore : String};
+\node[anchor=base west, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{7.32}{8.78}\selectfont] at (34,760) {- effetto : String};
+\node[anchor=base west, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{7.32}{8.78}\selectfont] at (34,776) {- forza : String};
+\node[anchor=base west, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{7.32}{8.78}\selectfont] at (34,792) {- contributo : Real};
+\path[draw=bordo, line width=0.80pt, rounded corners=1.91pt] (288,640) rectangle ++(180,68);
+\node[anchor=base, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{7.96}{9.55}\selectfont\bfseries] at (378,659) {FraseSospetta};
+\path[draw=bordo, line width=0.64pt] (288,668) -- (468,668);
+\node[anchor=base west, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{7.32}{8.78}\selectfont] at (298,684) {- testo : String};
+\node[anchor=base west, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{7.32}{8.78}\selectfont] at (298,700) {- punti : Integer};
+\path[draw=bordo, line width=0.80pt, rounded corners=1.91pt] (556,552) rectangle ++(180,96);
+\node[anchor=base, inner sep=0pt, text=tenue, font=\sffamily\fontsize{7.00}{8.40}\selectfont] at (646,567) {«enumeration»};
+\node[anchor=base, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{7.96}{9.55}\selectfont\bfseries] at (646,584) {Verdetto};
+\path[draw=bordo, line width=0.64pt] (556,592) -- (736,592);
+\node[anchor=base west, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{7.32}{8.78}\selectfont] at (566,608) {SICURO};
+\node[anchor=base west, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{7.32}{8.78}\selectfont] at (566,624) {SOSPETTO};
+\node[anchor=base west, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{7.32}{8.78}\selectfont] at (566,640) {PERICOLOSO};
+\path[draw=bordo, line width=0.80pt, rounded corners=1.91pt] (556,672) rectangle ++(180,112);
+\node[anchor=base, inner sep=0pt, text=tenue, font=\sffamily\fontsize{7.00}{8.40}\selectfont] at (646,687) {«enumeration»};
+\node[anchor=base, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{7.96}{9.55}\selectfont\bfseries] at (646,704) {StatoSpiegazione};
+\path[draw=bordo, line width=0.64pt] (556,712) -- (736,712);
+\node[anchor=base west, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{7.32}{8.78}\selectfont] at (566,728) {IN\_PREPARAZIONE};
+\node[anchor=base west, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{7.32}{8.78}\selectfont] at (566,744) {PRONTA};
+\node[anchor=base west, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{7.32}{8.78}\selectfont] at (566,760) {INTERROTTA};
+\node[anchor=base west, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{7.32}{8.78}\selectfont] at (566,776) {NON\_RICHIESTA};
+\path[draw=bordo, line width=0.64pt, fill=bordo] (378,144) -- (372,152) -- (378,160) -- (384,152) -- cycle;
+\path[draw=bordo, line width=0.80pt] (378,160) -- (378,192);
+\node[anchor=base west, inner sep=0pt, text=tenue, font=\sffamily\fontsize{7.00}{8.40}\selectfont] at (387,158) {1};
+\node[anchor=base west, inner sep=0pt, text=tenue, font=\sffamily\fontsize{7.00}{8.40}\selectfont] at (387,186) {0..*};
+\path[draw=bordo, line width=0.64pt, fill=bordo] (256,236) -- (248,230) -- (240,236) -- (248,242) -- cycle;
+\path[draw=bordo, line width=0.80pt] (240,236) -- (200,236);
+\node[anchor=base east, inner sep=0pt, text=tenue, font=\sffamily\fontsize{7.00}{8.40}\selectfont] at (237,230) {1};
+\node[anchor=base west, inner sep=0pt, text=tenue, font=\sffamily\fontsize{7.00}{8.40}\selectfont] at (204,251) {0..*};
+\path[draw=bordo, line width=0.64pt, fill=bordo] (500,236) -- (508,242) -- (516,236) -- (508,230) -- cycle;
+\path[draw=bordo, line width=0.80pt] (516,236) -- (556,236);
+\node[anchor=base west, inner sep=0pt, text=tenue, font=\sffamily\fontsize{7.00}{8.40}\selectfont] at (519,230) {1};
+\node[anchor=base east, inner sep=0pt, text=tenue, font=\sffamily\fontsize{7.00}{8.40}\selectfont] at (552,251) {0..1};
+\path[draw=bordo, line width=0.64pt, fill=bordo] (378,356) -- (372,364) -- (378,372) -- (384,364) -- cycle;
+\path[draw=bordo, line width=0.80pt] (378,372) -- (378,404);
+\node[anchor=base west, inner sep=0pt, text=tenue, font=\sffamily\fontsize{7.00}{8.40}\selectfont] at (387,370) {1};
+\node[anchor=base west, inner sep=0pt, text=tenue, font=\sffamily\fontsize{7.00}{8.40}\selectfont] at (387,398) {1..7};
+\path[draw=bordo, line width=0.64pt, fill=bordo] (500,438) -- (508,444) -- (516,438) -- (508,432) -- cycle;
+\path[draw=bordo, line width=0.80pt] (516,438) -- (556,438);
+\node[anchor=base west, inner sep=0pt, text=tenue, font=\sffamily\fontsize{7.00}{8.40}\selectfont] at (519,432) {1};
+\node[anchor=base east, inner sep=0pt, text=tenue, font=\sffamily\fontsize{7.00}{8.40}\selectfont] at (552,453) {1..*};
+\path[draw=bordo, line width=0.64pt, fill=bordo] (112,620) -- (106,628) -- (112,636) -- (118,628) -- cycle;
+\path[draw=bordo, line width=0.80pt] (112,636) -- (112,668);
+\node[anchor=base west, inner sep=0pt, text=tenue, font=\sffamily\fontsize{7.00}{8.40}\selectfont] at (121,634) {1};
+\node[anchor=base west, inner sep=0pt, text=tenue, font=\sffamily\fontsize{7.00}{8.40}\selectfont] at (121,662) {0..4};
+\path[draw=bordo, line width=0.64pt, fill=bordo] (378,592) -- (372,600) -- (378,608) -- (384,600) -- cycle;
+\path[draw=bordo, line width=0.80pt] (378,608) -- (378,640);
+\node[anchor=base west, inner sep=0pt, text=tenue, font=\sffamily\fontsize{7.00}{8.40}\selectfont] at (387,606) {1};
+\node[anchor=base west, inner sep=0pt, text=tenue, font=\sffamily\fontsize{7.00}{8.40}\selectfont] at (387,634) {0..*};
+\path[draw=bordo, line width=0.80pt, -{Straight Barb[length=3.15pt,width=5.73pt]}] (112,308) -- (112,371);
+\node[anchor=base east, inner sep=0pt, text=tenue, font=\sffamily\fontsize{7.00}{8.40}\selectfont] at (104,323) {0..*};
+\node[anchor=base east, inner sep=0pt, text=tenue, font=\sffamily\fontsize{7.00}{8.40}\selectfont] at (104,366) {1};
+\node[anchor=base west, inner sep=0pt, text=tenue, font=\sffamily\fontsize{7.00}{8.40}\selectfont] at (122,344) {approfondito in};
+\path[draw=tenue, line width=0.64pt, fill=tenue] (208,336) -- (216,336) -- (212,343) -- cycle;
+\path[draw=bordo, line width=0.80pt] (378,488) -- (370,502) -- (386,502) -- cycle;
+\path[draw=bordo, line width=0.80pt] (378,502) -- (378,552);
+\path[draw=bordo, line width=0.80pt] (378,524) -- (112,524) -- (112,552);
+\end{tikzpicture}
+\renewcommand{\thefigure}{2a}
+\caption{Vista 1, modello dei dati: 13 classi, 7 composizioni, 1 generalizzazione}
+\label{fig:2a}
+\end{figure}
+
+Questa vista descrive le informazioni che URLearn produce e conserva. Al centro, in evidenza, c'è \textbf{Analisi}: è la classe che si ritrova in tutti e tre i diagrammi.
+
+\begin{itemize}
+\item{} \textbf{Sessione} rappresenta un visitatore anonimo (RF-18): ha un codice casuale (\texttt{id}) e la data di creazione. La composizione con Analisi si legge così: \emph{una sessione contiene zero o più analisi (\texttt{0..*}); ogni analisi appartiene a esattamente una sessione (\texttt{1})}. È una composizione, e non una semplice associazione, perché eliminando una sessione si eliminano anche tutte le sue analisi.
+\item{} \textbf{Analisi} è il risultato di un controllo (RF-11): l'indirizzo e il testo analizzati (entrambi \texttt{[0..1]}, ma almeno uno è sempre presente), il verdetto, il punteggio da 0 a 100, la descrizione dei dati personali nascosti (per esempio «1 numero di telefono»), lo stato della spiegazione in parole semplici e la data.
+\item{} \textbf{Verdetto} e \textbf{StatoSpiegazione} sono \emph{enumerazioni}: tipi che possono assumere solo i valori elencati. Un verdetto è SICURO, SOSPETTO o PERICOLOSO (RF-04). La spiegazione può essere IN\_PREPARAZIONE, PRONTA, INTERROTTA (il server si è fermato mentre la preparava) o NON\_RICHIESTA (analisi salvate prima che l'assistente venisse aggiunto). Non sono collegate da linee perché sono usate come \emph{tipo} degli attributi \texttt{verdetto} e \texttt{statoSpiegazione} di Analisi.
+\item{} \textbf{Segnale} è un indizio trovato durante l'analisi, per esempio un tono di urgenza o un nome di sito sospetto. Ha un identificativo, i punti di rischio che aggiunge, una descrizione in italiano, la sua origine (l'indirizzo inserito, il testo o un link nel testo) e le parole trovate. Un'analisi ne contiene da zero a molti.
+\item{} \textbf{UnitaFormativa} è una lezione della sezione \emph{Impara} (RF-16), con categoria, titolo, riassunto e l'elenco dei segnali che spiega. L'associazione \emph{approfondito in} va da Segnale a UnitaFormativa (il triangolino indica il verso di lettura) con molteplicità \texttt{1}: ogni segnale ha esattamente una lezione dedicata, e un test automatico lo controlla. È ciò che rende possibile il collegamento «Approfondisci» (RF-17).
+\item{} \textbf{SchedaSpiegazione} è in corsivo, quindi astratta: raccoglie ciò che hanno in comune le schede della pagina dei risultati, cioè il punteggio finale, quello del modello di IA e i punti aggiunti dalle regole. Ogni analisi ha da 1 a 7 schede (\texttt{1..7}): fino a 6 indirizzi e un testo. Le sottoclassi sono due:
+\begin{itemize}
+\item{} \textbf{SpiegazioneUrl}, una per ogni indirizzo analizzato: quello inserito più, al massimo, 5 link trovati nel testo. Contiene fino a 4 \textbf{FattoreModello} (\texttt{0..4}): le caratteristiche del sito che hanno pesato di più sul modello di IA, ciascuna con il suo valore, l'effetto (aumenta o riduce il rischio), la forza e il contributo numerico calcolato con il metodo SHAP (RF-06).
+\item{} \textbf{SpiegazioneTesto}, al massimo una per analisi, dedicata al testo del messaggio. Non ha attributi propri, perché eredita tutto dalla superclasse, e contiene le \textbf{FraseSospetta}: le frasi che fanno salire il rischio, con i punti che aggiungono.
+\end{itemize}
+\item{} \textbf{Segmento} è un pezzo del testo o dell'indirizzo, con i motivi per cui viene evidenziato (RF-08). Ogni scheda è divisa in uno o più segmenti (\texttt{1..*}): uniti, ricostruiscono il testo originale, e la pagina colora quelli che hanno dei motivi.
+\item{} \textbf{SpiegazioneAssistente} è la spiegazione in parole semplici (RF-07): la fonte (assistente IA oppure testo automatico di riserva), da 1 a 4 frasi, un consiglio e il numero di frasi dell'LLM scartate dal controllo di fedeltà (RF-09). La molteplicità è \texttt{0..1} perché nei primi secondi dopo il verdetto la spiegazione non esiste ancora.
+\end{itemize}
+
+\subsection*{Vista 2: le classi che svolgono il lavoro}
+\phantomsection\addcontentsline{toc}{subsection}{Vista 2: le classi che svolgono il lavoro}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=0.02085cm, y=-0.02085cm]
+\path[use as bounding box] (0,0) rectangle (760,1132);
+\node[anchor=base west, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{8.90}{10.68}\selectfont\bfseries] at (24,32) {Le pagine chiamano solo l’API; l’API coordina analisi, spiegazione e database};
+\node[anchor=base west, inner sep=0pt, text=tenue, font=\sffamily\fontsize{6.82}{8.19}\selectfont] at (24,52) {Vista 2 di 2: le classi che svolgono il lavoro. Frecce tratteggiate: dipendenze (una classe usa l’altra).};
+\path[draw=bordo, line width=0.74pt, rounded corners=1.78pt] (24,76) rectangle ++(332,112);
+\node[anchor=base, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{7.41}{8.90}\selectfont\bfseries] at (190,95) {PaginaAnalisi};
+\path[draw=bordo, line width=0.59pt] (24,104) -- (356,104);
+\path[draw=bordo, line width=0.59pt] (24,116) -- (356,116);
+\node[anchor=base west, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{6.82}{8.19}\selectfont] at (34,132) {+ inviaAnalisi(url : String, testo : String)};
+\node[anchor=base west, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{6.82}{8.19}\selectfont] at (34,148) {+ mostraRisultato(a : Analisi)};
+\node[anchor=base west, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{6.82}{8.19}\selectfont] at (34,164) {+ attendiSpiegazione(id : Integer)};
+\node[anchor=base west, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{6.82}{8.19}\selectfont] at (34,180) {+ mostraAssistente(sp : SpiegazioneAssistente)};
+\path[draw=bordo, line width=0.74pt, rounded corners=1.78pt] (388,76) rectangle ++(332,108);
+\node[anchor=base, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{7.41}{8.90}\selectfont\bfseries] at (554,95) {PaginaCronologia};
+\path[draw=bordo, line width=0.59pt] (388,104) -- (720,104);
+\node[anchor=base west, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{6.82}{8.19}\selectfont] at (398,120) {- paginaCorrente : Integer = 1};
+\path[draw=bordo, line width=0.59pt] (388,128) -- (720,128);
+\node[anchor=base west, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{6.82}{8.19}\selectfont] at (398,144) {+ caricaPagina()};
+\node[anchor=base west, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{6.82}{8.19}\selectfont] at (398,160) {+ eliminaVoce(a : Analisi)};
+\node[anchor=base west, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{6.82}{8.19}\selectfont] at (398,176) {+ svuotaCronologia()};
+\path[draw=bordo, line width=0.74pt, rounded corners=1.78pt] (24,244) rectangle ++(332,124);
+\node[anchor=base, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{7.41}{8.90}\selectfont\bfseries] at (190,263) {RichiestaAnalisi};
+\path[draw=bordo, line width=0.59pt] (24,272) -- (356,272);
+\node[anchor=base west, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{6.82}{8.19}\selectfont] at (34,288) {- url : String [0..1]};
+\node[anchor=base west, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{6.82}{8.19}\selectfont] at (34,304) {- testo : String [0..1]};
+\node[anchor=base west, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{6.82}{8.19}\selectfont] at (34,320) {- forzaNuova : Boolean = false};
+\path[draw=bordo, line width=0.59pt] (24,328) -- (356,328);
+\node[anchor=base west, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{6.82}{8.19}\selectfont] at (34,344) {- controllaUrl(v : String) : String};
+\node[anchor=base west, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{6.82}{8.19}\selectfont] at (34,360) {- controllaTesto(v : String) : String};
+\path[draw=accento, line width=1.19pt, fill=accento, fill opacity=0.12, rounded corners=1.78pt] (388,244) rectangle ++(332,204);
+\node[anchor=base, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{7.41}{8.90}\selectfont\bfseries] at (554,263) {ApiURLearn};
+\path[draw=accento, line width=0.59pt] (388,272) -- (720,272);
+\node[anchor=base west, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{6.82}{8.19}\selectfont] at (398,288) {- nomeCookie : String = “urlearn\_sessione”};
+\path[draw=accento, line width=0.59pt] (388,296) -- (720,296);
+\node[anchor=base west, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{6.82}{8.19}\selectfont] at (398,312) {+ analizza(r : RichiestaAnalisi) : Analisi};
+\node[anchor=base west, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{6.82}{8.19}\selectfont] at (398,328) {+ dettaglioAnalisi(id : Integer) : Analisi};
+\node[anchor=base west, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{6.82}{8.19}\selectfont] at (398,344) {+ leggiSpiegazione(id : Integer) : SpiegazioneAssistente};
+\node[anchor=base west, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{6.82}{8.19}\selectfont] at (398,360) {+ cronologia(v : Verdetto, dal : Date, al : Date)};
+\node[anchor=base west, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{6.82}{8.19}\selectfont] at (414,376) {: Analisi [0..*]};
+\node[anchor=base west, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{6.82}{8.19}\selectfont] at (398,392) {+ eliminaAnalisi(id : Integer)};
+\node[anchor=base west, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{6.82}{8.19}\selectfont] at (398,408) {+ svuotaCronologia() : Integer};
+\node[anchor=base west, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{6.82}{8.19}\selectfont] at (398,424) {- sessioneCorrente() : Sessione};
+\node[anchor=base west, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{6.82}{8.19}\selectfont] at (398,440) {- preparaSpiegazione(id : Integer, a : Analisi)};
+\path[draw=bordo, line width=0.74pt, rounded corners=1.78pt] (24,496) rectangle ++(332,124);
+\node[anchor=base, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{7.41}{8.90}\selectfont\bfseries] at (190,515) {AnalisiCombinata};
+\path[draw=bordo, line width=0.59pt] (24,524) -- (356,524);
+\node[anchor=base west, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{6.82}{8.19}\selectfont] at (34,540) {- massimoLink : Integer = 5};
+\path[draw=bordo, line width=0.59pt] (24,548) -- (356,548);
+\node[anchor=base west, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{6.82}{8.19}\selectfont] at (34,564) {+ mascheraInput(r : RichiestaAnalisi) : RichiestaAnalisi};
+\node[anchor=base west, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{6.82}{8.19}\selectfont] at (34,580) {+ analizza(url : String, testo : String) : Analisi};
+\node[anchor=base west, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{6.82}{8.19}\selectfont] at (34,596) {- combinaPunteggi(url : Integer [0..*],};
+\node[anchor=base west, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{6.82}{8.19}\selectfont] at (50,612) {testo : Integer [0..1]) : Integer};
+\path[draw=bordo, line width=0.74pt, rounded corners=1.78pt] (388,496) rectangle ++(332,156);
+\node[anchor=base, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{7.41}{8.90}\selectfont\bfseries] at (554,515) {GeneratoreSpiegazione};
+\path[draw=bordo, line width=0.59pt] (388,524) -- (720,524);
+\node[anchor=base west, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{6.82}{8.19}\selectfont] at (398,540) {- modelloLlm : String = “qwen2.5:7b”};
+\node[anchor=base west, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{6.82}{8.19}\selectfont] at (398,556) {- tempoMassimo : Real = 8};
+\path[draw=bordo, line width=0.59pt] (388,564) -- (720,564);
+\node[anchor=base west, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{6.82}{8.19}\selectfont] at (398,580) {+ generaSpiegazione(a : Analisi) : SpiegazioneAssistente};
+\node[anchor=base west, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{6.82}{8.19}\selectfont] at (398,596) {- costruisciFatti(a : Analisi) : String [1..*]};
+\node[anchor=base west, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{6.82}{8.19}\selectfont] at (398,612) {- verificaFrase(frase : String) : Boolean};
+\node[anchor=base west, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{6.82}{8.19}\selectfont] at (398,628) {- spiegazioneDiRiserva(a : Analisi)};
+\node[anchor=base west, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{6.82}{8.19}\selectfont] at (414,644) {: SpiegazioneAssistente};
+\path[draw=bordo, line width=0.74pt, rounded corners=1.78pt] (24,700) rectangle ++(332,124);
+\node[anchor=base, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{7.41}{8.90}\selectfont\bfseries] at (190,719) {AnalizzatoreTesto};
+\path[draw=bordo, line width=0.59pt] (24,728) -- (356,728);
+\node[anchor=base west, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{6.82}{8.19}\selectfont] at (34,744) {- codificatore : SentenceTransformer};
+\node[anchor=base west, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{6.82}{8.19}\selectfont] at (34,760) {- classificatore : LogisticRegression};
+\node[anchor=base west, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{6.82}{8.19}\selectfont] at (34,776) {- frasiMassime : Integer = 20};
+\path[draw=bordo, line width=0.59pt] (24,784) -- (356,784);
+\node[anchor=base west, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{6.82}{8.19}\selectfont] at (34,800) {+ analizzaTesto(testo : String) : SpiegazioneTesto};
+\node[anchor=base west, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{6.82}{8.19}\selectfont] at (34,816) {- contributiFrasi(testo : String) : FraseSospetta [0..*]};
+\path[draw=bordo, line width=0.74pt, rounded corners=1.78pt] (388,700) rectangle ++(332,92);
+\node[anchor=base, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{7.41}{8.90}\selectfont\bfseries] at (554,719) {AnalizzatoreURL};
+\path[draw=bordo, line width=0.59pt] (388,728) -- (720,728);
+\node[anchor=base west, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{6.82}{8.19}\selectfont] at (398,744) {- modello : LGBMClassifier};
+\node[anchor=base west, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{6.82}{8.19}\selectfont] at (398,760) {- fattoriMassimi : Integer = 4};
+\path[draw=bordo, line width=0.59pt] (388,768) -- (720,768);
+\node[anchor=base west, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{6.82}{8.19}\selectfont] at (398,784) {+ analizzaUrl(url : String) : SpiegazioneUrl};
+\path[draw=bordo, line width=0.74pt, rounded corners=1.78pt] (220,872) rectangle ++(500,236);
+\node[anchor=base, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{7.41}{8.90}\selectfont\bfseries] at (470,891) {Database};
+\path[draw=bordo, line width=0.59pt] (220,900) -- (720,900);
+\node[anchor=base west, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{6.82}{8.19}\selectfont] at (230,916) {- percorso : String};
+\node[anchor=base west, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{6.82}{8.19}\selectfont] at (230,932) {- giorniConservazione : Integer = 90};
+\path[draw=bordo, line width=0.59pt] (220,940) -- (720,940);
+\node[anchor=base west, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{6.82}{8.19}\selectfont] at (230,956) {+ creaSessione() : Sessione};
+\node[anchor=base west, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{6.82}{8.19}\selectfont] at (230,972) {+ salvaAnalisi(s : Sessione, a : Analisi) : Integer};
+\node[anchor=base west, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{6.82}{8.19}\selectfont] at (230,988) {+ cercaAnalisiUguale(s : Sessione, r : RichiestaAnalisi) : Analisi [0..1]};
+\node[anchor=base west, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{6.82}{8.19}\selectfont] at (230,1004) {+ leggiAnalisi(id : Integer, s : Sessione) : Analisi [0..1]};
+\node[anchor=base west, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{6.82}{8.19}\selectfont] at (230,1020) {+ cercaAnalisi(s : Sessione, v : Verdetto, dal : Date, al : Date) : Analisi [0..*]};
+\node[anchor=base west, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{6.82}{8.19}\selectfont] at (230,1036) {+ aggiornaSpiegazione(id : Integer, sp : SpiegazioneAssistente)};
+\node[anchor=base west, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{6.82}{8.19}\selectfont] at (230,1052) {+ leggiSpiegazione(id : Integer, s : Sessione) : SpiegazioneAssistente [0..1]};
+\node[anchor=base west, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{6.82}{8.19}\selectfont] at (230,1068) {+ eliminaAnalisi(id : Integer, s : Sessione) : Boolean};
+\node[anchor=base west, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{6.82}{8.19}\selectfont] at (230,1084) {+ svuotaCronologia(s : Sessione) : Integer};
+\node[anchor=base west, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{6.82}{8.19}\selectfont] at (230,1100) {+ eliminaScadute(giorni : Integer = 90) : Integer};
+\path[draw=bordo, line width=0.74pt, dash pattern=on 2.97pt off 2.37pt, -{Straight Barb[length=2.94pt,width=5.34pt]}] (356,158) -- (372,158) -- (372,268) -- (387,268);
+\path[draw=bordo, line width=0.74pt, dash pattern=on 2.97pt off 2.37pt, -{Straight Barb[length=2.94pt,width=5.34pt]}] (554,184) -- (554,243);
+\path[draw=bordo, line width=0.74pt, dash pattern=on 2.97pt off 2.37pt, -{Straight Barb[length=2.94pt,width=5.34pt]}] (388,306) -- (357,306);
+\path[draw=bordo, line width=0.74pt, dash pattern=on 2.97pt off 2.37pt, -{Straight Barb[length=2.94pt,width=5.34pt]}] (388,430) -- (372,430) -- (372,520) -- (357,520);
+\path[draw=bordo, line width=0.74pt, dash pattern=on 2.97pt off 2.37pt, -{Straight Barb[length=2.94pt,width=5.34pt]}] (554,448) -- (554,495);
+\path[draw=bordo, line width=0.74pt, dash pattern=on 2.97pt off 2.37pt, -{Straight Barb[length=2.94pt,width=5.34pt]}] (720,284) -- (740,284) -- (740,990) -- (721,990);
+\path[draw=bordo, line width=0.74pt, dash pattern=on 2.97pt off 2.37pt, -{Straight Barb[length=2.94pt,width=5.34pt]}] (190,620) -- (190,699);
+\path[draw=bordo, line width=0.74pt, dash pattern=on 2.97pt off 2.37pt, -{Straight Barb[length=2.94pt,width=5.34pt]}] (356,602) -- (372,602) -- (372,724) -- (387,724);
+\path[draw=bordo, line width=0.74pt, -{Straight Barb[length=2.94pt,width=5.34pt]}] (190,188) -- (190,243);
+\node[anchor=base west, inner sep=0pt, text=tenue, font=\sffamily\fontsize{6.53}{7.83}\selectfont] at (200,222) {ultimaRichiesta};
+\node[anchor=base east, inner sep=0pt, text=tenue, font=\sffamily\fontsize{6.53}{7.83}\selectfont] at (182,238) {0..1};
+\end{tikzpicture}
+\renewcommand{\thefigure}{2b}
+\caption{Vista 2, classi di servizio: 9 classi e le loro dipendenze}
+\label{fig:2b}
+\end{figure}
+
+Questa vista mostra \emph{chi fa che cosa}, dal browser fino al database. In evidenza c'è \textbf{ApiURLearn}, il punto da cui passa ogni richiesta.
+
+\begin{itemize}
+\item{} \textbf{PaginaAnalisi} è la pagina «Analizza» nel browser (file \texttt{analizza.js} e \texttt{spiegazione.js}): invia l'analisi, mostra il risultato, chiede la spiegazione finché non è pronta e infine la mostra. L'associazione con \textbf{RichiestaAnalisi} ha il nome di ruolo \texttt{ultimaRichiesta} e molteplicità \texttt{0..1}: la pagina ricorda l'ultima richiesta inviata, che serve al pulsante «Analizza di nuovo» (RF-14).
+\item{} \textbf{PaginaCronologia} (\texttt{cronologia.js}) carica una pagina di risultati, elimina una voce o svuota tutto (RF-12, RF-15). La pagina \emph{Impara} non compare perché non usa l'API: legge il file \texttt{impara.json}, le cui voci sono le UnitaFormativa della vista 1.
+\item{} \textbf{RichiestaAnalisi} è ciò che il browser invia: indirizzo, testo e la scelta di forzare una nuova analisi. Le due operazioni private controllano l'input prima di qualunque analisi e producono i messaggi di errore in italiano (RF-03).
+\item{} \textbf{ApiURLearn} è l'interfaccia REST del server: l'unica porta d'ingresso, che tiene separata l'interfaccia dal nucleo di analisi (RNF-22). Ogni operazione pubblica corrisponde a un indirizzo delle API: per esempio \texttt{analizza} è \texttt{POST /api/analyses}. Le operazioni private riconoscono la sessione dal cookie \texttt{urlearn\_sessione} e avviano la spiegazione in sottofondo.
+\item{} \textbf{AnalisiCombinata} coordina l'analisi: nasconde i dati personali, chiama i due analizzatori (al massimo 5 link per testo, come dice l'attributo \texttt{massimoLink = 5}) e combina i punteggi in un unico verdetto (RF-05).
+\item{} \textbf{AnalizzatoreTesto} trasforma il testo in numeri con un modello multilingue (\texttt{SentenceTransformer}) e lo classifica con una regressione logistica (\texttt{LogisticRegression}); calcola anche quanto ogni frase pesa sul risultato.
+\item{} \textbf{AnalizzatoreURL} valuta il nome del sito con un modello LightGBM (\texttt{LGBMClassifier}) e restituisce al massimo 4 fattori, in accordo con la molteplicità \texttt{0..4} della vista 1.
+\item{} \textbf{GeneratoreSpiegazione} trasforma l'analisi in un elenco di fatti, chiede all'LLM (\texttt{qwen2.5:7b}) di spiegarli in parole semplici entro 8 secondi, controlla ogni frase e, se serve, usa la spiegazione di riserva (RF-07, RF-09, RNF-18).
+\item{} \textbf{Database} salva e legge i dati in SQLite. Quasi tutte le operazioni ricevono la sessione \texttt{s}: così ognuno vede soltanto le proprie analisi. \texttt{eliminaScadute} cancella le analisi più vecchie di 90 giorni (RNF-16).
+\end{itemize}
+
+\section{Diagramma di sequenza}
+
+Il diagramma di sequenza risponde alla domanda \emph{«chi chiama chi, in che ordine e con quali dati?»}. Racconta \textbf{un solo scenario} di un caso d'uso, messaggio per messaggio, con il tempo che scorre dall'alto verso il basso. Lo scenario scelto è il caso d'uso principale, \emph{Analizza link o messaggio} (UC1), nella sua forma più completa: l'utente incolla il testo di un SMS che contiene un link, quindi lavorano sia il modello del testo sia quello degli indirizzi.
+
+\subsection*{Come si legge}
+\phantomsection\addcontentsline{toc}{subsection}{Come si legge}
+
+\begin{itemize}
+\item{} \textbf{Linee di vita}: in alto ogni partecipante, in un rettangolo \texttt{nome:Classe} (il nome dell'oggetto si può omettere, come in \texttt{:ApiURLearn}) oppure come omino se è un attore. Sotto, la linea tratteggiata indica che il partecipante esiste nel tempo.
+\item{} \textbf{Barre di attivazione}: i rettangoli stretti sulle linee di vita mostrano quando un oggetto sta lavorando. Una barra annidata, spostata di lato, indica un'operazione che l'oggetto chiama su sé stesso (\emph{automessaggio}, la freccia che parte e torna sulla stessa linea).
+\item{} \textbf{Messaggio sincrono} (linea continua, punta piena): chi chiama si ferma e aspetta la risposta. È la normale chiamata di un'operazione.
+\item{} \textbf{Messaggio asincrono} (linea continua, punta aperta): chi lo invia prosegue senza aspettare. In URLearn è l'avvio della spiegazione in sottofondo.
+\item{} \textbf{Risposta} (linea tratteggiata, punta aperta): il ritorno di un messaggio sincrono, con il valore restituito. Quando l'operazione non restituisce nulla, la risposta si omette.
+\item{} \textbf{«create»} (tratteggio verso il rettangolo di un nuovo oggetto): l'oggetto nasce in quel momento, e la sua linea di vita comincia più in basso delle altre.
+\item{} \textbf{Frammenti combinati} (riquadri con un'etichetta a pentagono in alto a sinistra): \texttt{alt} sceglie tra alternative con una condizione tra parentesi quadre (la \emph{guardia}); \texttt{opt} esegue il contenuto solo se la guardia è vera; \texttt{loop} lo ripete, e \texttt{loop(1,20)} significa da 1 a 20 volte; \texttt{par} esegue le sue parti in parallelo; \texttt{ref} rimanda a un'altra interazione. La cornice esterna \texttt{sd} racchiude il diagramma e ne porta il nome.
+\end{itemize}
+
+\subsection*{Figura 3a: dall'invio al verdetto}
+\phantomsection\addcontentsline{toc}{subsection}{Figura 3a: dall'invio al verdetto}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=0.02237cm, y=-0.02237cm]
+\path[use as bounding box] (0,0) rectangle (760,972);
+\node[anchor=base west, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{9.55}{11.46}\selectfont\bfseries] at (24,32) {Il verdetto arriva subito; la spiegazione si prepara dopo, in sottofondo};
+\node[anchor=base west, inner sep=0pt, text=tenue, font=\sffamily\fontsize{7.32}{8.78}\selectfont] at (24,52) {Scenario: l’utente incolla il testo di un SMS con un link. In evidenza la risposta con il verdetto.};
+\path[draw=bordo, line width=0.89pt] (36,96) circle [radius=3.82pt];
+\path[draw=bordo, line width=0.89pt] (36,102) -- (36,116);
+\path[draw=bordo, line width=0.89pt] (26,107) -- (46,107);
+\path[draw=bordo, line width=0.89pt] (36,116) -- (27,127);
+\path[draw=bordo, line width=0.89pt] (36,116) -- (45,127);
+\node[anchor=base, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{7.00}{8.40}\selectfont\bfseries] at (36,140) {Utente};
+\path[draw=bordo, line width=0.80pt, rounded corners=1.91pt] (129.9,100) rectangle ++(92.3,26);
+\node[anchor=base, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{6.68}{8.02}\selectfont\bfseries] at (176,117) {:PaginaAnalisi};
+\path[draw=bordo, line width=0.80pt, rounded corners=1.91pt] (228.5,100) rectangle ++(75.1,26);
+\node[anchor=base, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{6.68}{8.02}\selectfont\bfseries] at (266,117) {:ApiURLearn};
+\path[draw=bordo, line width=0.80pt, rounded corners=1.91pt] (329.3,100) rectangle ++(109.5,26);
+\node[anchor=base, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{6.68}{8.02}\selectfont\bfseries] at (384,117) {:AnalisiCombinata};
+\path[draw=bordo, line width=0.80pt, rounded corners=1.91pt] (444.4,100) rectangle ++(115.2,26);
+\node[anchor=base, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{6.68}{8.02}\selectfont\bfseries] at (502,117) {:AnalizzatoreTesto};
+\path[draw=bordo, line width=0.80pt, rounded corners=1.91pt] (564.1,100) rectangle ++(103.7,26);
+\node[anchor=base, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{6.68}{8.02}\selectfont\bfseries] at (616,117) {:AnalizzatoreURL};
+\path[draw=bordo, line width=0.80pt, rounded corners=1.91pt] (672.2,100) rectangle ++(63.6,26);
+\node[anchor=base, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{6.68}{8.02}\selectfont\bfseries] at (704,117) {:Database};
+\path[draw=griglia, line width=0.80pt, dash pattern=on 2.55pt off 2.55pt] (36,148) -- (36,954);
+\path[draw=griglia, line width=0.80pt, dash pattern=on 2.55pt off 2.55pt] (176,126) -- (176,864);
+\path[draw=griglia, line width=0.80pt, dash pattern=on 2.55pt off 2.55pt] (176,908) -- (176,954);
+\path[draw=griglia, line width=0.80pt, dash pattern=on 2.55pt off 2.55pt] (266,126) -- (266,864);
+\path[draw=griglia, line width=0.80pt, dash pattern=on 2.55pt off 2.55pt] (266,908) -- (266,954);
+\path[draw=griglia, line width=0.80pt, dash pattern=on 2.55pt off 2.55pt] (384,126) -- (384,864);
+\path[draw=griglia, line width=0.80pt, dash pattern=on 2.55pt off 2.55pt] (384,908) -- (384,954);
+\path[draw=griglia, line width=0.80pt, dash pattern=on 2.55pt off 2.55pt] (502,126) -- (502,864);
+\path[draw=griglia, line width=0.80pt, dash pattern=on 2.55pt off 2.55pt] (502,908) -- (502,954);
+\path[draw=griglia, line width=0.80pt, dash pattern=on 2.55pt off 2.55pt] (616,126) -- (616,864);
+\path[draw=griglia, line width=0.80pt, dash pattern=on 2.55pt off 2.55pt] (616,908) -- (616,954);
+\path[draw=griglia, line width=0.80pt, dash pattern=on 2.55pt off 2.55pt] (704,126) -- (704,864);
+\path[draw=griglia, line width=0.80pt, dash pattern=on 2.55pt off 2.55pt] (704,908) -- (704,954);
+\path[draw=bordo, line width=0.70pt] (171,176) rectangle ++(10,762);
+\path[draw=bordo, line width=0.70pt] (261,202) rectangle ++(10,556);
+\path[draw=bordo, line width=0.70pt] (266,228) rectangle ++(10,20);
+\path[draw=bordo, line width=0.70pt] (379,262) rectangle ++(10,26);
+\path[draw=bordo, line width=0.70pt] (699,314) rectangle ++(10,26);
+\path[draw=bordo, line width=0.70pt] (379,448) rectangle ++(10,196);
+\path[draw=bordo, line width=0.70pt] (497,474) rectangle ++(10,26);
+\path[draw=bordo, line width=0.70pt] (611,550) rectangle ++(10,26);
+\path[draw=bordo, line width=0.70pt] (384,610) rectangle ++(10,20);
+\path[draw=bordo, line width=0.70pt] (699,670) rectangle ++(10,26);
+\path[draw=bordo, line width=0.70pt] (166,800) rectangle ++(10,20);
+\path[draw=bordo, line width=0.70pt] (166,834) rectangle ++(10,20);
+\path[draw=bordo, line width=0.70pt] (120,358) rectangle ++(622,416);
+\path[draw=bordo, line width=0.70pt] (120,376) -- (151.32,376) -- (158.32,369) -- (158.32,358);
+\node[anchor=base west, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{7.00}{8.40}\selectfont\bfseries] at (126,371) {alt};
+\path[draw=bordo, line width=0.70pt, dash pattern=on 3.82pt off 2.55pt] (120,414) -- (742,414);
+\node[anchor=base west, inner sep=0pt, text=tenue, font=\sffamily\fontsize{7.00}{8.40}\selectfont] at (165.3,371) {[contenuto già analizzato]};
+\node[anchor=base west, inner sep=0pt, text=tenue, font=\sffamily\fontsize{7.00}{8.40}\selectfont] at (126,430) {[else]};
+\path[draw=bordo, line width=0.70pt] (320,516) rectangle ++(368,72);
+\path[draw=bordo, line width=0.70pt] (320,534) -- (357.1,534) -- (364.1,527) -- (364.1,516);
+\node[anchor=base west, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{7.00}{8.40}\selectfont\bfseries] at (326,529) {loop};
+\node[anchor=base west, inner sep=0pt, text=tenue, font=\sffamily\fontsize{7.00}{8.40}\selectfont] at (371.1,529) {[per ogni link nel testo, al massimo 5]};
+\path[draw=bordo, line width=0.80pt, -{Triangle[length=6.36pt,width=5.41pt]}] (36,176) -- (171,176);
+\node[anchor=base, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{7.00}{8.40}\selectfont] at (103.5,171) {inviaAnalisi(url, testo)};
+\path[draw=bordo, line width=0.80pt, -{Triangle[length=6.36pt,width=5.41pt]}] (181,202) -- (261,202);
+\node[anchor=base, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{7.00}{8.40}\selectfont] at (221,197) {analizza(r)};
+\path[draw=bordo, line width=0.80pt, -{Triangle[length=6.36pt,width=5.41pt]}] (271,228) -- (297,228) -- (297,242) -- (277,242);
+\node[anchor=base west, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{7.00}{8.40}\selectfont] at (275,223) {sessioneCorrente()};
+\path[draw=bordo, line width=0.80pt, -{Triangle[length=6.36pt,width=5.41pt]}] (271,262) -- (379,262);
+\node[anchor=base, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{7.00}{8.40}\selectfont] at (325,257) {mascheraInput(r)};
+\path[draw=bordo, line width=0.80pt, dash pattern=on 3.18pt off 2.55pt, -{Straight Barb[length=3.15pt,width=5.73pt]}] (379,288) -- (271,288);
+\node[anchor=base, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{7.00}{8.40}\selectfont] at (325,283) {r mascherata};
+\path[draw=bordo, line width=0.80pt, -{Triangle[length=6.36pt,width=5.41pt]}] (271,314) -- (699,314);
+\node[anchor=base, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{7.00}{8.40}\selectfont] at (485,309) {cercaAnalisiUguale(s, r)};
+\path[draw=bordo, line width=0.80pt, dash pattern=on 3.18pt off 2.55pt, -{Straight Barb[length=3.15pt,width=5.73pt]}] (699,340) -- (271,340);
+\node[anchor=base, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{7.00}{8.40}\selectfont] at (485,335) {precedente};
+\path[draw=bordo, line width=0.80pt, dash pattern=on 3.18pt off 2.55pt, -{Straight Barb[length=3.15pt,width=5.73pt]}] (261,398) -- (181,398);
+\node[anchor=base, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{7.00}{8.40}\selectfont] at (221,393) {precedente};
+\path[draw=bordo, line width=0.80pt, -{Triangle[length=6.36pt,width=5.41pt]}] (271,448) -- (379,448);
+\node[anchor=base west, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{7.00}{8.40}\selectfont] at (277,443) {analizza(url, testo)};
+\path[draw=bordo, line width=0.80pt, -{Triangle[length=6.36pt,width=5.41pt]}] (389,474) -- (497,474);
+\node[anchor=base west, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{7.00}{8.40}\selectfont] at (395,469) {analizzaTesto(testo)};
+\path[draw=bordo, line width=0.80pt, dash pattern=on 3.18pt off 2.55pt, -{Straight Barb[length=3.15pt,width=5.73pt]}] (497,500) -- (389,500);
+\node[anchor=base, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{7.00}{8.40}\selectfont] at (443,495) {scheda, link};
+\path[draw=bordo, line width=0.80pt, -{Triangle[length=6.36pt,width=5.41pt]}] (389,550) -- (611,550);
+\node[anchor=base, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{7.00}{8.40}\selectfont] at (500,545) {analizzaUrl(link)};
+\path[draw=bordo, line width=0.80pt, dash pattern=on 3.18pt off 2.55pt, -{Straight Barb[length=3.15pt,width=5.73pt]}] (611,576) -- (389,576);
+\node[anchor=base, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{7.00}{8.40}\selectfont] at (500,571) {scheda del link};
+\path[draw=bordo, line width=0.80pt, -{Triangle[length=6.36pt,width=5.41pt]}] (389,610) -- (415,610) -- (415,624) -- (395,624);
+\node[anchor=base west, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{7.00}{8.40}\selectfont] at (393,605) {combinaPunteggi(url, testo)};
+\path[draw=bordo, line width=0.80pt, dash pattern=on 3.18pt off 2.55pt, -{Straight Barb[length=3.15pt,width=5.73pt]}] (379,644) -- (271,644);
+\node[anchor=base, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{7.00}{8.40}\selectfont] at (325,639) {a};
+\path[draw=bordo, line width=0.80pt, -{Triangle[length=6.36pt,width=5.41pt]}] (271,670) -- (699,670);
+\node[anchor=base, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{7.00}{8.40}\selectfont] at (485,665) {salvaAnalisi(s, a)};
+\path[draw=bordo, line width=0.80pt, dash pattern=on 3.18pt off 2.55pt, -{Straight Barb[length=3.15pt,width=5.73pt]}] (699,696) -- (271,696);
+\node[anchor=base, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{7.00}{8.40}\selectfont] at (485,691) {id};
+\path[draw=bordo, line width=0.80pt, -{Straight Barb[length=3.15pt,width=5.73pt]}] (271,722) -- (297,722) -- (297,736) -- (277,736);
+\node[anchor=base west, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{7.00}{8.40}\selectfont] at (275,717) {preparaSpiegazione(id, a)};
+\path[draw=accento, line width=1.27pt, dash pattern=on 3.18pt off 2.55pt, -{Straight Barb[length=3.92pt,width=7.13pt]}] (261,758) -- (181,758);
+\node[anchor=base, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{7.00}{8.40}\selectfont] at (221,753) {a};
+\path[draw=bordo, line width=0.80pt, -{Triangle[length=6.36pt,width=5.41pt]}] (171,800) -- (145,800) -- (145,814) -- (165,814);
+\node[anchor=base east, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{7.00}{8.40}\selectfont] at (167,795) {mostraRisultato(a)};
+\path[draw=bordo, line width=0.80pt, -{Triangle[length=6.36pt,width=5.41pt]}] (171,834) -- (145,834) -- (145,848) -- (165,848);
+\node[anchor=base east, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{7.00}{8.40}\selectfont] at (167,829) {attendiSpiegazione(id)};
+\path[draw=bordo, line width=0.80pt, dash pattern=on 3.18pt off 2.55pt, -{Straight Barb[length=3.15pt,width=5.73pt]}] (171,938) -- (36,938);
+\node[anchor=base, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{7.00}{8.40}\selectfont] at (103.5,933) {esito e spiegazione};
+\path[draw=bordo, line width=0.70pt] (120,864) rectangle ++(624,44);
+\path[draw=bordo, line width=0.70pt] (120,882) -- (150,882) -- (157,875) -- (157,864);
+\node[anchor=base west, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{7.00}{8.40}\selectfont\bfseries] at (126,877) {ref};
+\node[anchor=base, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{7.32}{8.78}\selectfont] at (432,891) {Prepara e mostra la spiegazione (figura 3b)};
+\path[draw=bordo, line width=0.70pt] (12,70) rectangle ++(736,890);
+\path[draw=bordo, line width=0.70pt] (12,88) -- (216.58,88) -- (223.58,81) -- (223.58,70);
+\node[anchor=base west, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{7.00}{8.40}\selectfont\bfseries] at (18,83) {sd Analizza un messaggio con link};
+\end{tikzpicture}
+\renewcommand{\thefigure}{3a}
+\caption{sd Analizza un messaggio con link: 7 linee di vita, frammenti alt, loop e ref}
+\label{fig:3a}
+\end{figure}
+
+\begin{enumerate}
+\item{} L'utente incolla il messaggio e preme «Analizza»: la pagina riceve \texttt{inviaAnalisi(url, testo)} e manda all'API la richiesta \texttt{r} con \texttt{analizza(r)}.
+\item{} L'API riconosce il visitatore dal cookie con l'automessaggio \texttt{sessioneCorrente()} e ottiene la sessione \texttt{s} (RF-18). Se è la prima analisi fatta da quel browser, la crea prima di salvare il risultato.
+\item{} Prima di qualunque altra operazione, \texttt{mascheraInput(r)} nasconde i dati personali: da qui in avanti tutti lavorano sulla richiesta mascherata (RNF-16, RNF-17).
+\item{} \texttt{cercaAnalisiUguale(s, r)} controlla se la stessa sessione ha già analizzato lo stesso contenuto (RF-14). Qui si apre il frammento \textbf{alt}, con due alternative che si escludono a vicenda:
+\begin{itemize}
+\item{} \textbf{[contenuto già analizzato]}: l'API restituisce subito l'analisi precedente, senza rifarla. È il comportamento del caso d'uso \emph{Recupera risultato salvato}, che nel diagramma dei casi d'uso estende UC1 con la stessa condizione.
+\item{} \textbf{[else]}: \texttt{analizza(url, testo)} passa il lavoro ad AnalisiCombinata, che chiama \texttt{analizzaTesto(testo)} e riceve la scheda del testo e l'elenco dei link trovati. Il frammento \textbf{loop} ripete \texttt{analizzaUrl(link)} per ogni link, al massimo 5. L'automessaggio \texttt{combinaPunteggi(url, testo)} unisce i punteggi nel verdetto finale (RF-04, RF-05) e l'analisi \texttt{a} torna all'API. L'API la salva con \texttt{salvaAnalisi(s, a)} (RF-11), riceve il numero \texttt{id}, avvia la spiegazione con il messaggio \textbf{asincrono} \texttt{preparaSpiegazione(id, a)} e, senza aspettarla, restituisce \texttt{a} alla pagina.
+\end{itemize}
+\item{} La risposta in evidenza è il momento in cui il verdetto arriva alla pagina, quando la spiegazione in parole semplici non esiste ancora. È così che il verdetto può comparire entro 3 secondi (RNF-01) anche se l'LLM ne impiega diversi.
+\item{} La pagina mostra il risultato con \texttt{mostraRisultato(a)} e avvia l'attesa con \texttt{attendiSpiegazione(id)}.
+\end{enumerate}
+
+\subsection*{Figura 3b: la spiegazione in sottofondo}
+\phantomsection\addcontentsline{toc}{subsection}{Figura 3b: la spiegazione in sottofondo}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=0.02237cm, y=-0.02237cm]
+\path[use as bounding box] (0,0) rectangle (760,820);
+\node[anchor=base west, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{9.55}{11.46}\selectfont\bfseries] at (24,32) {Mentre l’LLM scrive, la pagina chiede ogni secondo se la spiegazione è pronta};
+\node[anchor=base west, inner sep=0pt, text=tenue, font=\sffamily\fontsize{7.32}{8.78}\selectfont] at (24,52) {Interazione richiamata dal riquadro ref della figura 3a. I due operandi di par avvengono in parallelo.};
+\path[draw=bordo, line width=0.80pt, rounded corners=1.91pt] (19.9,100) rectangle ++(92.3,26);
+\node[anchor=base, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{6.68}{8.02}\selectfont\bfseries] at (66,117) {:PaginaAnalisi};
+\path[draw=bordo, line width=0.80pt, rounded corners=1.91pt] (150.5,100) rectangle ++(75.1,26);
+\node[anchor=base, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{6.68}{8.02}\selectfont\bfseries] at (188,117) {:ApiURLearn};
+\path[draw=bordo, line width=0.80pt, rounded corners=1.91pt] (318.2,100) rectangle ++(63.6,26);
+\node[anchor=base, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{6.68}{8.02}\selectfont\bfseries] at (350,117) {:Database};
+\path[draw=bordo, line width=0.80pt, rounded corners=1.91pt] (385.9,100) rectangle ++(138.1,26);
+\node[anchor=base, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{6.68}{8.02}\selectfont\bfseries] at (455,117) {:GeneratoreSpiegazione};
+\path[draw=bordo, line width=0.89pt] (704,96) circle [radius=3.82pt];
+\path[draw=bordo, line width=0.89pt] (704,102) -- (704,116);
+\path[draw=bordo, line width=0.89pt] (694,107) -- (714,107);
+\path[draw=bordo, line width=0.89pt] (704,116) -- (695,127);
+\path[draw=bordo, line width=0.89pt] (704,116) -- (713,127);
+\node[anchor=base, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{7.00}{8.40}\selectfont\bfseries] at (704,140) {LLM locale};
+\path[draw=griglia, line width=0.80pt, dash pattern=on 2.55pt off 2.55pt] (66,126) -- (66,802);
+\path[draw=griglia, line width=0.80pt, dash pattern=on 2.55pt off 2.55pt] (188,126) -- (188,802);
+\path[draw=griglia, line width=0.80pt, dash pattern=on 2.55pt off 2.55pt] (350,126) -- (350,802);
+\path[draw=griglia, line width=0.80pt, dash pattern=on 2.55pt off 2.55pt] (455,126) -- (455,802);
+\path[draw=griglia, line width=0.80pt, dash pattern=on 2.55pt off 2.55pt] (704,148) -- (704,802);
+\path[draw=griglia, line width=0.80pt, dash pattern=on 2.55pt off 2.55pt] (600,501) -- (600,802);
+\path[draw=bordo, line width=0.80pt, rounded corners=1.91pt] (530.9,475) rectangle ++(138.1,26);
+\node[anchor=base, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{6.68}{8.02}\selectfont\bfseries] at (600,492) {:SpiegazioneAssistente};
+\path[draw=bordo, line width=0.70pt] (183,204) rectangle ++(10,362);
+\path[draw=bordo, line width=0.70pt] (450,222) rectangle ++(10,300);
+\path[draw=bordo, line width=0.70pt] (455,248) rectangle ++(10,20);
+\path[draw=bordo, line width=0.70pt] (699,284) rectangle ++(10,26);
+\path[draw=bordo, line width=0.70pt] (455,360) rectangle ++(10,18);
+\path[draw=bordo, line width=0.70pt] (455,432) rectangle ++(10,18);
+\path[draw=bordo, line width=0.70pt] (345,548) rectangle ++(10,18);
+\path[draw=bordo, line width=0.70pt] (61,634) rectangle ++(10,150);
+\path[draw=bordo, line width=0.70pt] (183,644) rectangle ++(10,78);
+\path[draw=bordo, line width=0.70pt] (345,670) rectangle ++(10,26);
+\path[draw=bordo, line width=0.70pt] (66,762) rectangle ++(10,20);
+\path[draw=bordo, line width=0.70pt] (20,148) rectangle ++(720,646);
+\path[draw=bordo, line width=0.70pt] (20,166) -- (51.33,166) -- (58.33,159) -- (58.33,148);
+\node[anchor=base west, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{7.00}{8.40}\selectfont\bfseries] at (26,161) {par};
+\path[draw=bordo, line width=0.70pt, dash pattern=on 3.82pt off 2.55pt] (20,580) -- (740,580);
+\node[anchor=base west, inner sep=0pt, text=tenue, font=\sffamily\fontsize{7.00}{8.40}\selectfont] at (65.3,161) {[in sottofondo, sul server]};
+\node[anchor=base west, inner sep=0pt, text=tenue, font=\sffamily\fontsize{7.00}{8.40}\selectfont] at (26,596) {[intanto, nel browser]};
+\path[draw=bordo, line width=0.70pt] (409,326) rectangle ++(246,60);
+\path[draw=bordo, line width=0.70pt] (409,344) -- (446.1,344) -- (453.1,337) -- (453.1,326);
+\node[anchor=base west, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{7.00}{8.40}\selectfont\bfseries] at (415,339) {loop};
+\node[anchor=base west, inner sep=0pt, text=tenue, font=\sffamily\fontsize{7.00}{8.40}\selectfont] at (460.1,339) {[per ogni frase proposta]};
+\path[draw=bordo, line width=0.70pt] (409,398) rectangle ++(246,60);
+\path[draw=bordo, line width=0.70pt] (409,416) -- (440.32,416) -- (447.32,409) -- (447.32,398);
+\node[anchor=base west, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{7.00}{8.40}\selectfont\bfseries] at (415,411) {opt};
+\node[anchor=base west, inner sep=0pt, text=tenue, font=\sffamily\fontsize{7.00}{8.40}\selectfont] at (454.3,411) {[nessuna frase valida entro 8 s]};
+\path[draw=bordo, line width=0.70pt] (28,610) rectangle ++(392,126);
+\path[draw=bordo, line width=0.70pt] (28,628) -- (99.75,628) -- (106.75,621) -- (106.75,610);
+\node[anchor=base west, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{7.00}{8.40}\selectfont\bfseries] at (34,623) {loop(1,20)};
+\node[anchor=base west, inner sep=0pt, text=tenue, font=\sffamily\fontsize{7.00}{8.40}\selectfont] at (113.8,623) {[ogni secondo, finché lo stato non è PRONTA]};
+\path[draw=bordo, line width=0.80pt, -{Straight Barb[length=3.15pt,width=5.73pt]}] (193,188) -- (219,188) -- (219,202) -- (199,202);
+\node[anchor=base west, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{7.00}{8.40}\selectfont] at (197,183) {preparaSpiegazione(id, a)};
+\path[draw=bordo, line width=0.80pt, -{Triangle[length=6.36pt,width=5.41pt]}] (193,222) -- (450,222);
+\node[anchor=base, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{7.00}{8.40}\selectfont] at (321.5,217) {generaSpiegazione(a)};
+\path[draw=bordo, line width=0.80pt, -{Triangle[length=6.36pt,width=5.41pt]}] (460,248) -- (486,248) -- (486,262) -- (466,262);
+\node[anchor=base west, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{7.00}{8.40}\selectfont] at (464,243) {costruisciFatti(a)};
+\path[draw=bordo, line width=0.80pt, -{Triangle[length=6.36pt,width=5.41pt]}] (460,284) -- (699,284);
+\node[anchor=base, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{7.00}{8.40}\selectfont] at (579.5,279) {chat(fatti)};
+\path[draw=bordo, line width=0.80pt, dash pattern=on 3.18pt off 2.55pt, -{Straight Barb[length=3.15pt,width=5.73pt]}] (699,310) -- (460,310);
+\node[anchor=base, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{7.00}{8.40}\selectfont] at (579.5,305) {frasi proposte};
+\path[draw=bordo, line width=0.80pt, -{Triangle[length=6.36pt,width=5.41pt]}] (460,360) -- (486,360) -- (486,374) -- (466,374);
+\node[anchor=base west, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{7.00}{8.40}\selectfont] at (464,355) {verificaFrase(frase)};
+\path[draw=bordo, line width=0.80pt, -{Triangle[length=6.36pt,width=5.41pt]}] (460,432) -- (486,432) -- (486,446) -- (466,446);
+\node[anchor=base west, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{7.00}{8.40}\selectfont] at (464,427) {spiegazioneDiRiserva(a)};
+\path[draw=bordo, line width=0.80pt, dash pattern=on 3.18pt off 2.55pt, -{Straight Barb[length=3.15pt,width=5.73pt]}] (460,488) -- (530.9,488);
+\node[anchor=base, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{7.00}{8.40}\selectfont] at (495.5,483) {«create»};
+\path[draw=bordo, line width=0.80pt, dash pattern=on 3.18pt off 2.55pt, -{Straight Barb[length=3.15pt,width=5.73pt]}] (450,522) -- (193,522);
+\node[anchor=base, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{7.00}{8.40}\selectfont] at (321.5,517) {sp};
+\path[draw=bordo, line width=0.80pt, -{Triangle[length=6.36pt,width=5.41pt]}] (193,548) -- (345,548);
+\node[anchor=base, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{7.00}{8.40}\selectfont] at (269,543) {aggiornaSpiegazione(id, sp)};
+\path[draw=bordo, line width=0.80pt, -{Triangle[length=6.36pt,width=5.41pt]}] (71,644) -- (183,644);
+\node[anchor=base, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{7.00}{8.40}\selectfont] at (127,639) {leggiSpiegazione(id)};
+\path[draw=bordo, line width=0.80pt, -{Triangle[length=6.36pt,width=5.41pt]}] (193,670) -- (345,670);
+\node[anchor=base, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{7.00}{8.40}\selectfont] at (269,665) {leggiSpiegazione(id, s)};
+\path[draw=bordo, line width=0.80pt, dash pattern=on 3.18pt off 2.55pt, -{Straight Barb[length=3.15pt,width=5.73pt]}] (345,696) -- (193,696);
+\node[anchor=base, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{7.00}{8.40}\selectfont] at (269,691) {sp, stato};
+\path[draw=bordo, line width=0.80pt, dash pattern=on 3.18pt off 2.55pt, -{Straight Barb[length=3.15pt,width=5.73pt]}] (183,722) -- (71,722);
+\node[anchor=base, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{7.00}{8.40}\selectfont] at (127,717) {sp, stato};
+\path[draw=bordo, line width=0.80pt, -{Triangle[length=6.36pt,width=5.41pt]}] (71,762) -- (97,762) -- (97,776) -- (77,776);
+\node[anchor=base west, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{7.00}{8.40}\selectfont] at (75,757) {mostraAssistente(sp)};
+\path[draw=bordo, line width=0.70pt] (12,70) rectangle ++(736,738);
+\path[draw=bordo, line width=0.70pt] (12,88) -- (222.35,88) -- (229.35,81) -- (229.35,70);
+\node[anchor=base west, inner sep=0pt, text=inchiostro, font=\sffamily\fontsize{7.00}{8.40}\selectfont\bfseries] at (18,83) {sd Prepara e mostra la spiegazione};
+\end{tikzpicture}
+\renewcommand{\thefigure}{3b}
+\caption{sd Prepara e mostra la spiegazione: frammenti par, loop e opt, con un «create»}
+\label{fig:3b}
+\end{figure}
+
+Il frammento \textbf{par} contiene due parti che avvengono \emph{nello stesso momento}, senza un ordine preciso tra loro: una sul server, una nel browser.
+
+\medskip\noindent \textbf{[in sottofondo, sul server]}\par\nopagebreak[4]
+
+\begin{enumerate}
+\item{} Parte l'operazione avviata nella figura 3a, \texttt{preparaSpiegazione(id, a)}: l'API chiama \texttt{generaSpiegazione(a)} del GeneratoreSpiegazione.
+\item{} \texttt{costruisciFatti(a)} trasforma l'analisi in un elenco di fatti già verificati (verdetto, segnali, fattori), scritti a partire dal testo mascherato.
+\item{} Con \texttt{chat(fatti)} il generatore chiede all'LLM locale di riscrivere i fatti in parole semplici e riceve le frasi proposte. \texttt{chat} non è un'operazione delle nostre classi: è il servizio offerto da Ollama, un sistema esterno, ed è per questo che l'LLM è disegnato come attore, come nel diagramma dei casi d'uso.
+\item{} Il frammento \textbf{loop} controlla ogni frase proposta con \texttt{verificaFrase(frase)}: una frase che non corrisponde ai fatti viene scartata (RF-09).
+\item{} Il frammento \textbf{opt} si esegue solo se nessuna frase è valida, o se l'LLM non risponde entro 8 secondi: allora \texttt{spiegazioneDiRiserva(a)} prepara un testo automatico a partire dagli stessi fatti (RNF-18).
+\item{} Il generatore crea l'oggetto \texttt{:SpiegazioneAssistente} («create»), lo restituisce all'API come \texttt{sp}, e l'API lo salva con \texttt{aggiornaSpiegazione(id, sp)}.
+\end{enumerate}
+
+\medskip\noindent \textbf{[intanto, nel browser]}\par\nopagebreak[4]
+
+\begin{enumerate}[start=7]
+\item{} La pagina chiede \texttt{leggiSpiegazione(id)} ogni secondo, da 1 a 20 volte (frammento \texttt{loop(1,20)}). Ogni volta l'API legge dal database la spiegazione e il suo stato, solo per la sessione \texttt{s}, e li restituisce.
+\item{} Appena lo stato è PRONTA il ciclo termina, e \texttt{mostraAssistente(sp)} mostra la spiegazione accanto al verdetto: nella valutazione finale è arrivata in media dopo 4,2 secondi, entro i 10 richiesti (RNF-02). Se dopo 20 tentativi non è ancora pronta, la pagina avvisa l'utente.
+\end{enumerate}
+
+\section{Coerenza tra i tre diagrammi}
+
+I tre diagrammi guardano lo stesso sistema da tre punti di vista, quindi devono raccontare la stessa storia con gli stessi nomi. Il materiale del corso propone di verificarlo seguendo una classe attraverso tutti i diagrammi; per URLearn la classe da seguire è \textbf{Analisi}.
+
+\begin{xltabular}{\textwidth}{P{2.1cm} Y Y}
+\toprule
+\textbf{Diagramma} & \textbf{Dove compare Analisi} & \textbf{Controllo fatto} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Diagramma} & \textbf{Dove compare Analisi} & \textbf{Controllo fatto} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+{}Casi d'uso & Caso d'uso \emph{Analizza link o messaggio} (UC1) & Ha una scheda testuale (sezione 1) e un diagramma di sequenza che lo descrive (sezione 3) \\
+{}Classi & Classe \texttt{Analisi} (vista 1); tipo restituito da \texttt{ApiURLearn.analizza} e \texttt{AnalisiCombinata.analizza} (vista 2) & Gli attributi usati altrove (verdetto, punteggio, stato della spiegazione) sono dichiarati nella classe; i loro valori coincidono con le enumerazioni \texttt{Verdetto} e \texttt{StatoSpiegazione} \\
+{}Sequenza & Valore \texttt{a} restituito da \texttt{analizza(url, testo)}, salvato con \texttt{salvaAnalisi(s, a)} e mostrato con \texttt{mostraRisultato(a)} & Ogni messaggio ricevuto è un'operazione della classe che lo riceve (tabella seguente) \\
+\end{xltabular}
+
+\subsection*{Ogni messaggio è un'operazione}
+\phantomsection\addcontentsline{toc}{subsection}{Ogni messaggio è un'operazione}
+
+La regola più importante della checklist è che ogni messaggio del diagramma di sequenza esista come operazione nella classe che lo riceve. La tabella lo verifica messaggio per messaggio.
+
+\begin{xltabular}{\textwidth}{P{4.5cm} P{3.5cm} Y}
+\toprule
+\textbf{Messaggio (figura)} & \textbf{Classe che lo riceve} & \textbf{Operazione nel diagramma delle classi} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Messaggio (figura)} & \textbf{Classe che lo riceve} & \textbf{Operazione nel diagramma delle classi} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+{}\texttt{inviaAnalisi(url, testo)} (3a) & PaginaAnalisi & \texttt{+ inviaAnalisi(url : String, testo : String)} \\
+{}\texttt{analizza(r)} (3a) & ApiURLearn & \texttt{+ analizza(r : RichiestaAnalisi) : Analisi} \\
+{}\texttt{sessioneCorrente()} (3a) & ApiURLearn & \texttt{- sessioneCorrente() : Sessione} \\
+{}\texttt{mascheraInput(r)} (3a) & AnalisiCombinata & \texttt{+ mascheraInput(r : RichiestaAnalisi) : RichiestaAnalisi} \\
+{}\texttt{cercaAnalisiUguale(s, r)} (3a) & Database & \texttt{+ cercaAnalisiUguale(s : Sessione, r : RichiestaAnalisi) : Analisi [0..1]} \\
+{}\texttt{analizza(url, testo)} (3a) & AnalisiCombinata & \texttt{+ analizza(url : String, testo : String) : Analisi} \\
+{}\texttt{analizzaTesto(testo)} (3a) & AnalizzatoreTesto & \texttt{+ analizzaTesto(testo : String) : SpiegazioneTesto} \\
+{}\texttt{analizzaUrl(link)} (3a) & AnalizzatoreURL & \texttt{+ analizzaUrl(url : String) : SpiegazioneUrl} \\
+{}\texttt{combinaPunteggi(url, testo)} (3a) & AnalisiCombinata & \texttt{- combinaPunteggi(url : Integer [0..*], testo : Integer [0..1]) : Integer} \\
+{}\texttt{salvaAnalisi(s, a)} (3a) & Database & \texttt{+ salvaAnalisi(s : Sessione, a : Analisi) : Integer} \\
+{}\texttt{preparaSpiegazione(id, a)} (3a e 3b) & ApiURLearn & \texttt{- preparaSpiegazione(id : Integer, a : Analisi)} \\
+{}\texttt{mostraRisultato(a)}, \texttt{attendiSpiegazione(id)} (3a) & PaginaAnalisi & \texttt{+ mostraRisultato(a : Analisi)}, \texttt{+ attendiSpiegazione(id : Integer)} \\
+{}\texttt{generaSpiegazione(a)} (3b) & GeneratoreSpiegazione & \texttt{+ generaSpiegazione(a : Analisi) : SpiegazioneAssistente} \\
+{}\texttt{costruisciFatti(a)}, \texttt{verificaFrase(frase)}, \texttt{spiegazioneDiRiserva(a)} (3b) & GeneratoreSpiegazione & Le tre operazioni private con lo stesso nome \\
+{}\texttt{chat(fatti)} (3b) & LLM locale, attore esterno & Nessuna, ed è corretto: è il servizio \texttt{/api/chat} di Ollama, fuori dal confine del sistema \\
+{}«create» (3b) & SpiegazioneAssistente & Creazione di un nuovo oggetto della classe (vista 1) \\
+{}\texttt{aggiornaSpiegazione(id, sp)} (3b) & Database & \texttt{+ aggiornaSpiegazione(id : Integer, sp : SpiegazioneAssistente)} \\
+{}\texttt{leggiSpiegazione(id)} (3b) & ApiURLearn & \texttt{+ leggiSpiegazione(id : Integer) : SpiegazioneAssistente} \\
+{}\texttt{leggiSpiegazione(id, s)} (3b) & Database & \texttt{+ leggiSpiegazione(id : Integer, s : Sessione) : SpiegazioneAssistente [0..1]} \\
+{}\texttt{mostraAssistente(sp)} (3b) & PaginaAnalisi & \texttt{+ mostraAssistente(sp : SpiegazioneAssistente)} \\
+\end{xltabular}
+
+Anche le condizioni coincidono: la guardia \texttt{[contenuto già analizzato]} del frammento alt (figura 3a) è la stessa condizione dell'«extend» tra \emph{Recupera risultato salvato} e \emph{Analizza link o messaggio}, e il limite di 5 link del frammento loop è l'attributo \texttt{massimoLink = 5} di AnalisiCombinata.
+
+\end{document}

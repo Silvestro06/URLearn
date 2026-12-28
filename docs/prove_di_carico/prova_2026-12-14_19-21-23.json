@@ -1,0 +1,1018 @@
+{
+  "data": "2026-12-14T19:21:23",
+  "server": "https://localhost",
+  "versione": "0.10.0",
+  "tls": "TLSv1.3",
+  "impostazioni": {
+    "utenti": 10,
+    "durata_secondi": 180,
+    "analisi_di_riferimento": 5,
+    "pausa_secondi": [
+      10,
+      20
+    ],
+    "intervallo_secondi": 0.5
+  },
+  "requisiti": [
+    {
+      "requisito": "RNF-01",
+      "superato": true,
+      "dettaglio": "verdetto entro 3 s nel 95% delle analisi: P95 = 0,16 s"
+    },
+    {
+      "requisito": "RNF-02",
+      "superato": true,
+      "dettaglio": "spiegazione entro 10 s: la più lenta 8,69 s"
+    },
+    {
+      "requisito": "RNF-03",
+      "superato": true,
+      "dettaglio": "10 persone insieme: 0 errori su 101 analisi"
+    }
+  ],
+  "riferimento": {
+    "riassunto": {
+      "analisi": 5,
+      "errori": 0,
+      "primo_errore": null,
+      "verdetto_mediana": 0.068,
+      "verdetto_p95": 0.075,
+      "verdetto_massimo": 0.075,
+      "spiegazione_mediana": 2.886,
+      "spiegazione_p95": 2.906,
+      "spiegazione_massimo": 2.906,
+      "spiegazioni_non_arrivate": 0,
+      "spiegazioni_assistente": 5,
+      "spiegazioni_automatiche": 0
+    },
+    "misure": [
+      {
+        "ora": "2026-12-14T19:18:09",
+        "contenuto": "url",
+        "verdetto_secondi": 0.065,
+        "verdetto": "Sicuro",
+        "spiegazione_secondi": 2.886,
+        "spiegazione": "assistente IA"
+      },
+      {
+        "ora": "2026-12-14T19:18:12",
+        "contenuto": "url",
+        "verdetto_secondi": 0.059,
+        "verdetto": "Pericoloso",
+        "spiegazione_secondi": 2.345,
+        "spiegazione": "assistente IA"
+      },
+      {
+        "ora": "2026-12-14T19:18:14",
+        "contenuto": "url",
+        "verdetto_secondi": 0.068,
+        "verdetto": "Sicuro",
+        "spiegazione_secondi": 2.312,
+        "spiegazione": "assistente IA"
+      },
+      {
+        "ora": "2026-12-14T19:18:17",
+        "contenuto": "url",
+        "verdetto_secondi": 0.069,
+        "verdetto": "Pericoloso",
+        "spiegazione_secondi": 2.906,
+        "spiegazione": "assistente IA"
+      },
+      {
+        "ora": "2026-12-14T19:18:20",
+        "contenuto": "url",
+        "verdetto_secondi": 0.075,
+        "verdetto": "Sicuro",
+        "spiegazione_secondi": 2.9,
+        "spiegazione": "assistente IA"
+      }
+    ]
+  },
+  "carico": {
+    "riassunto": {
+      "analisi": 101,
+      "errori": 0,
+      "primo_errore": null,
+      "verdetto_mediana": 0.094,
+      "verdetto_p95": 0.157,
+      "verdetto_massimo": 0.298,
+      "spiegazione_mediana": 3.459,
+      "spiegazione_p95": 8.17,
+      "spiegazione_massimo": 8.686,
+      "spiegazioni_non_arrivate": 0,
+      "spiegazioni_assistente": 95,
+      "spiegazioni_automatiche": 6
+    },
+    "misure": [
+      {
+        "ora": "2026-12-14T19:18:23",
+        "contenuto": "url",
+        "verdetto_secondi": 0.1,
+        "verdetto": "Sicuro",
+        "spiegazione_secondi": 6.274,
+        "spiegazione": "assistente IA",
+        "persona": 1
+      },
+      {
+        "ora": "2026-12-14T19:18:23",
+        "contenuto": "url",
+        "verdetto_secondi": 0.09,
+        "verdetto": "Sicuro",
+        "spiegazione_secondi": 6.863,
+        "spiegazione": "assistente IA",
+        "persona": 2
+      },
+      {
+        "ora": "2026-12-14T19:18:23",
+        "contenuto": "url",
+        "verdetto_secondi": 0.077,
+        "verdetto": "Pericoloso",
+        "spiegazione_secondi": 7.375,
+        "spiegazione": "assistente IA",
+        "persona": 4
+      },
+      {
+        "ora": "2026-12-14T19:18:23",
+        "contenuto": "url",
+        "verdetto_secondi": 0.091,
+        "verdetto": "Pericoloso",
+        "spiegazione_secondi": 7.934,
+        "spiegazione": "assistente IA",
+        "persona": 8
+      },
+      {
+        "ora": "2026-12-14T19:18:23",
+        "contenuto": "url e testo",
+        "verdetto_secondi": 0.298,
+        "verdetto": "Sospetto",
+        "spiegazione_secondi": 8.174,
+        "spiegazione": "testo automatico",
+        "persona": 10
+      },
+      {
+        "ora": "2026-12-14T19:18:23",
+        "contenuto": "url e testo",
+        "verdetto_secondi": 0.284,
+        "verdetto": "Sospetto",
+        "spiegazione_secondi": 8.17,
+        "spiegazione": "testo automatico",
+        "persona": 5
+      },
+      {
+        "ora": "2026-12-14T19:18:23",
+        "contenuto": "url",
+        "verdetto_secondi": 0.125,
+        "verdetto": "Pericoloso",
+        "spiegazione_secondi": 8.499,
+        "spiegazione": "testo automatico",
+        "persona": 3
+      },
+      {
+        "ora": "2026-12-14T19:18:23",
+        "contenuto": "testo",
+        "verdetto_secondi": 0.226,
+        "verdetto": "Sospetto",
+        "spiegazione_secondi": 8.655,
+        "spiegazione": "testo automatico",
+        "persona": 9
+      },
+      {
+        "ora": "2026-12-14T19:18:23",
+        "contenuto": "testo",
+        "verdetto_secondi": 0.276,
+        "verdetto": "Pericoloso",
+        "spiegazione_secondi": 8.655,
+        "spiegazione": "testo automatico",
+        "persona": 7
+      },
+      {
+        "ora": "2026-12-14T19:18:23",
+        "contenuto": "url e testo",
+        "verdetto_secondi": 0.278,
+        "verdetto": "Sospetto",
+        "spiegazione_secondi": 8.686,
+        "spiegazione": "testo automatico",
+        "persona": 6
+      },
+      {
+        "ora": "2026-12-14T19:18:40",
+        "contenuto": "testo",
+        "verdetto_secondi": 0.14,
+        "verdetto": "Pericoloso",
+        "spiegazione_secondi": 4.1,
+        "spiegazione": "assistente IA",
+        "persona": 2
+      },
+      {
+        "ora": "2026-12-14T19:18:41",
+        "contenuto": "testo",
+        "verdetto_secondi": 0.114,
+        "verdetto": "Sospetto",
+        "spiegazione_secondi": 3.502,
+        "spiegazione": "assistente IA",
+        "persona": 10
+      },
+      {
+        "ora": "2026-12-14T19:18:43",
+        "contenuto": "testo",
+        "verdetto_secondi": 0.116,
+        "verdetto": "Sospetto",
+        "spiegazione_secondi": 3.474,
+        "spiegazione": "assistente IA",
+        "persona": 4
+      },
+      {
+        "ora": "2026-12-14T19:18:44",
+        "contenuto": "testo",
+        "verdetto_secondi": 0.088,
+        "verdetto": "Sicuro",
+        "spiegazione_secondi": 2.916,
+        "spiegazione": "assistente IA",
+        "persona": 8
+      },
+      {
+        "ora": "2026-12-14T19:18:45",
+        "contenuto": "url",
+        "verdetto_secondi": 0.056,
+        "verdetto": "Pericoloso",
+        "spiegazione_secondi": 2.876,
+        "spiegazione": "assistente IA",
+        "persona": 1
+      },
+      {
+        "ora": "2026-12-14T19:18:43",
+        "contenuto": "testo",
+        "verdetto_secondi": 0.134,
+        "verdetto": "Pericoloso",
+        "spiegazione_secondi": 4.098,
+        "spiegazione": "assistente IA",
+        "persona": 5
+      },
+      {
+        "ora": "2026-12-14T19:18:47",
+        "contenuto": "url",
+        "verdetto_secondi": 0.076,
+        "verdetto": "Sicuro",
+        "spiegazione_secondi": 2.381,
+        "spiegazione": "assistente IA",
+        "persona": 3
+      },
+      {
+        "ora": "2026-12-14T19:18:48",
+        "contenuto": "url",
+        "verdetto_secondi": 0.065,
+        "verdetto": "Sicuro",
+        "spiegazione_secondi": 3.459,
+        "spiegazione": "assistente IA",
+        "persona": 9
+      },
+      {
+        "ora": "2026-12-14T19:18:51",
+        "contenuto": "testo",
+        "verdetto_secondi": 0.108,
+        "verdetto": "Sicuro",
+        "spiegazione_secondi": 2.924,
+        "spiegazione": "assistente IA",
+        "persona": 7
+      },
+      {
+        "ora": "2026-12-14T19:18:50",
+        "contenuto": "testo",
+        "verdetto_secondi": 0.09,
+        "verdetto": "Sospetto",
+        "spiegazione_secondi": 4.616,
+        "spiegazione": "assistente IA",
+        "persona": 6
+      },
+      {
+        "ora": "2026-12-14T19:18:59",
+        "contenuto": "testo",
+        "verdetto_secondi": 0.096,
+        "verdetto": "Sospetto",
+        "spiegazione_secondi": 2.916,
+        "spiegazione": "assistente IA",
+        "persona": 8
+      },
+      {
+        "ora": "2026-12-14T19:19:01",
+        "contenuto": "url",
+        "verdetto_secondi": 0.07,
+        "verdetto": "Sicuro",
+        "spiegazione_secondi": 2.903,
+        "spiegazione": "assistente IA",
+        "persona": 4
+      },
+      {
+        "ora": "2026-12-14T19:19:00",
+        "contenuto": "testo",
+        "verdetto_secondi": 0.114,
+        "verdetto": "Sospetto",
+        "spiegazione_secondi": 3.473,
+        "spiegazione": "assistente IA",
+        "persona": 1
+      },
+      {
+        "ora": "2026-12-14T19:19:01",
+        "contenuto": "url",
+        "verdetto_secondi": 0.062,
+        "verdetto": "Pericoloso",
+        "spiegazione_secondi": 3.471,
+        "spiegazione": "assistente IA",
+        "persona": 10
+      },
+      {
+        "ora": "2026-12-14T19:19:02",
+        "contenuto": "url e testo",
+        "verdetto_secondi": 0.098,
+        "verdetto": "Sicuro",
+        "spiegazione_secondi": 2.374,
+        "spiegazione": "assistente IA",
+        "persona": 9
+      },
+      {
+        "ora": "2026-12-14T19:19:03",
+        "contenuto": "testo",
+        "verdetto_secondi": 0.108,
+        "verdetto": "Sospetto",
+        "spiegazione_secondi": 2.913,
+        "spiegazione": "assistente IA",
+        "persona": 2
+      },
+      {
+        "ora": "2026-12-14T19:19:03",
+        "contenuto": "url e testo",
+        "verdetto_secondi": 0.127,
+        "verdetto": "Sospetto",
+        "spiegazione_secondi": 2.956,
+        "spiegazione": "assistente IA",
+        "persona": 3
+      },
+      {
+        "ora": "2026-12-14T19:19:06",
+        "contenuto": "testo",
+        "verdetto_secondi": 0.09,
+        "verdetto": "Sospetto",
+        "spiegazione_secondi": 2.383,
+        "spiegazione": "assistente IA",
+        "persona": 5
+      },
+      {
+        "ora": "2026-12-14T19:19:10",
+        "contenuto": "url",
+        "verdetto_secondi": 0.088,
+        "verdetto": "Pericoloso",
+        "spiegazione_secondi": 3.426,
+        "spiegazione": "assistente IA",
+        "persona": 7
+      },
+      {
+        "ora": "2026-12-14T19:19:12",
+        "contenuto": "url",
+        "verdetto_secondi": 0.082,
+        "verdetto": "Sicuro",
+        "spiegazione_secondi": 4.038,
+        "spiegazione": "assistente IA",
+        "persona": 8
+      },
+      {
+        "ora": "2026-12-14T19:19:12",
+        "contenuto": "url",
+        "verdetto_secondi": 0.065,
+        "verdetto": "Sicuro",
+        "spiegazione_secondi": 4.569,
+        "spiegazione": "assistente IA",
+        "persona": 6
+      },
+      {
+        "ora": "2026-12-14T19:19:15",
+        "contenuto": "testo",
+        "verdetto_secondi": 0.127,
+        "verdetto": "Sicuro",
+        "spiegazione_secondi": 4.071,
+        "spiegazione": "assistente IA",
+        "persona": 9
+      },
+      {
+        "ora": "2026-12-14T19:19:14",
+        "contenuto": "url",
+        "verdetto_secondi": 0.062,
+        "verdetto": "Sicuro",
+        "spiegazione_secondi": 4.515,
+        "spiegazione": "assistente IA",
+        "persona": 4
+      },
+      {
+        "ora": "2026-12-14T19:19:19",
+        "contenuto": "testo",
+        "verdetto_secondi": 0.095,
+        "verdetto": "Sospetto",
+        "spiegazione_secondi": 2.922,
+        "spiegazione": "assistente IA",
+        "persona": 10
+      },
+      {
+        "ora": "2026-12-14T19:19:21",
+        "contenuto": "url e testo",
+        "verdetto_secondi": 0.138,
+        "verdetto": "Sospetto",
+        "spiegazione_secondi": 2.944,
+        "spiegazione": "assistente IA",
+        "persona": 3
+      },
+      {
+        "ora": "2026-12-14T19:19:21",
+        "contenuto": "testo",
+        "verdetto_secondi": 0.098,
+        "verdetto": "Sospetto",
+        "spiegazione_secondi": 2.937,
+        "spiegazione": "assistente IA",
+        "persona": 1
+      },
+      {
+        "ora": "2026-12-14T19:19:25",
+        "contenuto": "testo",
+        "verdetto_secondi": 0.125,
+        "verdetto": "Sicuro",
+        "spiegazione_secondi": 2.391,
+        "spiegazione": "assistente IA",
+        "persona": 5
+      },
+      {
+        "ora": "2026-12-14T19:19:24",
+        "contenuto": "url",
+        "verdetto_secondi": 0.056,
+        "verdetto": "Sicuro",
+        "spiegazione_secondi": 2.935,
+        "spiegazione": "assistente IA",
+        "persona": 2
+      },
+      {
+        "ora": "2026-12-14T19:19:27",
+        "contenuto": "url e testo",
+        "verdetto_secondi": 0.097,
+        "verdetto": "Sicuro",
+        "spiegazione_secondi": 2.399,
+        "spiegazione": "assistente IA",
+        "persona": 6
+      },
+      {
+        "ora": "2026-12-14T19:19:29",
+        "contenuto": "testo",
+        "verdetto_secondi": 0.124,
+        "verdetto": "Sicuro",
+        "spiegazione_secondi": 2.405,
+        "spiegazione": "assistente IA",
+        "persona": 8
+      },
+      {
+        "ora": "2026-12-14T19:19:32",
+        "contenuto": "url",
+        "verdetto_secondi": 0.073,
+        "verdetto": "Pericoloso",
+        "spiegazione_secondi": 2.895,
+        "spiegazione": "assistente IA",
+        "persona": 7
+      },
+      {
+        "ora": "2026-12-14T19:19:33",
+        "contenuto": "url",
+        "verdetto_secondi": 0.063,
+        "verdetto": "Sicuro",
+        "spiegazione_secondi": 3.992,
+        "spiegazione": "assistente IA",
+        "persona": 4
+      },
+      {
+        "ora": "2026-12-14T19:19:34",
+        "contenuto": "url e testo",
+        "verdetto_secondi": 0.137,
+        "verdetto": "Sospetto",
+        "spiegazione_secondi": 3.519,
+        "spiegazione": "assistente IA",
+        "persona": 9
+      },
+      {
+        "ora": "2026-12-14T19:19:35",
+        "contenuto": "url",
+        "verdetto_secondi": 0.055,
+        "verdetto": "Sicuro",
+        "spiegazione_secondi": 3.453,
+        "spiegazione": "assistente IA",
+        "persona": 3
+      },
+      {
+        "ora": "2026-12-14T19:19:37",
+        "contenuto": "testo",
+        "verdetto_secondi": 0.111,
+        "verdetto": "Sospetto",
+        "spiegazione_secondi": 2.963,
+        "spiegazione": "assistente IA",
+        "persona": 5
+      },
+      {
+        "ora": "2026-12-14T19:19:40",
+        "contenuto": "url e testo",
+        "verdetto_secondi": 0.091,
+        "verdetto": "Sicuro",
+        "spiegazione_secondi": 3.483,
+        "spiegazione": "assistente IA",
+        "persona": 10
+      },
+      {
+        "ora": "2026-12-14T19:19:40",
+        "contenuto": "url",
+        "verdetto_secondi": 0.055,
+        "verdetto": "Pericoloso",
+        "spiegazione_secondi": 4.02,
+        "spiegazione": "assistente IA",
+        "persona": 2
+      },
+      {
+        "ora": "2026-12-14T19:19:41",
+        "contenuto": "url",
+        "verdetto_secondi": 0.073,
+        "verdetto": "Pericoloso",
+        "spiegazione_secondi": 4.012,
+        "spiegazione": "assistente IA",
+        "persona": 1
+      },
+      {
+        "ora": "2026-12-14T19:19:43",
+        "contenuto": "url e testo",
+        "verdetto_secondi": 0.103,
+        "verdetto": "Sicuro",
+        "spiegazione_secondi": 2.906,
+        "spiegazione": "assistente IA",
+        "persona": 8
+      },
+      {
+        "ora": "2026-12-14T19:19:45",
+        "contenuto": "testo",
+        "verdetto_secondi": 0.092,
+        "verdetto": "Sospetto",
+        "spiegazione_secondi": 2.954,
+        "spiegazione": "assistente IA",
+        "persona": 6
+      },
+      {
+        "ora": "2026-12-14T19:19:48",
+        "contenuto": "testo",
+        "verdetto_secondi": 0.136,
+        "verdetto": "Sicuro",
+        "spiegazione_secondi": 2.435,
+        "spiegazione": "assistente IA",
+        "persona": 9
+      },
+      {
+        "ora": "2026-12-14T19:19:49",
+        "contenuto": "url",
+        "verdetto_secondi": 0.086,
+        "verdetto": "Sicuro",
+        "spiegazione_secondi": 2.371,
+        "spiegazione": "assistente IA",
+        "persona": 7
+      },
+      {
+        "ora": "2026-12-14T19:19:55",
+        "contenuto": "url",
+        "verdetto_secondi": 0.07,
+        "verdetto": "Sicuro",
+        "spiegazione_secondi": 3.439,
+        "spiegazione": "assistente IA",
+        "persona": 4
+      },
+      {
+        "ora": "2026-12-14T19:19:56",
+        "contenuto": "url",
+        "verdetto_secondi": 0.074,
+        "verdetto": "Sicuro",
+        "spiegazione_secondi": 3.476,
+        "spiegazione": "assistente IA",
+        "persona": 1
+      },
+      {
+        "ora": "2026-12-14T19:19:56",
+        "contenuto": "testo",
+        "verdetto_secondi": 0.114,
+        "verdetto": "Sospetto",
+        "spiegazione_secondi": 4.117,
+        "spiegazione": "assistente IA",
+        "persona": 8
+      },
+      {
+        "ora": "2026-12-14T19:19:57",
+        "contenuto": "testo",
+        "verdetto_secondi": 0.107,
+        "verdetto": "Sospetto",
+        "spiegazione_secondi": 4.088,
+        "spiegazione": "assistente IA",
+        "persona": 3
+      },
+      {
+        "ora": "2026-12-14T19:19:58",
+        "contenuto": "url",
+        "verdetto_secondi": 0.083,
+        "verdetto": "Pericoloso",
+        "spiegazione_secondi": 4.035,
+        "spiegazione": "assistente IA",
+        "persona": 5
+      },
+      {
+        "ora": "2026-12-14T19:20:00",
+        "contenuto": "url e testo",
+        "verdetto_secondi": 0.144,
+        "verdetto": "Sospetto",
+        "spiegazione_secondi": 3.512,
+        "spiegazione": "assistente IA",
+        "persona": 2
+      },
+      {
+        "ora": "2026-12-14T19:20:02",
+        "contenuto": "url",
+        "verdetto_secondi": 0.072,
+        "verdetto": "Sicuro",
+        "spiegazione_secondi": 2.924,
+        "spiegazione": "assistente IA",
+        "persona": 10
+      },
+      {
+        "ora": "2026-12-14T19:20:02",
+        "contenuto": "url",
+        "verdetto_secondi": 0.072,
+        "verdetto": "Sicuro",
+        "spiegazione_secondi": 2.907,
+        "spiegazione": "assistente IA",
+        "persona": 6
+      },
+      {
+        "ora": "2026-12-14T19:20:10",
+        "contenuto": "testo",
+        "verdetto_secondi": 0.113,
+        "verdetto": "Sospetto",
+        "spiegazione_secondi": 4.083,
+        "spiegazione": "assistente IA",
+        "persona": 9
+      },
+      {
+        "ora": "2026-12-14T19:20:10",
+        "contenuto": "url",
+        "verdetto_secondi": 0.054,
+        "verdetto": "Pericoloso",
+        "spiegazione_secondi": 5.094,
+        "spiegazione": "assistente IA",
+        "persona": 7
+      },
+      {
+        "ora": "2026-12-14T19:20:11",
+        "contenuto": "testo",
+        "verdetto_secondi": 0.124,
+        "verdetto": "Sicuro",
+        "spiegazione_secondi": 4.616,
+        "spiegazione": "assistente IA",
+        "persona": 4
+      },
+      {
+        "ora": "2026-12-14T19:20:14",
+        "contenuto": "url",
+        "verdetto_secondi": 0.074,
+        "verdetto": "Pericoloso",
+        "spiegazione_secondi": 3.471,
+        "spiegazione": "assistente IA",
+        "persona": 3
+      },
+      {
+        "ora": "2026-12-14T19:20:15",
+        "contenuto": "testo",
+        "verdetto_secondi": 0.09,
+        "verdetto": "Sospetto",
+        "spiegazione_secondi": 2.892,
+        "spiegazione": "assistente IA",
+        "persona": 8
+      },
+      {
+        "ora": "2026-12-14T19:20:18",
+        "contenuto": "testo",
+        "verdetto_secondi": 0.108,
+        "verdetto": "Sicuro",
+        "spiegazione_secondi": 2.362,
+        "spiegazione": "assistente IA",
+        "persona": 1
+      },
+      {
+        "ora": "2026-12-14T19:20:17",
+        "contenuto": "url",
+        "verdetto_secondi": 0.081,
+        "verdetto": "Pericoloso",
+        "spiegazione_secondi": 3.506,
+        "spiegazione": "assistente IA",
+        "persona": 6
+      },
+      {
+        "ora": "2026-12-14T19:20:19",
+        "contenuto": "url",
+        "verdetto_secondi": 0.085,
+        "verdetto": "Sicuro",
+        "spiegazione_secondi": 3.494,
+        "spiegazione": "assistente IA",
+        "persona": 5
+      },
+      {
+        "ora": "2026-12-14T19:20:20",
+        "contenuto": "testo",
+        "verdetto_secondi": 0.094,
+        "verdetto": "Sicuro",
+        "spiegazione_secondi": 3.467,
+        "spiegazione": "assistente IA",
+        "persona": 2
+      },
+      {
+        "ora": "2026-12-14T19:20:20",
+        "contenuto": "testo",
+        "verdetto_secondi": 0.144,
+        "verdetto": "Pericoloso",
+        "spiegazione_secondi": 4.119,
+        "spiegazione": "assistente IA",
+        "persona": 10
+      },
+      {
+        "ora": "2026-12-14T19:20:24",
+        "contenuto": "testo",
+        "verdetto_secondi": 0.096,
+        "verdetto": "Sicuro",
+        "spiegazione_secondi": 1.826,
+        "spiegazione": "assistente IA",
+        "persona": 9
+      },
+      {
+        "ora": "2026-12-14T19:20:26",
+        "contenuto": "testo",
+        "verdetto_secondi": 0.105,
+        "verdetto": "Sicuro",
+        "spiegazione_secondi": 1.812,
+        "spiegazione": "assistente IA",
+        "persona": 7
+      },
+      {
+        "ora": "2026-12-14T19:20:29",
+        "contenuto": "url",
+        "verdetto_secondi": 0.073,
+        "verdetto": "Sicuro",
+        "spiegazione_secondi": 4.043,
+        "spiegazione": "assistente IA",
+        "persona": 4
+      },
+      {
+        "ora": "2026-12-14T19:20:29",
+        "contenuto": "testo",
+        "verdetto_secondi": 0.098,
+        "verdetto": "Sospetto",
+        "spiegazione_secondi": 4.066,
+        "spiegazione": "assistente IA",
+        "persona": 3
+      },
+      {
+        "ora": "2026-12-14T19:20:34",
+        "contenuto": "testo",
+        "verdetto_secondi": 0.094,
+        "verdetto": "Sicuro",
+        "spiegazione_secondi": 1.827,
+        "spiegazione": "assistente IA",
+        "persona": 8
+      },
+      {
+        "ora": "2026-12-14T19:20:33",
+        "contenuto": "testo",
+        "verdetto_secondi": 0.104,
+        "verdetto": "Sospetto",
+        "spiegazione_secondi": 3.531,
+        "spiegazione": "assistente IA",
+        "persona": 5
+      },
+      {
+        "ora": "2026-12-14T19:20:35",
+        "contenuto": "testo",
+        "verdetto_secondi": 0.099,
+        "verdetto": "Sospetto",
+        "spiegazione_secondi": 4.048,
+        "spiegazione": "assistente IA",
+        "persona": 10
+      },
+      {
+        "ora": "2026-12-14T19:20:35",
+        "contenuto": "url",
+        "verdetto_secondi": 0.082,
+        "verdetto": "Sicuro",
+        "spiegazione_secondi": 4.031,
+        "spiegazione": "assistente IA",
+        "persona": 1
+      },
+      {
+        "ora": "2026-12-14T19:20:38",
+        "contenuto": "testo",
+        "verdetto_secondi": 0.092,
+        "verdetto": "Sicuro",
+        "spiegazione_secondi": 1.829,
+        "spiegazione": "assistente IA",
+        "persona": 6
+      },
+      {
+        "ora": "2026-12-14T19:20:38",
+        "contenuto": "testo",
+        "verdetto_secondi": 0.116,
+        "verdetto": "Sospetto",
+        "spiegazione_secondi": 3.529,
+        "spiegazione": "assistente IA",
+        "persona": 9
+      },
+      {
+        "ora": "2026-12-14T19:20:40",
+        "contenuto": "testo",
+        "verdetto_secondi": 0.087,
+        "verdetto": "Sospetto",
+        "spiegazione_secondi": 2.371,
+        "spiegazione": "assistente IA",
+        "persona": 2
+      },
+      {
+        "ora": "2026-12-14T19:20:42",
+        "contenuto": "url",
+        "verdetto_secondi": 0.053,
+        "verdetto": "Pericoloso",
+        "spiegazione_secondi": 2.898,
+        "spiegazione": "assistente IA",
+        "persona": 7
+      },
+      {
+        "ora": "2026-12-14T19:20:47",
+        "contenuto": "url",
+        "verdetto_secondi": 0.068,
+        "verdetto": "Pericoloso",
+        "spiegazione_secondi": 4.048,
+        "spiegazione": "assistente IA",
+        "persona": 8
+      },
+      {
+        "ora": "2026-12-14T19:20:48",
+        "contenuto": "testo",
+        "verdetto_secondi": 0.15,
+        "verdetto": "Sicuro",
+        "spiegazione_secondi": 3.012,
+        "spiegazione": "assistente IA",
+        "persona": 3
+      },
+      {
+        "ora": "2026-12-14T19:20:51",
+        "contenuto": "url",
+        "verdetto_secondi": 0.073,
+        "verdetto": "Sicuro",
+        "spiegazione_secondi": 2.937,
+        "spiegazione": "assistente IA",
+        "persona": 4
+      },
+      {
+        "ora": "2026-12-14T19:20:56",
+        "contenuto": "testo",
+        "verdetto_secondi": 0.128,
+        "verdetto": "Sicuro",
+        "spiegazione_secondi": 2.383,
+        "spiegazione": "assistente IA",
+        "persona": 5
+      },
+      {
+        "ora": "2026-12-14T19:20:56",
+        "contenuto": "testo",
+        "verdetto_secondi": 0.111,
+        "verdetto": "Sicuro",
+        "spiegazione_secondi": 2.401,
+        "spiegazione": "assistente IA",
+        "persona": 7
+      },
+      {
+        "ora": "2026-12-14T19:20:56",
+        "contenuto": "url",
+        "verdetto_secondi": 0.064,
+        "verdetto": "Sicuro",
+        "spiegazione_secondi": 3.442,
+        "spiegazione": "assistente IA",
+        "persona": 1
+      },
+      {
+        "ora": "2026-12-14T19:20:59",
+        "contenuto": "url",
+        "verdetto_secondi": 0.061,
+        "verdetto": "Sicuro",
+        "spiegazione_secondi": 3.486,
+        "spiegazione": "assistente IA",
+        "persona": 10
+      },
+      {
+        "ora": "2026-12-14T19:20:59",
+        "contenuto": "testo",
+        "verdetto_secondi": 0.123,
+        "verdetto": "Sicuro",
+        "spiegazione_secondi": 3.478,
+        "spiegazione": "assistente IA",
+        "persona": 6
+      },
+      {
+        "ora": "2026-12-14T19:21:01",
+        "contenuto": "testo",
+        "verdetto_secondi": 0.092,
+        "verdetto": "Sicuro",
+        "spiegazione_secondi": 2.343,
+        "spiegazione": "assistente IA",
+        "persona": 9
+      },
+      {
+        "ora": "2026-12-14T19:21:01",
+        "contenuto": "testo",
+        "verdetto_secondi": 0.143,
+        "verdetto": "Sicuro",
+        "spiegazione_secondi": 2.97,
+        "spiegazione": "assistente IA",
+        "persona": 2
+      },
+      {
+        "ora": "2026-12-14T19:21:06",
+        "contenuto": "url e testo",
+        "verdetto_secondi": 0.105,
+        "verdetto": "Sicuro",
+        "spiegazione_secondi": 2.932,
+        "spiegazione": "assistente IA",
+        "persona": 3
+      },
+      {
+        "ora": "2026-12-14T19:21:07",
+        "contenuto": "url",
+        "verdetto_secondi": 0.072,
+        "verdetto": "Sicuro",
+        "spiegazione_secondi": 2.9,
+        "spiegazione": "assistente IA",
+        "persona": 4
+      },
+      {
+        "ora": "2026-12-14T19:21:08",
+        "contenuto": "testo",
+        "verdetto_secondi": 0.122,
+        "verdetto": "Sospetto",
+        "spiegazione_secondi": 2.945,
+        "spiegazione": "assistente IA",
+        "persona": 8
+      },
+      {
+        "ora": "2026-12-14T19:21:09",
+        "contenuto": "url e testo",
+        "verdetto_secondi": 0.157,
+        "verdetto": "Sospetto",
+        "spiegazione_secondi": 3.001,
+        "spiegazione": "assistente IA",
+        "persona": 7
+      },
+      {
+        "ora": "2026-12-14T19:21:13",
+        "contenuto": "url e testo",
+        "verdetto_secondi": 0.151,
+        "verdetto": "Sospetto",
+        "spiegazione_secondi": 2.936,
+        "spiegazione": "assistente IA",
+        "persona": 5
+      },
+      {
+        "ora": "2026-12-14T19:21:15",
+        "contenuto": "url",
+        "verdetto_secondi": 0.084,
+        "verdetto": "Pericoloso",
+        "spiegazione_secondi": 3.457,
+        "spiegazione": "assistente IA",
+        "persona": 9
+      },
+      {
+        "ora": "2026-12-14T19:21:17",
+        "contenuto": "url",
+        "verdetto_secondi": 0.074,
+        "verdetto": "Sicuro",
+        "spiegazione_secondi": 3.476,
+        "spiegazione": "assistente IA",
+        "persona": 10
+      },
+      {
+        "ora": "2026-12-14T19:21:17",
+        "contenuto": "url",
+        "verdetto_secondi": 0.067,
+        "verdetto": "Pericoloso",
+        "spiegazione_secondi": 3.984,
+        "spiegazione": "assistente IA",
+        "persona": 1
+      },
+      {
+        "ora": "2026-12-14T19:21:20",
+        "contenuto": "url",
+        "verdetto_secondi": 0.082,
+        "verdetto": "Pericoloso",
+        "spiegazione_secondi": 2.909,
+        "spiegazione": "assistente IA",
+        "persona": 6
+      }
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+# Aggiunta a compose.yaml per i computer con una scheda video NVIDIA (Tappa 10c):
+# l'assistente IA (Ollama) usa la scheda video e scrive le spiegazioni molto più in fretta.
+# Si attiva dal file .env con la riga COMPOSE_FILE (vedi .env.example).
+# Senza scheda video NVIDIA non va attivata: Docker non riuscirebbe ad avviare Ollama.
+
+services:
+  ollama:
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]

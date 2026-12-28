@@ -188,6 +188,18 @@ def test_intestazioni_di_sicurezza(server):
     assert "content-security-policy" not in documentazione.headers
 
 
+def test_i_file_del_sito_arrivano_con_il_tipo_giusto(server):
+    client = TestClient(server)
+    for percorso, tipo in (("/js/comune.js", "text/javascript"), ("/css/style.css", "text/css"),
+                           ("/img/logo.svg", "image/svg+xml"), ("/fonts/atkinson-next.woff2", "font/woff2")):
+        risposta = client.get(percorso)
+        assert risposta.status_code == 200, percorso
+        assert risposta.headers["content-type"].startswith(tipo), risposta.headers["content-type"]
+        assert risposta.headers["cache-control"] == "no-cache"       # dopo un aggiornamento: niente file vecchi
+    uguale = client.get("/css/style.css", headers={"If-None-Match": client.get("/css/style.css").headers["etag"]})
+    assert uguale.status_code == 304 and uguale.content == b""         # se il file non è cambiato non si riscarica
+
+
 def test_la_documentazione_descrive_i_nuovi_errori(server):        # RNF-22
     schema = TestClient(server).get("/openapi.json").json()
     risposte = schema["paths"]["/api/analyses"]["post"]["responses"]

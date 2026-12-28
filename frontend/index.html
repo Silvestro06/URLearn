@@ -3,87 +3,61 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>URLearn – Verifica link e messaggi sospetti</title>
-  <link rel="stylesheet" href="css/style.css">
+  <title>URLearn – Controlla un messaggio o impara a riconoscere le truffe</title>
+  <meta name="description" content="Incolla un messaggio o un link sospetto e scopri se può essere una truffa, oppure impara a riconoscerle con esempi da provare.">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css?v=2">
+  <link rel="stylesheet" href="css/iniziale.css?v=2">
 </head>
-<body>
+<body class="iniziale">
   <a class="salta-al-contenuto" href="#contenuto">Vai al contenuto</a>
-  <header class="intestazione">
-    <a class="nome-sito" href="index.html">URLearn</a>
-    <nav aria-label="Sezioni del sito">
-      <ul class="menu">
-        <li><a href="index.html" aria-current="page">Analizza</a></li>
-        <li><a href="cronologia.html">Cronologia</a></li>
-        <li><a href="impara.html">Impara</a></li>
-      </ul>
-    </nav>
+  <header class="testata">
+    <div class="dentro">
+      <a class="logo" href="index.html"><img src="img/logo.svg" alt="URLearn, pagina iniziale" width="250" height="58"></a>
+    </div>
   </header>
 
-  <main id="contenuto" class="contenitore">
-    <h1>Controlla un link o un messaggio</h1>
-    <p class="sottotitolo">Scopri se può essere una truffa (phishing).</p>
+  <main id="contenuto">
+    <div class="apertura dentro">
+      <h1>Non abboccare.</h1>
+      <p>Una truffa online è un amo nascosto in un messaggio. Da dove vuoi cominciare?</p>
+    </div>
 
-    <form id="modulo-analisi" novalidate>
-      <label for="campo-url">Indirizzo web (link)</label>
-      <input id="campo-url" name="url" type="text" inputmode="url"
-             placeholder="es. https://www.esempio.it/accesso" autocomplete="off">
-
-      <label for="campo-testo">Testo dell'email o dell'SMS <span class="facoltativo">(facoltativo)</span></label>
-      <textarea id="campo-testo" name="testo" rows="5" aria-describedby="aiuto-testo"
-                placeholder="Incolla qui il messaggio che hai ricevuto"></textarea>
-      <p id="aiuto-testo" class="aiuto">I dati personali (numeri di telefono, email, IBAN, codici...)
-        vengono nascosti automaticamente prima dell'analisi.</p>
-
-      <button type="submit" id="pulsante-analizza">Analizza</button>
-    </form>
-
-    <p id="messaggio-errore" class="errore" role="alert" hidden></p>
-
-    <section id="risultato" class="risultato" aria-live="polite" hidden>
-      <h2 id="titolo-risultato" tabindex="-1">Risultato</h2>
-
-      <!-- RF-14: compare quando il risultato viene dalla cronologia, senza rifare l'analisi -->
-      <div id="avviso-cronologia" class="avviso-cronologia" hidden>
-        <p id="avviso-cronologia-testo"></p>
-        <button type="button" id="pulsante-rianalizza" class="pulsante-secondario">Analizza di nuovo</button>
-      </div>
-
-      <p class="riga-verdetto">
-        <span id="risultato-badge" class="badge"></span>
-        <span>Punteggio di rischio: <strong id="risultato-punteggio"></strong> su 100</span>
-      </p>
-      <div class="barra" aria-hidden="true"><div id="risultato-barra" class="barra-riempimento"></div></div>
-      <p id="risultato-composizione" class="composizione"></p>
-      <p id="avviso-privacy" class="avviso-privacy" hidden></p>
-
-      <section id="assistente" class="assistente" aria-live="polite">
-        <h3>In parole semplici</h3>
-        <p id="assistente-testo"></p>
-        <p id="assistente-consiglio" class="assistente-consiglio" hidden></p>
-        <p id="assistente-fonte" class="assistente-fonte"></p>
+    <!-- Le due strade. Tutta la metà si può premere: il collegamento vero è il pulsante -->
+    <div class="bivio">
+      <section class="strada strada-analizza" aria-labelledby="titolo-analizza">
+        <img class="scena" src="img/analizza.svg" alt="" width="640" height="640">
+        <div class="strada-testo">
+          <h2 id="titolo-analizza" class="titolone">Analizza</h2>
+          <p>Hai ricevuto un messaggio o un link che non ti convince? Incollalo: ti diciamo quanto è rischioso e perché.</p>
+          <a class="bottone bottone-grande" href="analizza.html">
+            <svg class="icona" aria-hidden="true"><use href="img/icone.svg#lente"></use></svg>Controlla ora</a>
+        </div>
       </section>
 
-      <div id="risultato-spiegazione"></div>
-      <p id="risultato-avviso" class="avviso"></p>
-      <p class="nota">Il verdetto è una stima probabilistica e può contenere errori:
-        nel dubbio, non cliccare e contatta l'azienda o l'ente usando i recapiti ufficiali.
-        <a href="impara.html#ia_limiti">Perché anche l'IA può sbagliare?</a></p>
-    </section>
-
-    <section class="cronologia" aria-labelledby="titolo-ultime">
-      <h2 id="titolo-ultime">Le tue ultime analisi</h2>
-      <p id="cronologia-vuota">Non hai ancora fatto nessuna analisi.</p>
-      <ul id="lista-cronologia" class="lista-cronologia"></ul>
-      <p id="link-cronologia" hidden><a href="cronologia.html">Vedi tutta la cronologia</a></p>
-    </section>
+      <section class="strada strada-impara" aria-labelledby="titolo-impara">
+        <img class="scena" src="img/impara.svg" alt="" width="640" height="640">
+        <div class="strada-testo">
+          <h2 id="titolo-impara" class="titolone">Impara</h2>
+          <p>Scopri come ragiona chi truffa, con esempi da provare e storie in cui decidi tu che cosa fare.</p>
+          <a class="bottone bottone-grande bottone-sole" href="impara.html">
+            <svg class="icona" aria-hidden="true"><use href="img/icone.svg#libro"></use></svg>Scopri i trucchi</a>
+        </div>
+      </section>
+    </div>
   </main>
 
   <footer class="piede">
-    <p>URLearn è un progetto universitario. <a href="privacy.html">Privacy e conservazione dei dati</a></p>
+    <div class="dentro">
+      <ul class="promesse" aria-label="I tuoi dati, in breve">
+        <li><svg class="icona" aria-hidden="true"><use href="img/icone.svg#persona"></use></svg>Nessuna registrazione</li>
+        <li><svg class="icona" aria-hidden="true"><use href="img/icone.svg#maschera"></use></svg>Dati personali nascosti prima dell'analisi</li>
+        <li><svg class="icona" aria-hidden="true"><use href="img/icone.svg#calendario"></use></svg>Tutto cancellato dopo 90 giorni</li>
+      </ul>
+      <a class="bottone bottone-sole" href="privacy.html">
+        <svg class="icona" aria-hidden="true"><use href="img/icone.svg#scudo"></use></svg>I tuoi dati, in parole semplici</a>
+      <p class="firma">URLearn è un progetto degli studenti del Politecnico di Bari.</p>
+    </div>
   </footer>
-
-  <script src="js/comune.js"></script>
-  <script src="js/spiegazione.js"></script>
-  <script src="js/app.js"></script>
 </body>
 </html>

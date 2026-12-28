@@ -1,0 +1,167 @@
+\chapter{Metodologia}
+\label{cap:metodo}
+
+\section{Il processo di sviluppo}
+
+Prima di scrivere codice abbiamo preparato tre documenti: lo stato dell'arte (capitolo~\ref{cap:stato}), la specifica dei requisiti secondo gli standard ISO/IEC/IEEE~29148~\cite{iso29148} e ISO/IEC~25010~\cite{iso25010} (sezione~\ref{sec:requisiti}) e la stima di tempi e costi con il modello COCOMO~II~\cite{cocomo} (sezione~\ref{sec:costi}). Lo sviluppo ha poi seguito un \textbf{processo incrementale}: dieci tappe, ognuna chiusa da qualcosa che funziona e dai suoi test (tabella~\ref{tab:tappe}), più una revisione finale dell'interfaccia. Una tappa si considerava finita solo quando tutti i test, vecchi e nuovi, erano superati.
+
+\begin{table}[H]
+\centering
+\caption{Le tappe dello sviluppo.}
+\label{tab:tappe}
+\begin{tabular}{P{1.3cm} P{5.1cm} P{8.0cm}}
+\toprule
+\testa{Tappa} & \testa{Contenuto} & \testa{Risultato} \\
+\midrule
+1--3 & Ambiente, server, prima pagina, database & Si può inviare un'analisi e ritrovarla salvata \\
+4 & Modello e regole per gli indirizzi & Verdetto sui link; prime prove su dati indipendenti \\
+5 & Modello per il testo, analisi combinata & Un solo verdetto per testo e link \\
+6 & Spiegazioni e mascheramento & Parti evidenziate, fattori del modello, dati personali nascosti \\
+7 & Assistente IA locale & Spiegazione in parole semplici, controllata frase per frase \\
+8 & Cronologia completa & Filtri, riapertura, cancellazione, controllo preventivo \\
+9 & Sezione Impara & 14 lezioni collegate ai segnali \\
+10 & Sicurezza, integrazione continua, prove di carico, Docker & Sistema avviabile con un comando, in HTTPS \\
+Finale & Revisione dell'interfaccia & Grafica nuova, azioni consigliate, un esercizio in ogni lezione \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Rispetto al piano della sezione~\ref{sec:costi} il lavoro è andato più in fretta: la sezione educativa, la protezione del server e le prove di carico, previste per la quarta settimana, erano pronte all'inizio della terza. I diagrammi UML~\cite{uml} (sezione~\ref{sec:uml}) sono stati disegnati l'11 dicembre, dopo la nona tappa; il 23 dicembre abbiamo aggiornato le frasi sulle schermate alla versione finale dell'interfaccia.
+
+Il codice è versionato con Git. Nell'ultima tappa abbiamo aggiunto l'integrazione continua: ogni modifica passa da una \emph{pull request}, e GitHub esegue tutti i test prima che venga unita al ramo principale.
+
+Nella scrittura di codice, test, disegni del sito e documentazione ci siamo fatti aiutare da un assistente IA (Claude, di Anthropic), che ha svolto anche le prove automatiche dell'interfaccia: accessibilità, browser e larghezze dello schermo. Il codice è stato eseguito e controllato sul nostro computer, dove abbiamo fatto le prove di carico e le valutazioni dei modelli. I messaggi del test finale sono stati raccolti da noi: l'assistente non li ha visti prima della valutazione conclusiva.
+
+\input{capitoli/03b_stima_costi}
+
+\section{I dati}
+\label{sec:dati}
+
+Non esiste un dataset pubblico di phishing in italiano abbastanza grande. Abbiamo quindi combinato fonti diverse, separando con cura ciò che serve ad addestrare da ciò che serve a giudicare (tabella~\ref{tab:dati}).
+
+\begin{table}[!htb]
+\centering
+\caption{Le fonti dei dati e il loro uso.}
+\label{tab:dati}
+\begin{tabular}{P{4.5cm} P{5.6cm} P{4.3cm}}
+\toprule
+\testa{Fonte} & \testa{Contenuto} & \testa{Uso} \\
+\midrule
+PhiUSIIL~\cite{prasad} & 235.795 indirizzi, legittimi e di phishing & Addestramento (indirizzi) \\
+Tranco~\cite{tranco}, posizioni 100.001--300.000 & Siti legittimi poco noti & Addestramento (indirizzi) \\
+Tranco, prime 100.000 posizioni & Siti legittimi molto visitati, in parte con percorsi aggiunti da noi & Prova indipendente (indirizzi) \\
+OpenPhish~\cite{openphish}, dicembre 2026 & Indirizzi di phishing appena segnalati & Prova indipendente (indirizzi) \\
+Email Nazario e «nigeriane»~\cite{champa} & 7.925 email in inglese & Addestramento (testo) \\
+SMS Spam Collection~\cite{almeida} & 5.115 SMS in inglese, normali o spam & Addestramento (testo) \\
+Notifiche sintetiche & 240 messaggi in 5 lingue generati con Qwen & Addestramento (testo) \\
+Messaggi italiani v1 & 42 messaggi scritti con l'assistente IA & Sviluppo \\
+Messaggi italiani v2 & 40 messaggi raccolti dal gruppo & Prima prova, poi sviluppo \\
+Messaggi italiani v3 & 60 messaggi raccolti dal gruppo & \textbf{Prova finale} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Per il testo, dopo aver tolto vuoti e duplicati, restano 13.280 messaggi: 7.772 legittimi e 5.508 di phishing o spam. Nei testi di addestramento i dati personali vengono nascosti con lo stesso codice usato dal server, così il modello vede i messaggi sempre nella stessa forma.
+
+Su questi dati vanno fatte quattro precisazioni.
+
+\begin{itemize}
+  \item \textbf{Gli indirizzi legittimi «con percorso» sono semi-sintetici}: domini veri della classifica Tranco a cui abbiamo aggiunto percorsi tipici. Alcuni contengono di proposito parole come «login» o «account», perché sono i casi difficili.
+  \item \textbf{Negli SMS l'etichetta è «spam», non «phishing»}: una parte è semplice pubblicità.
+  \item \textbf{Le email legittime non somigliano a quelle di un utente italiano.} Vengono in buona parte da mailing list tecniche e dalla posta aziendale di Enron: «linux» compare nel 3,5\% dei testi legittimi e quasi mai negli altri (0,1\%). Per non insegnare al modello queste scorciatoie, nomi, indirizzi email e link vengono nascosti anche nell'addestramento.
+  \item \textbf{Addestramento e prove non si sovrappongono.} La classifica Tranco è divisa per posizione, e prima di ogni prova abbiamo tolto i siti già presenti in PhiUSIIL, tra 697 e 884 a seconda della prova.
+\end{itemize}
+
+\section{Il modello per gli indirizzi}
+\label{sec:modello-url}
+
+Il sistema non visita mai il sito: guarda solo com'è scritto l'indirizzo. È una scelta di sicurezza, perché un server che apre link sconosciuti può essere usato per attaccare la rete in cui si trova (\emph{Server-Side Request Forgery}, SSRF).
+
+Il modello è un classificatore \textbf{LightGBM} che riceve 11 caratteristiche del \emph{dominio registrato}, cioè della parte dell'indirizzo che qualcuno ha dovuto acquistare. In \codice{poste.it.sito-falso.xyz}, per esempio, conta solo \codice{sito-falso.xyz}. Le caratteristiche sono:
+
+\begin{itemize}
+  \item lunghezza del nome e dell'estensione, numero di trattini e di cifre;
+  \item casualità delle lettere (entropia) e numero massimo di consonanti consecutive;
+  \item estensione spesso sfruttata dai truffatori (\codice{.xyz}, \codice{.top}\dots), indirizzo numerico, caratteri di altri alfabeti;
+  \item numero di parole tipiche delle truffe e presenza di un marchio noto fuori posto.
+\end{itemize}
+
+I dati sono divisi in 70\% per l'addestramento, 15\% per la validazione e 15\% per il test, tenendo insieme tutti gli indirizzi dello stesso dominio. La soglia si sceglie sulla validazione, in modo che i falsi allarmi non superino il 4\%: il punto rimanente fino al 5\% richiesto è lasciato alle regole. I parametri principali sono 1.000 alberi al massimo con arresto anticipato, 31 foglie, tasso di apprendimento 0,05 e seme casuale 42.
+
+\section{Il modello per il testo}
+
+Ogni messaggio attraversa tre passaggi: pulizia (i link diventano \codice{[link]}, i dati personali vengono nascosti), trasformazione in un vettore di 384 numeri con il modello multilingue \codice{paraphrase-multilingual-MiniLM-L12-v2}~\cite{reimers}, classificazione con una \textbf{regressione logistica}. Il modello multilingue permette di addestrare su testi inglesi e di applicare il risultato a messaggi italiani.
+
+Le fonti hanno dimensioni molto diverse, perciò ogni combinazione di fonte e classe pesa allo stesso modo: altrimenti le email «nigeriane», il 58\% del phishing, prevarrebbero.
+
+Il modello di embedding legge solo l'inizio del messaggio: 128 \emph{token}, circa cento parole. Le regole, invece, controllano tutto il testo.
+
+\section{Le regole}
+
+Le regole coprono ciò che i modelli non vedono o non possono imparare dai nostri dati. Ognuna aggiunge punti fissi al punteggio ed è scritta in modo da poter essere mostrata all'utente (tabella~\ref{tab:regole}).
+
+\begin{table}[H]
+\centering
+\caption{Le regole e i punti che aggiungono.}
+\label{tab:regole}
+\begin{tabular}{P{6.7cm} R{1.0cm} @{\hspace{0.7cm}} P{4.9cm} R{1.0cm}}
+\toprule
+\testa{Nell'indirizzo} & \testa{Punti} & \testa{Nell'indirizzo (continua)} & \testa{Punti} \\
+\midrule
+Marchio noto su un sito non ufficiale & 35 & Hosting gratuito & 15 \\
+Marchio con una lettera cambiata & 35 & Doppia barra nel percorso & 15 \\
+Indirizzo numerico (IP) & 35 & Porta di rete insolita & 15 \\
+Simbolo @ nell'indirizzo & 30 & Più di 3 sottodomini & 10 \\
+File da scaricare pericoloso & 30 & Manca HTTPS & 10 \\
+Alfabeti mescolati (punycode) & 25 & Cartelle tecniche di WordPress & 10 \\
+Link accorciato & 20 & Parola sospetta (massimo 24) & 8 \\
+Email scritta dentro il link & 20 & Percorso molto lungo & 5 \\
+\midrule
+\testa{Nel testo} & \testa{Punti} & \testa{Nel testo (continua)} & \testa{Punti} \\
+\midrule
+Richiesta di dati personali o codici & 15 & Fretta e urgenza & 10 \\
+Minacce di blocco o sospensione & 12 & Invito a cliccare & 8 \\
+Premi, soldi, rimborsi & 10 & Saluto generico & 5 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Dal modello al punteggio}
+
+Ogni modello restituisce una probabilità $p$ e ha due soglie proprie: $t_S$ per «Sospetto» e $t_P$ per «Pericoloso». Per confrontare i due modelli serve una scala comune: la probabilità viene riportata su 0--100 in modo che $t_S$ valga sempre 40 e $t_P$ sempre 70.
+\[
+s(p) =
+\begin{cases}
+40 \cdot \dfrac{p}{t_S} & \text{se } p < t_S \\[8pt]
+40 + 30 \cdot \dfrac{p - t_S}{t_P - t_S} & \text{se } t_S \le p < t_P \\[8pt]
+70 + 30 \cdot \dfrac{p - t_P}{1 - t_P} & \text{se } p \ge t_P
+\end{cases}
+\]
+Al valore ottenuto si aggiungono i punti delle regole, fino a un massimo di 100. Se il messaggio contiene sia testo sia link, vale il punteggio \emph{più alto}: basta un elemento pericoloso per rendere pericoloso il tutto. Quando testo e link sono entrambi almeno sospetti si aggiungono 10 punti, perché due indizi indipendenti si rafforzano. Il verdetto finale è Sicuro sotto 40, Sospetto da 40 a 69, Pericoloso da 70 in su.
+
+\section{Come si costruiscono le spiegazioni}
+
+Usiamo tre tecniche, tutte legate al calcolo reale e non a una sua interpretazione.
+
+\begin{itemize}
+  \item \textbf{Per gli indirizzi}: i valori SHAP calcolati direttamente da LightGBM. Mostriamo al massimo 4 fattori, indicando se aumentano o riducono il rischio.
+  \item \textbf{Per il testo}: l'\emph{occlusione}. Il sistema toglie una frase alla volta e misura di quanto scende il punteggio; una frase viene evidenziata se vale almeno 5 punti.
+  \item \textbf{Per le regole}: le parole o i caratteri esatti che le hanno attivate.
+\end{itemize}
+
+Questi elementi diventano un elenco di fatti, che il modello linguistico locale riscrive in due o tre frasi semplici (sezione~\ref{sec:controllore}).
+
+\section{Come abbiamo valutato il sistema}
+\label{sec:protocollo}
+
+Per evitare le trappole descritte nella sezione~\ref{sec:trappole} ci siamo dati cinque regole.
+
+\begin{enumerate}
+  \item \textbf{Giudicare su dati indipendenti.} I risultati sui dati di test delle stesse fonti di addestramento servono solo a confrontare i modelli. Il giudizio viene da fonti diverse e più recenti.
+  \item \textbf{Una divisione temporale.} Il dataset PhiUSIIL è stato pubblicato nel 2023; gli indirizzi di phishing della prova sono di dicembre 2026. È una simulazione realistica di minacce mai viste.
+  \item \textbf{Un test finale sigillato.} I 60 messaggi v3 sono stati usati il 10 dicembre 2026, a sviluppo concluso: dopo quella prova né i modelli né le regole sono cambiati. Un registro nel repository annota la data. Anche l'insieme v2 era nato come prova indipendente; dopo averne letto gli errori per migliorare il sistema, lo abbiamo spostato tra i dati di sviluppo e abbiamo raccolto il v3.
+  \item \textbf{Nessun quasi doppione.} Prima di ogni prova si controlla che nessun messaggio di test abbia una somiglianza pari o superiore a 0,9 con un messaggio di addestramento.
+  \item \textbf{Un modello semplice come confronto.} Accanto al modello scelto ne misuriamo sempre uno più elementare: se vince lui, la complessità in più non serve.
+\end{enumerate}
+
+Le prove si possono ripetere: seme casuale, versioni delle librerie, parametri e risultati sono salvati in file JSON insieme al codice.
